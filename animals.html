@@ -1,0 +1,2182 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>حیوانات | دنیای حیات وحش</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --forest: #263F36;
+    --cream: #F5F1E7;
+    --brick: #C77B55;
+    --sage: #B5C0A2;
+    --gold: #D5B66A;
+    --dark: #343A36;
+    --white: #FFFFFF;
+    --muted: #777D75;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--cream);
+    color: var(--dark);
+}
+
+/* =====================================
+   HEADER
+===================================== */
+
+header {
+    height: 85px;
+    background: var(--forest);
+    position: relative;
+    z-index: 100;
+}
+
+.header-container {
+    width: 92%;
+    max-width: 1500px;
+    height: 100%;
+    margin: auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: white;
+    text-decoration: none;
+}
+
+.logo img {
+    width: 53px;
+    height: 53px;
+    object-fit: contain;
+}
+
+.logo span {
+    font-size: 15px;
+    font-weight: 800;
+    line-height: 1.7;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+nav a {
+    text-decoration: none;
+    color: white;
+    font-size: 13px;
+    transition: color .3s;
+}
+
+nav a:hover,
+nav a.current {
+    color: var(--gold);
+}
+
+.menu-btn {
+    display: none;
+    border: 0;
+    background: transparent;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+/* =====================================
+   INTRO
+===================================== */
+
+.intro {
+    text-align: center;
+    padding: 55px 20px 42px;
+}
+
+.eyebrow {
+    color: var(--brick);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 4px;
+}
+
+.intro h1 {
+    color: var(--forest);
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 13px 0;
+}
+
+.intro p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.search-panel {
+    width: min(650px, 92%);
+    margin: 0 auto 30px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+}
+
+.search-controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-input,
+.category-filter {
+    height: 43px;
+    min-height: 43px;
+    border: 1px solid #D5DCCF;
+    border-radius: 50px;
+    padding: 0 17px;
+    background: #FFFFFF;
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 12px;
+    outline: none;
+    transition: .25s;
+}
+
+.search-input {
+    width: 270px;
+}
+
+.category-filter {
+    width: 175px;
+    cursor: pointer;
+}
+
+.search-input:focus,
+.category-filter:focus {
+    border-color: var(--forest);
+    box-shadow: 0 0 0 3px rgba(38,63,54,.08);
+}
+
+.search-input::placeholder {
+    color: #999F96;
+}
+
+.clear-search {
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--forest);
+    font-family: inherit;
+    font-size: 19px;
+    cursor: pointer;
+    transition: .25s;
+}
+
+.clear-search:hover {
+    background: var(--brick);
+    color: white;
+}
+
+.search-hint {
+    display: none;
+}
+
+.no-results {
+    text-align: center;
+    padding: 48px 20px;
+    background: white;
+    border-radius: 9px;
+    color: var(--muted);
+    line-height: 2.2;
+}
+
+.no-results strong {
+    display: block;
+    color: var(--forest);
+    font-size: 18px;
+}
+
+.result-category {
+    display: inline-block;
+    color: var(--brick);
+    font-size: 11px;
+    margin-top: 4px;
+}
+
+/* =====================================
+   CATEGORY GRID
+===================================== */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-auto-rows: 340px;
+    gap: 3px;
+}
+
+.category {
+    position: relative;
+    overflow: hidden;
+    cursor: pointer;
+    border: 0;
+    padding: 0;
+    background: var(--forest);
+    font-family: inherit;
+    text-align: center;
+}
+
+.category img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .8s cubic-bezier(.2,.7,.2,1);
+}
+
+.category:hover img {
+    transform: scale(1.09);
+}
+
+.category::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+        to top,
+        rgba(0,0,0,.42),
+        transparent 65%
+    );
+    pointer-events: none;
+}
+
+.category-title {
+    position: absolute;
+    z-index: 2;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: var(--cream);
+    color: var(--forest);
+    padding: 9px 23px;
+    font-size: 19px;
+    font-weight: 700;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.category:hover .category-title {
+    background: var(--brick);
+    color: white;
+}
+
+/* =====================================
+   ANIMAL SECTION
+===================================== */
+
+.animal-section {
+    display: none;
+    position: relative;
+    overflow: hidden;
+    padding: 65px 7%;
+    scroll-margin-top: 20px;
+    isolation: isolate;
+}
+
+.animal-section.active {
+    display: block;
+    animation: sectionAppear .6s ease both;
+}
+
+@keyframes sectionAppear {
+    from {
+        opacity: 0;
+        transform: translateY(18px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* محتوا بالاتر از ردپاها قرار می‌گیرد */
+
+.animal-section > *:not(.footprint-trail) {
+    position: relative;
+    z-index: 2;
+}
+
+/* =====================================
+   FOOTPRINT ANIMATION
+===================================== */
+
+.footprint-trail {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    overflow: hidden;
+    pointer-events: none;
+}
+
+.footprint {
+    position: absolute;
+    display: block;
+    font-size: 28px;
+    opacity: 0;
+    color: var(--forest);
+    filter: grayscale(1);
+    animation: footprintWalk 1.7s ease forwards;
+    transform-origin: center;
+}
+
+@keyframes footprintWalk {
+    0% {
+        opacity: 0;
+        transform:
+            translateY(15px)
+            rotate(var(--paw-rotation))
+            scale(.5);
+    }
+
+    45% {
+        opacity: .13;
+    }
+
+    100% {
+        opacity: .07;
+        transform:
+            translateY(0)
+            rotate(var(--paw-rotation))
+            scale(1);
+    }
+}
+
+/* =====================================
+   SECTION HEADING
+===================================== */
+
+.section-heading {
+    text-align: center;
+    margin-bottom: 38px;
+}
+
+.section-heading .eyebrow {
+    letter-spacing: 3px;
+}
+
+.section-heading h2 {
+    color: var(--forest);
+    font-size: 34px;
+    margin: 10px 0;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+.animal-count {
+    display: inline-block;
+    background: var(--sage);
+    color: var(--forest);
+    padding: 5px 16px;
+    border-radius: 30px;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* =====================================
+   ANIMAL ROWS
+===================================== */
+
+.animal-list {
+    max-width: 1050px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+}
+
+.animal-item {
+    background: #fff;
+    border: 1px solid rgba(38,63,54,.08);
+    border-radius: 9px;
+    overflow: hidden;
+    box-shadow: 0 4px 15px rgba(38,63,54,.035);
+
+    transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        border-color .35s ease;
+}
+
+/* حرکت ظریف ردیف حیوان هنگام Hover */
+
+.animal-item:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px rgba(38,63,54,.11);
+    border-color: rgba(38,63,54,.18);
+}
+
+.animal-summary {
+    display: flex;
+    align-items: center;
+    gap: 22px;
+    padding: 15px;
+    cursor: pointer;
+    list-style: none;
+    min-height: 125px;
+}
+
+.animal-summary::-webkit-details-marker {
+    display: none;
+}
+
+.animal-thumb {
+    width: 145px;
+    height: 100px;
+    flex-shrink: 0;
+    object-fit: cover;
+    border-radius: 6px;
+    background: var(--sage);
+
+    transition:
+        transform .55s cubic-bezier(.2,.7,.2,1),
+        filter .4s ease;
+}
+
+/* بزرگ‌شدن تصویر کوچک حیوان */
+
+.animal-item:hover .animal-thumb {
+    transform: scale(1.055);
+    filter: saturate(1.12);
+}
+
+.animal-main {
+    flex: 1;
+    min-width: 0;
+}
+
+.animal-number {
+    color: var(--brick);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 2px;
+}
+
+.animal-main h3 {
+    color: var(--forest);
+    font-size: 21px;
+    margin: 4px 0;
+}
+
+.animal-main p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.animal-english {
+    color: #999;
+    font-size: 11px;
+    direction: ltr;
+    display: inline-block;
+    margin-top: 5px;
+}
+
+.expand-icon {
+    width: 35px;
+    height: 35px;
+    border-radius: 50%;
+    background: var(--sage);
+    color: var(--forest);
+    display: grid;
+    place-items: center;
+    font-size: 21px;
+    transition: .35s;
+    flex-shrink: 0;
+}
+
+.animal-item[open] .expand-icon {
+    background: var(--brick);
+    color: white;
+    transform: rotate(45deg);
+}
+
+/* =====================================
+   ANIMAL DETAILS ANIMATION
+===================================== */
+
+.animal-details {
+    border-top: 1px solid #eee;
+    padding: 25px;
+    background: #FAF9F4;
+}
+
+/* انیمیشن هنگام باز شدن اطلاعات */
+
+.animal-item[open] .animal-details {
+    animation: detailsReveal .55s ease both;
+}
+
+@keyframes detailsReveal {
+    from {
+        opacity: 0;
+        transform: translateY(-12px);
+        clip-path: inset(0 0 100% 0);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+.details-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 28px;
+}
+
+/* تصویر بزرگ */
+
+.details-image {
+    width: 100%;
+    height: 330px;
+    object-fit: cover;
+    border-radius: 8px;
+
+    opacity: 0;
+    transform: translateY(15px) scale(.97);
+
+    transition:
+        transform .65s ease,
+        filter .5s ease;
+}
+
+.animal-item[open] .details-image {
+    animation: detailImageIn .65s .08s ease forwards;
+}
+
+@keyframes detailImageIn {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* بزرگ‌شدن تصویر بزرگ با Hover */
+
+.details-image:hover {
+    transform: scale(1.035);
+    filter: saturate(1.12);
+}
+
+/* متن اطلاعات */
+
+.details-info {
+    min-width: 0;
+}
+
+.details-info > * {
+    opacity: 0;
+    transform: translateY(12px);
+}
+
+.animal-item[open] .details-info > * {
+    animation: detailTextIn .5s ease forwards;
+}
+
+.animal-item[open] .details-info > h3 {
+    animation-delay: .12s;
+}
+
+.animal-item[open] .details-info > .scientific {
+    animation-delay: .18s;
+}
+
+.animal-item[open] .details-info > p {
+    animation-delay: .24s;
+}
+
+.animal-item[open] .details-info > .facts {
+    animation-delay: .31s;
+}
+
+.animal-item[open] .details-info > .fun-fact {
+    animation-delay: .4s;
+}
+
+@keyframes detailTextIn {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.details-info h3 {
+    font-size: 25px;
+    color: var(--forest);
+    margin-bottom: 4px;
+}
+
+.scientific {
+    color: var(--brick);
+    font-size: 12px;
+    font-style: italic;
+    direction: ltr;
+    display: inline-block;
+    margin-bottom: 17px;
+}
+
+.details-info > p {
+    color: #62685F;
+    font-size: 13px;
+    line-height: 2.2;
+    margin-bottom: 18px;
+}
+
+.facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.fact {
+    background: #EAEDE3;
+    padding: 12px;
+    border-radius: 6px;
+    transition:
+        background .3s ease,
+        transform .3s ease;
+}
+
+.fact:hover {
+    background: #DDE4D3;
+    transform: translateY(-3px);
+}
+
+.fact span {
+    display: block;
+    font-size: 10px;
+    color: #7B8475;
+    margin-bottom: 4px;
+}
+
+.fact strong {
+    color: var(--forest);
+    font-size: 12px;
+    line-height: 1.8;
+}
+
+.fun-fact {
+    background: #F1E6D9;
+    border-right: 4px solid var(--brick);
+    border-radius: 4px;
+    padding: 14px;
+}
+
+.fun-fact h4 {
+    color: var(--brick);
+    font-size: 13px;
+    margin-bottom: 6px;
+}
+
+.fun-fact p {
+    font-size: 12px;
+    line-height: 2;
+    color: var(--dark);
+}
+
+/* =====================================
+   BACK BUTTON
+===================================== */
+
+.back-button {
+    display: block;
+    margin: 35px auto 0;
+    padding: 12px 27px;
+    border: 0;
+    border-radius: 4px;
+    background: var(--forest);
+    color: white;
+    font-family: inherit;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.back-button:hover {
+    background: var(--brick);
+    transform: translateY(-2px);
+}
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    background: var(--forest);
+    color: white;
+    padding: 45px 7% 20px;
+}
+
+.footer-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+    flex-wrap: wrap;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px;
+}
+
+.footer-links a {
+    color: #E9E1D0;
+    text-decoration: none;
+    font-size: 12px;
+    transition: color .3s;
+}
+
+.footer-links a:hover {
+    color: var(--gold);
+}
+
+.copyright {
+    text-align: center;
+    color: #C5CEC5;
+    font-size: 11px;
+    margin-top: 35px;
+}
+
+/* =====================================
+   RESPONSIVE
+===================================== */
+
+@media(max-width: 950px) {
+
+    nav {
+        display: none;
+        position: absolute;
+        top: 85px;
+        right: 0;
+        width: 100%;
+        background: var(--forest);
+        padding: 25px;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    nav.active {
+        display: flex;
+    }
+
+    .menu-btn {
+        display: block;
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-auto-rows: 300px;
+    }
+
+    .details-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .details-image {
+        height: 300px;
+    }
+}
+
+@media(max-width: 700px) {
+
+    .search-controls {
+        gap: 8px;
+    }
+
+    .search-input {
+        width: 100%;
+    }
+
+    .category-filter {
+        flex: 1;
+        width: auto;
+    }
+
+    .search-panel {
+        margin-bottom: 25px;
+    }
+}
+
+@media(max-width: 580px) {
+
+    header {
+        height: 75px;
+    }
+
+    nav {
+        top: 75px;
+    }
+
+    .logo span {
+        font-size: 13px;
+    }
+
+    .category-grid {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 290px;
+    }
+
+    .animal-section {
+        padding: 45px 15px;
+    }
+
+    .animal-summary {
+        gap: 12px;
+        padding: 10px;
+        min-height: 100px;
+    }
+
+    .animal-thumb {
+        width: 95px;
+        height: 85px;
+    }
+
+    .animal-main h3 {
+        font-size: 16px;
+    }
+
+    .animal-main p {
+        font-size: 10px;
+    }
+
+    .expand-icon {
+        width: 29px;
+        height: 29px;
+    }
+
+    .animal-details {
+        padding: 15px;
+    }
+
+    .details-image {
+        height: 230px;
+    }
+
+    .details-info h3 {
+        font-size: 21px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .facts {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-container {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .footprint {
+        font-size: 21px;
+    }
+}
+
+/* =====================================
+   ACCESSIBILITY - REDUCED MOTION
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header>
+    <div class="header-container">
+
+        <a href="index.html" class="logo">
+            <img src="logo.webp" alt="لوگوی باغ وحش">
+            <span>باغ وحش<br>دنیای حیات وحش</span>
+        </a>
+
+        <button
+            class="menu-btn"
+            onclick="toggleMenu()"
+            aria-label="باز کردن منو"
+            aria-expanded="false"
+        >☰</button>
+
+        <nav id="navigation">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html" class="current">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="conservation.html">حفاظت از حیات وحش</a>
+            <a href="about.html">درباره ما</a>
+            <a href="tickets.html">بازدید و بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </nav>
+
+    </div>
+</header>
+
+<!-- =====================================
+     INTRO
+===================================== -->
+
+<section class="intro">
+    <span class="eyebrow">DISCOVER WILDLIFE</span>
+
+    <h1>دنیای شگفت‌انگیز حیوانات</h1>
+
+    <p>
+        به دنیای حیات وحش سفر کنید و با موجودات شگفت‌انگیز زمین آشنا شوید.
+        دسته مورد علاقه خود را انتخاب کنید.
+    </p>
+</section>
+
+<!-- =====================================
+     SEARCH
+===================================== -->
+
+<section class="search-panel" aria-label="جست‌وجوی حیوانات">
+
+    <div class="search-controls">
+
+        <input
+            id="animalSearch"
+            class="search-input"
+            type="search"
+            placeholder="مثلاً شیر، Lion یا Panthera leo"
+            autocomplete="off"
+            aria-label="جست‌وجوی نام حیوان"
+        >
+
+        <select
+            id="animalFilter"
+            class="category-filter"
+            aria-label="فیلتر گروه جانوری"
+        >
+            <option value="all">همه گروه‌های جانوری</option>
+            <option value="mammals">پستانداران</option>
+            <option value="birds">پرندگان</option>
+            <option value="reptiles">خزندگان</option>
+            <option value="amphibians">دوزیستان</option>
+            <option value="fish">ماهی‌ها</option>
+            <option value="arthropods">بندپایان</option>
+            <option value="invertebrates">سایر بی‌مهرگان</option>
+        </select>
+
+        <button
+            class="clear-search"
+            type="button"
+            onclick="clearAnimalSearch()"
+            aria-label="پاک کردن جست‌وجو"
+            title="پاک کردن"
+        >×</button>
+
+    </div>
+
+</section>
+
+<!-- =====================================
+     CATEGORIES
+===================================== -->
+
+<section class="category-grid" id="categories">
+
+    <button class="category" onclick="showCategory('mammals')">
+        <img
+            src="images/jeremy-avery-hht33rAqHi8-unsplash.jpg"
+            alt="پستانداران"
+            loading="lazy"
+        >
+        <span class="category-title">پستانداران</span>
+    </button>
+
+    <button class="category" onclick="showCategory('birds')">
+        <img
+            src="images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg"
+            alt="پرندگان"
+            loading="lazy"
+        >
+        <span class="category-title">پرندگان</span>
+    </button>
+
+    <button class="category" onclick="showCategory('reptiles')">
+        <img
+            src="images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg"
+            alt="خزندگان"
+            loading="lazy"
+        >
+        <span class="category-title">خزندگان</span>
+    </button>
+
+    <button class="category" onclick="showCategory('amphibians')">
+        <img
+            src="images/tree-frog.jpg"
+            alt="دوزیستان"
+            loading="lazy"
+        >
+        <span class="category-title">دوزیستان</span>
+    </button>
+
+    <button class="category" onclick="showCategory('fish')">
+        <img
+            src="images/chase-baker-yvb8NrIhIFI-unsplash.jpg"
+            alt="ماهی‌ها"
+            loading="lazy"
+        >
+        <span class="category-title">ماهی‌ها</span>
+    </button>
+
+    <button class="category" onclick="showCategory('arthropods')">
+        <img
+            src="images/mat-sestak-7rU7zsBp9rI-unsplash.jpg"
+            alt="بندپایان"
+            loading="lazy"
+        >
+        <span class="category-title">بندپایان</span>
+    </button>
+
+    <button class="category" onclick="showCategory('invertebrates')">
+        <img
+            src="images/luella-wong-Q3xH4BoiZf4-unsplash.jpg"
+            alt="سایر بی مهرگان"
+            loading="lazy"
+        >
+        <span class="category-title">سایر بی‌مهرگان</span>
+    </button>
+
+</section>
+
+<!-- =====================================
+     ANIMALS
+===================================== -->
+
+<section class="animal-section" id="animalSection">
+
+    <!-- لایه ردپاهای متحرک -->
+
+    <div
+        class="footprint-trail"
+        id="footprintTrail"
+        aria-hidden="true"
+    ></div>
+
+    <div class="section-heading">
+
+        <span class="eyebrow">EXPLORE THE SPECIES</span>
+
+        <h2 id="categoryTitle">پستانداران</h2>
+
+        <p id="categoryDescription">
+            با حیوانات شگفت‌انگیز این گروه آشنا شوید.
+        </p>
+
+        <span class="animal-count" id="animalCount">۵ حیوان</span>
+
+    </div>
+
+    <div class="animal-list" id="animalList"></div>
+
+    <button class="back-button" onclick="backToCategories()">
+        ← بازگشت به دسته‌بندی‌ها
+    </button>
+
+</section>
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <div class="footer-container">
+
+        <a href="index.html" class="logo">
+            <img src="logo.webp" alt="لوگوی باغ وحش">
+            <span>باغ وحش<br>دنیای حیات وحش</span>
+        </a>
+
+        <div class="footer-links">
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+
+    </div>
+
+    <div class="copyright">
+        © تمامی حقوق متعلق به باغ وحش دنیای حیات وحش است.
+    </div>
+
+</footer>
+
+<script>
+
+/* =====================================
+   MOBILE MENU
+===================================== */
+
+function toggleMenu() {
+
+    const navigation = document.getElementById('navigation');
+    const menuButton = document.querySelector('.menu-btn');
+
+    navigation.classList.toggle('active');
+
+    const isOpen = navigation.classList.contains('active');
+
+    menuButton.setAttribute('aria-expanded', isOpen);
+}
+
+/* =====================================
+   ANIMAL DATABASE
+===================================== */
+
+const animals = {
+
+mammals: {
+    title: "پستانداران",
+    description: "با برخی از معروف‌ترین پستانداران جهان آشنا شوید.",
+    items: [
+
+        {
+            name:"شیر آفریقایی",
+            english:"African Lion",
+            scientific:"Panthera leo",
+            image:"images/jeremy-avery-hht33rAqHi8-unsplash.jpg",
+            intro:"شیر یکی از بزرگ‌ترین گربه‌سانان جهان است. این حیوان برخلاف بسیاری از گربه‌سانان، زندگی اجتماعی دارد و در گروه‌هایی به نام گله زندگی می‌کند.",
+            habitat:"علفزارها و ساواناهای آفریقا",
+            food:"گوشت‌خوار",
+            lifespan:"حدود ۱۰ تا ۱۵ سال در طبیعت",
+            family:"گربه‌سانان",
+            fact:"غرش شیر می‌تواند از فاصله چند کیلومتری شنیده شود. شیرهای ماده معمولاً نقش مهمی در شکار گروهی دارند."
+        },
+
+        {
+            name:"فیل آفریقایی",
+            english:"African Elephant",
+            scientific:"Loxodonta africana",
+            image:"images/elephant-african.jpg",
+            intro:"فیل آفریقایی بزرگ‌ترین جانور خشکی‌زی جهان است. خرطوم قدرتمند آن برای نوشیدن آب، برداشتن غذا و ارتباط با دیگر فیل‌ها استفاده می‌شود.",
+            habitat:"ساواناها و جنگل‌های آفریقا",
+            food:"گیاه‌خوار",
+            lifespan:"حدود ۶۰ تا ۷۰ سال",
+            family:"فیلان",
+            fact:"فیل‌ها با استفاده از صداهای بسیار بم می‌توانند با یکدیگر در فاصله‌های دور ارتباط برقرار کنند."
+        },
+
+        {
+            name:"زرافه",
+            english:"Giraffe",
+            scientific:"Giraffa camelopardalis",
+            image:"images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg",
+            intro:"زرافه بلندقدترین جانور خشکی‌زی است. گردن بلند و زبان قدرتمندش به او کمک می‌کند از برگ درختان بلند، به‌ویژه اقاقیا، تغذیه کند.",
+            habitat:"ساواناهای آفریقا",
+            food:"گیاه‌خوار",
+            lifespan:"حدود ۲۰ تا ۲۵ سال",
+            family:"زرافه‌ایان",
+            fact:"با وجود گردن بسیار بلند، زرافه مانند انسان فقط هفت مهره گردنی دارد؛ مهره‌های آن بسیار کشیده‌اند."
+        },
+
+        {
+            name:"پاندای غول‌پیکر",
+            english:"Giant Panda",
+            scientific:"Ailuropoda melanoleuca",
+            image:"images/panda.jpg",
+            intro:"پاندای غول‌پیکر پستانداری از خانواده خرس‌هاست که به رنگ‌بندی سیاه و سفید و علاقه زیادش به بامبو شهرت دارد.",
+            habitat:"جنگل‌های کوهستانی چین",
+            food:"عمدتاً بامبو",
+            lifespan:"حدود ۱۵ تا ۲۰ سال در طبیعت",
+            family:"خرس‌سانان",
+            fact:"پانداها بیشتر ساعات بیداری خود را صرف خوردن بامبو می‌کنند، زیرا این غذا انرژی نسبتاً کمی دارد."
+        },
+
+        {
+            name:"ببر بنگال",
+            english:"Bengal Tiger",
+            scientific:"Panthera tigris tigris",
+            image:"images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg",
+            intro:"ببر بنگال یکی از بزرگ‌ترین گربه‌سانان جهان است. خطوط سیاه روی بدن هر ببر الگوی منحصربه‌فردی دارد.",
+            habitat:"جنگل‌ها و علفزارهای جنوب آسیا",
+            food:"گوشت‌خوار",
+            lifespan:"حدود ۱۰ تا ۱۵ سال در طبیعت",
+            family:"گربه‌سانان",
+            fact:"خطوط راه‌راه ببر فقط روی پوست نیستند و روی پوست زیر موهای آن نیز الگوی مشابهی دیده می‌شود."
+        }
+
+    ]
+},
+
+birds: {
+    title:"پرندگان",
+    description:"با پرندگان رنگارنگ، شکاری و شگفت‌انگیز جهان آشنا شوید.",
+    items:[
+
+        {
+            name:"عقاب سرسفید",
+            english:"Bald Eagle",
+            scientific:"Haliaeetus leucocephalus",
+            image:"images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg",
+            intro:"عقاب سرسفید پرنده شکاری بزرگی است که به منقار قوی، بال‌های پهن و قدرت بینایی فوق‌العاده‌اش معروف است.",
+            habitat:"نزدیک دریاچه‌ها و رودخانه‌های آمریکای شمالی",
+            food:"ماهی و جانوران کوچک",
+            lifespan:"حدود ۲۰ تا ۳۰ سال",
+            family:"عقابیان",
+            fact:"این پرنده با وجود نامش کاملاً سفید نیست؛ نام آن از سر سفید پرهای بالغش گرفته شده است."
+        },
+
+        {
+            name:"طوطی ماکائو",
+            english:"Scarlet Macaw",
+            scientific:"Ara macao",
+            image:"images/birds-parrot.jpg",
+            intro:"ماکائو از طوطی‌های بزرگ و رنگارنگ جنگل‌های گرمسیری است. این پرنده به هوش بالا و توانایی تقلید صداها شهرت دارد.",
+            habitat:"جنگل‌های بارانی آمریکای مرکزی و جنوبی",
+            food:"میوه، دانه و مغزها",
+            lifespan:"حدود ۴۰ تا ۵۰ سال یا بیشتر",
+            family:"طوطیان",
+            fact:"منقار بسیار نیرومند ماکائو می‌تواند پوسته سخت برخی دانه‌ها و مغزها را بشکند."
+        },
+
+        {
+            name:"فلامینگو",
+            english:"Greater Flamingo",
+            scientific:"Phoenicopterus roseus",
+            image:"images/flamingo.jpg",
+            intro:"فلامینگو پرنده‌ای با پاها و گردن بلند است که به رنگ صورتی زیبایش شناخته می‌شود.",
+            habitat:"تالاب‌ها و دریاچه‌های کم‌عمق",
+            food:"جلبک‌ها و سخت‌پوستان کوچک",
+            lifespan:"حدود ۲۰ تا ۳۰ سال در طبیعت",
+            family:"فلامینگوها",
+            fact:"رنگ صورتی پرهای فلامینگو از رنگدانه‌های موجود در غذای آن، به‌ویژه سخت‌پوستان و جلبک‌ها، تأثیر می‌گیرد."
+        },
+
+        {
+            name:"پنگوئن امپراتور",
+            english:"Emperor Penguin",
+            scientific:"Aptenodytes forsteri",
+            image:"images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg",
+            intro:"پنگوئن امپراتور بزرگ‌ترین گونه پنگوئن است و در شرایط بسیار سرد قطب جنوب زندگی می‌کند.",
+            habitat:"سواحل و یخ‌های قطب جنوب",
+            food:"ماهی و کریل",
+            lifespan:"حدود ۱۵ تا ۲۰ سال",
+            family:"پنگوئنیان",
+            fact:"در فصل تولیدمثل، پنگوئن نر تخم را روی پاهایش نگه می‌دارد و زیر چین پوستی گرم بدنش محافظت می‌کند."
+        },
+
+        {
+            name:"طاووس هندی",
+            english:"Indian Peafowl",
+            scientific:"Pavo cristatus",
+            image:"images/leandra-giger-9bkk-ou1JIU-unsplash.jpg",
+            intro:"طاووس نر به پرهای بلند و رنگارنگ دم خود معروف است. این پرها هنگام نمایش جفت‌یابی باز می‌شوند.",
+            habitat:"جنگل‌ها و مناطق باز جنوب آسیا",
+            food:"دانه، میوه، حشرات و جانوران کوچک",
+            lifespan:"حدود ۱۵ تا ۲۰ سال",
+            family:"قرقاولان",
+            fact:"نقش‌های چشم‌مانند روی پرهای دم طاووس در نمایش‌های جفت‌یابی نقش مهمی دارند."
+        }
+
+    ]
+},
+
+reptiles:{
+    title:"خزندگان",
+    description:"با خزندگان شگفت‌انگیز و سازگاری‌های خاص آن‌ها آشنا شوید.",
+    items:[
+
+        {
+            name:"آفتاب‌پرست",
+            english:"Chameleon",
+            scientific:"Chamaeleonidae",
+            image:"images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg",
+            intro:"آفتاب‌پرست به چشم‌های متحرک، زبان بسیار بلند و توانایی تغییر رنگ بدن شهرت دارد.",
+            habitat:"جنگل‌ها و مناطق گرمسیری آفریقا و ماداگاسکار",
+            food:"حشرات",
+            lifespan:"بسته به گونه متفاوت است",
+            family:"آفتاب‌پرستان",
+            fact:"آفتاب‌پرست می‌تواند دو چشم خود را تا حد زیادی مستقل از یکدیگر حرکت دهد."
+        },
+
+        {
+            name:"کروکودیل نیل",
+            english:"Nile Crocodile",
+            scientific:"Crocodylus niloticus",
+            image:"images/crocodile.jpg",
+            intro:"کروکودیل نیل خزنده‌ای بزرگ و شکارچی است که در رودخانه‌ها و تالاب‌های آفریقا زندگی می‌کند.",
+            habitat:"رودخانه‌ها و تالاب‌های آفریقا",
+            food:"ماهی، پرندگان و پستانداران",
+            lifespan:"حدود ۵۰ تا ۷۰ سال",
+            family:"کروکودیلان",
+            fact:"چشم‌ها و سوراخ‌های بینی کروکودیل در بالای سر قرار دارند و به آن اجازه می‌دهند هنگام شنا بخش زیادی از بدنش را زیر آب پنهان کند."
+        },
+
+        {
+            name:"ایگوانای سبز",
+            english:"Green Iguana",
+            scientific:"Iguana iguana",
+            image:"images/jose-g-ortega-castro-xNnD16R2YaM-unsplash.jpg",
+            intro:"ایگوانای سبز مارمولکی بزرگ و درخت‌زی است که بیشتر وقت خود را روی شاخه‌ها می‌گذراند.",
+            habitat:"جنگل‌های گرمسیری آمریکای مرکزی و جنوبی",
+            food:"عمدتاً برگ و میوه",
+            lifespan:"حدود ۱۰ تا ۱۵ سال",
+            family:"ایگوانایان",
+            fact:"ایگواناها شناگران خوبی هستند و می‌توانند با کمک دم قدرتمندشان در آب حرکت کنند."
+        },
+
+        {
+            name:"مار پیتون",
+            english:"Burmese Python",
+            scientific:"Python bivittatus",
+            image:"images/istockphoto-1249203484-1024x1024.jpg",
+            intro:"پیتون برمه‌ای ماری بزرگ و غیرسمی است که با پیچیدن بدن خود به دور شکار آن را مهار می‌کند.",
+            habitat:"جنگل‌ها و تالاب‌های جنوب شرق آسیا",
+            food:"پستانداران و پرندگان",
+            lifespan:"حدود ۲۰ تا ۲۵ سال",
+            family:"پیتونان",
+            fact:"مارها فک‌هایی با اتصال بسیار انعطاف‌پذیر دارند و می‌توانند شکارهایی بزرگ‌تر از قطر سر خود را ببلعند."
+        },
+
+        {
+            name:"لاک‌پشت دریایی سبز",
+            english:"Green Sea Turtle",
+            scientific:"Chelonia mydas",
+            image:"images/sea-turtle.jpg",
+            intro:"لاک‌پشت دریایی سبز خزنده‌ای دریازی است که بخش زیادی از زندگی خود را در آب می‌گذراند.",
+            habitat:"اقیانوس‌های گرمسیری و نیمه‌گرمسیری",
+            food:"عمدتاً علف‌های دریایی و جلبک",
+            lifespan:"چندین دهه",
+            family:"لاک‌پشتان دریایی",
+            fact:"لاک‌پشت‌های دریایی برای تخم‌گذاری معمولاً به ساحلی بازمی‌گردند که خودشان در آن متولد شده‌اند."
+        }
+
+    ]
+},
+
+amphibians:{
+    title:"دوزیستان",
+    description:"موجوداتی که زندگی آن‌ها با آب و خشکی پیوند خورده است.",
+    items:[
+
+        {
+            name:"قورباغه درختی چشم‌قرمز",
+            english:"Red-eyed Tree Frog",
+            scientific:"Agalychnis callidryas",
+            image:"images/tree-frog.jpg",
+            intro:"این قورباغه به چشم‌های قرمز درخشان و رنگ‌های سبز و آبی بدنش معروف است.",
+            habitat:"جنگل‌های بارانی آمریکای مرکزی",
+            food:"حشرات",
+            lifespan:"حدود ۵ سال",
+            family:"قورباغه‌های درختی",
+            fact:"رنگ چشم‌های درخشان آن می‌تواند شکارچی را برای لحظه‌ای غافلگیر کند و فرصت فرار بدهد."
+        },
+
+        {
+            name:"قورباغه زهرآگین طلایی",
+            english:"Golden Poison Frog",
+            scientific:"Phyllobates terribilis",
+            image:"images/travis-leery-X6K-Yt3BO1U-unsplash.jpg",
+            intro:"این قورباغه کوچک با رنگ زرد درخشان خود شناخته می‌شود و یکی از سمی‌ترین مهره‌داران شناخته‌شده است.",
+            habitat:"جنگل‌های بارانی کلمبیا",
+            food:"مورچه‌ها و حشرات کوچک",
+            lifespan:"حدود ۵ تا ۱۰ سال",
+            family:"قورباغه‌های زهرآگین",
+            fact:"رنگ روشن بدن آن نوعی هشدار طبیعی برای شکارچیان است."
+        },
+
+        {
+            name:"آکسولوتل",
+            english:"Axolotl",
+            scientific:"Ambystoma mexicanum",
+            image:"images/istockphoto-1127773536-1024x1024.jpg",
+            intro:"آکسولوتل نوعی سمندر آبزی است که ویژگی‌های لاروی خود را حتی پس از رسیدن به بلوغ حفظ می‌کند.",
+            habitat:"دریاچه‌ها و کانال‌های مکزیک",
+            food:"کرم‌ها و جانوران آبزی کوچک",
+            lifespan:"حدود ۱۰ تا ۱۵ سال",
+            family:"سمندریان",
+            fact:"آکسولوتل توانایی شگفت‌انگیزی در بازسازی اندام‌هایی مانند پا و بخش‌هایی از بافت‌های بدن دارد."
+        },
+
+        {
+            name:"سمندر آتشین",
+            english:"Fire Salamander",
+            scientific:"Salamandra salamandra",
+            image:"images/daniel-schiefner-4dZQBsS-n5k-unsplash.jpg",
+            intro:"سمندر آتشین دوزیستی سیاه‌رنگ با لکه‌ها یا نوارهای زرد است که در مناطق مرطوب زندگی می‌کند.",
+            habitat:"جنگل‌های مرطوب اروپا",
+            food:"حشرات، کرم‌ها و بی‌مهرگان کوچک",
+            lifespan:"حدود ۱۰ تا ۲۰ سال",
+            family:"سمندریان",
+            fact:"رنگ زرد و سیاه بدن این سمندر به شکارچیان هشدار می‌دهد که ممکن است ترشحات پوستی دفاعی داشته باشد."
+        },
+
+        {
+            name:"وزغ معمولی",
+            english:"Common Toad",
+            scientific:"Bufo bufo",
+            image:"images/gary-ellis-3MNj6RiiBD0-unsplash.jpg",
+            intro:"وزغ معمولی دوزیستی مقاوم است که در بسیاری از مناطق اروپا یافت می‌شود و بیشتر در شب فعالیت می‌کند.",
+            habitat:"جنگل‌ها، باغ‌ها و علفزارهای اروپا",
+            food:"حشرات و بی‌مهرگان",
+            lifespan:"حدود ۱۰ تا ۱۲ سال",
+            family:"وزغیان",
+            fact:"وزغ‌ها با زبان چسبناک خود حشرات را به سرعت شکار می‌کنند."
+        }
+
+    ]
+},
+
+fish:{
+    title:"ماهی‌ها",
+    description:"به دنیای رنگارنگ و شگفت‌انگیز آبزیان سفر کنید.",
+    items:[
+
+        {
+            name:"کوسه سفید بزرگ",
+            english:"Great White Shark",
+            scientific:"Carcharodon carcharias",
+            image:"images/shark.jpg",
+            intro:"کوسه سفید بزرگ یکی از شناخته‌شده‌ترین شکارچیان اقیانوس است و نقش مهمی در تعادل اکوسیستم دریایی دارد.",
+            habitat:"اقیانوس‌های معتدل و گرم",
+            food:"ماهی‌ها و پستانداران دریایی",
+            lifespan:"حدود ۳۰ تا ۷۰ سال",
+            family:"لامنیدان",
+            fact:"کوسه‌ها اسکلت استخوانی ندارند؛ اسکلت آن‌ها از غضروف ساخته شده است."
+        },
+
+        {
+            name:"ماهی دلقک",
+            english:"Clownfish",
+            scientific:"Amphiprion ocellaris",
+            image:"images/clownfish.jpg",
+            intro:"ماهی دلقک ماهی کوچکی با نوارهای نارنجی و سفید است که معمولاً در میان شاخک‌های شقایق دریایی زندگی می‌کند.",
+            habitat:"آب‌های گرم اقیانوس هند و آرام",
+            food:"جلبک‌ها و جانوران ریز دریایی",
+            lifespan:"حدود ۶ تا ۱۰ سال",
+            family:"ماهیان شقایقی",
+            fact:"در گروه‌های ماهی دلقک، بزرگ‌ترین فرد ماده است و در صورت مرگ او، نر غالب می‌تواند تغییر جنسیت دهد."
+        },
+
+        {
+            name:"اسب دریایی",
+            english:"Seahorse",
+            scientific:"Hippocampus",
+            image:"images/david-clode-1zglnBe3QJw-unsplash.jpg",
+            intro:"اسب دریایی ماهی کوچکی با سر شبیه اسب است که به صورت عمودی شنا می‌کند و دم گیرنده دارد.",
+            habitat:"آب‌های کم‌عمق و علفزارهای دریایی",
+            food:"پلانکتون و سخت‌پوستان بسیار کوچک",
+            lifespan:"حدود ۱ تا ۵ سال",
+            family:"اسب‌ماهی‌ها",
+            fact:"در اسب‌های دریایی، این ماهی نر است که تخم‌ها را در کیسه مخصوص خود حمل می‌کند."
+        },
+
+        {
+            name:"ماهی فایتر",
+            english:"Siamese Fighting Fish",
+            scientific:"Betta splendens",
+            image:"images/khoa-pham-AlILu_tcjE8-unsplash.jpg",
+            intro:"ماهی فایتر به باله‌های زیبا و رنگ‌های درخشانش معروف است و بومی آب‌های شیرین جنوب شرق آسیاست.",
+            habitat:"آبگیرها و شالیزارهای جنوب شرق آسیا",
+            food:"حشرات و لاروهای آن‌ها",
+            lifespan:"حدود ۲ تا ۵ سال",
+            family:"گورامیان",
+            fact:"این ماهی اندامی ویژه برای استفاده از اکسیژن هوای سطح آب دارد."
+        },
+
+        {
+            name:"ماهی بادکنکی",
+            english:"Pufferfish",
+            scientific:"Tetraodontidae",
+            image:"images/stelio-puccinelli-HwehA9tWEzw-unsplash.jpg",
+            intro:"ماهی بادکنکی هنگام احساس خطر می‌تواند با بلعیدن آب یا هوا بدن خود را متورم کند.",
+            habitat:"آب‌های گرمسیری و نیمه‌گرمسیری",
+            food:"نرم‌تنان و سخت‌پوستان",
+            lifespan:"بسته به گونه متفاوت است",
+            family:"بادکنک‌ماهیان",
+            fact:"برخی گونه‌های این خانواده دارای سمی بسیار قوی به نام تترودوتوکسین هستند."
+        }
+
+    ]
+},
+
+arthropods:{
+    title:"بندپایان",
+    description:"با حشرات و دیگر بندپایان شگفت‌انگیز طبیعت آشنا شوید.",
+    items:[
+
+        {
+            name:"پروانه مونارک",
+            english:"Monarch Butterfly",
+            scientific:"Danaus plexippus",
+            image:"images/joshua-j-cotten-PBlsPZugQpA-unsplash.jpg",
+            intro:"پروانه مونارک با بال‌های نارنجی و خطوط سیاه شناخته می‌شود و به مهاجرت‌های طولانی خود شهرت دارد.",
+            habitat:"آمریکای شمالی و مناطق گرم‌تر اطراف آن",
+            food:"شهد گل‌ها",
+            lifespan:"چند هفته تا چند ماه، بسته به نسل",
+            family:"پروانه‌های شیرین‌بال",
+            fact:"برخی نسل‌های مونارک هزاران کیلومتر مهاجرت می‌کنند تا به مناطق زمستان‌گذرانی برسند."
+        },
+
+        {
+            name:"زنبور عسل",
+            english:"Western Honey Bee",
+            scientific:"Apis mellifera",
+            image:"images/mat-sestak-7rU7zsBp9rI-unsplash.jpg",
+            intro:"زنبور عسل حشره‌ای اجتماعی است که در کلونی زندگی می‌کند و نقش مهمی در گرده‌افشانی گیاهان دارد.",
+            habitat:"باغ‌ها، علفزارها و مناطق گل‌دار",
+            food:"شهد و گرده گل‌ها",
+            lifespan:"از چند هفته تا چند ماه، بسته به نقش",
+            family:"زنبوریان",
+            fact:"زنبورهای کارگر با حرکات خاصی شبیه رقص، محل منابع غذایی را به دیگر اعضای کلونی نشان می‌دهند."
+        },
+
+        {
+            name:"کفشدوزک",
+            english:"Ladybug",
+            scientific:"Coccinellidae",
+            image:"images/tom-winkler-bozKVL_NRi4-unsplash.jpg",
+            intro:"کفشدوزک حشره‌ای کوچک و رنگارنگ است که بسیاری از گونه‌های آن از شته‌ها تغذیه می‌کنند.",
+            habitat:"باغ‌ها، مزارع و علفزارها",
+            food:"شته‌ها و حشرات کوچک",
+            lifespan:"حدود یک سال",
+            family:"کفشدوزکان",
+            fact:"یک کفشدوزک می‌تواند در طول زندگی خود تعداد زیادی شته بخورد و به حفاظت طبیعی از گیاهان کمک کند."
+        },
+
+        {
+            name:"رتیل",
+            english:"Tarantula",
+            scientific:"Theraphosidae",
+            image:"images/nareeta-martin-27tNNoueX7c-unsplash.jpg",
+            intro:"رتیل نوعی عنکبوت بزرگ و پرمو است که بیشتر در مناطق گرمسیری و نیمه‌گرمسیری یافت می‌شود.",
+            habitat:"جنگل‌ها و مناطق خشک",
+            food:"حشرات و جانوران کوچک",
+            lifespan:"در برخی گونه‌ها ماده‌ها چندین دهه",
+            family:"رتیلان",
+            fact:"در بسیاری از گونه‌های رتیل، ماده‌ها نسبت به نرها عمر بسیار طولانی‌تری دارند."
+        },
+
+        {
+            name:"عقرب",
+            english:"Scorpion",
+            scientific:"Scorpiones",
+            image:"images/andrey-tikhonovskiy-wucrF8300GA-unsplash.jpg",
+            intro:"عقرب بندپایی شکارچی است که با چنگال‌ها و دم بندبند خود شناخته می‌شود.",
+            habitat:"بیابان‌ها و مناطق گرم و خشک",
+            food:"حشرات و بندپایان کوچک",
+            lifespan:"حدود ۲ تا ۱۰ سال، بسته به گونه",
+            family:"عقربان",
+            fact:"عقرب‌ها زیر نور فرابنفش می‌توانند درخششی آبی یا سبز از خود نشان دهند."
+        }
+
+    ]
+},
+
+invertebrates:{
+    title:"سایر بی‌مهرگان",
+    description:"موجوداتی شگفت‌انگیز که بدون ستون مهره زندگی می‌کنند.",
+    items:[
+
+        {
+            name:"اختاپوس",
+            english:"Common Octopus",
+            scientific:"Octopus vulgaris",
+            image:"images/kostas-morfiris-qs1r3BWKLGs-unsplash.jpg",
+            intro:"اختاپوس جانوری دریایی با هشت بازو و توانایی تغییر رنگ و بافت پوست است. این جانور از باهوش‌ترین بی‌مهرگان به شمار می‌رود.",
+            habitat:"بسترهای سنگی و صخره‌های دریایی",
+            food:"خرچنگ‌ها و نرم‌تنان",
+            lifespan:"معمولاً ۱ تا ۲ سال",
+            family:"سرپایان",
+            fact:"اختاپوس‌ها سه قلب دارند و خون آن‌ها به دلیل وجود هموسیانین رنگی متمایل به آبی دارد."
+        },
+
+        {
+            name:"عروس دریایی",
+            english:"Moon Jellyfish",
+            scientific:"Aurelia aurita",
+            image:"images/luella-wong-Q3xH4BoiZf4-unsplash.jpg",
+            intro:"عروس دریایی جانوری ژله‌ای و شناور است که با انقباض بدن خود در آب حرکت می‌کند.",
+            habitat:"دریاها و اقیانوس‌ها",
+            food:"پلانکتون و جانوران ریز آبزی",
+            lifespan:"بسته به گونه متفاوت است",
+            family:"کیسه‌تنان",
+            fact:"عروس دریایی مغز و قلب مرکزی ندارد و شبکه‌ای از سلول‌های عصبی فعالیت‌های آن را هماهنگ می‌کند."
+        },
+
+        {
+            name:"ستاره دریایی",
+            english:"Sea Star",
+            scientific:"Asteroidea",
+            image:"images/pedro-lastra-br-Xdb9KE0Q-unsplash.jpg",
+            intro:"ستاره دریایی جانوری دریازی است که اغلب پنج بازو دارد و روی بستر دریا حرکت می‌کند.",
+            habitat:"بستر دریاها و اقیانوس‌ها",
+            food:"صدف‌ها و جانوران کوچک دریایی",
+            lifespan:"بسته به گونه متفاوت است",
+            family:"خارپوستان",
+            fact:"بسیاری از ستاره‌های دریایی توانایی بازسازی بازوهای آسیب‌دیده خود را دارند."
+        },
+
+        {
+            name:"حلزون باغی",
+            english:"Garden Snail",
+            scientific:"Cornu aspersum",
+            image:"images/jonathan-gohner-M8lkSFUipqc-unsplash.jpg",
+            intro:"حلزون باغی نرم‌تنی با صدف مارپیچی است که با کمک پای عضلانی خود حرکت می‌کند.",
+            habitat:"باغ‌ها و محیط‌های مرطوب",
+            food:"برگ‌ها و مواد گیاهی",
+            lifespan:"حدود ۲ تا ۵ سال",
+            family:"حلزون‌های خشکی‌زی",
+            fact:"حلزون‌ها با استفاده از ساختاری دندانه‌دار به نام رادولا، غذا را می‌تراشند."
+        },
+
+        {
+            name:"ماهی مرکب",
+            english:"Squid",
+            scientific:"Teuthida",
+            image:"images/diane-picchiottino-dW0gfo__uU8-unsplash.jpg",
+            intro:"ماهی مرکب نرم‌تنی دریایی است که بدنی کشیده، بازوها و توانایی حرکت سریع با بیرون راندن آب دارد.",
+            habitat:"اقیانوس‌ها و دریاهای سراسر جهان",
+            food:"ماهی‌ها و سخت‌پوستان کوچک",
+            lifespan:"معمولاً حدود یک تا دو سال",
+            family:"سرپایان",
+            fact:"ماهی مرکب برای فرار از خطر می‌تواند جوهر تیره‌ای در آب آزاد کند و دید شکارچی را مختل کند."
+        }
+
+    ]
+}
+
+};
+
+/* =====================================
+   FOOTPRINT GENERATOR
+===================================== */
+
+function createFootprints() {
+
+    const trail = document.getElementById('footprintTrail');
+
+    if (!trail) return;
+
+    trail.innerHTML = '';
+
+    const positions = [
+
+        { right: '3%', top: '12%', rotation: '-25deg' },
+        { right: '8%', top: '20%', rotation: '15deg' },
+
+        { left: '4%', top: '36%', rotation: '25deg' },
+        { left: '9%', top: '44%', rotation: '-15deg' },
+
+        { right: '5%', top: '68%', rotation: '-20deg' },
+        { right: '10%', top: '76%', rotation: '20deg' }
+
+    ];
+
+    positions.forEach((position, index) => {
+
+        const paw = document.createElement('span');
+
+        paw.className = 'footprint';
+        paw.textContent = '🐾';
+
+        if (position.right) {
+            paw.style.right = position.right;
+        }
+
+        if (position.left) {
+            paw.style.left = position.left;
+        }
+
+        paw.style.top = position.top;
+        paw.style.setProperty('--paw-rotation', position.rotation);
+        paw.style.animationDelay = `${index * .15}s`;
+
+        trail.appendChild(paw);
+
+    });
+
+}
+
+/* =====================================
+   CREATE ANIMAL LIST
+===================================== */
+
+function showCategory(
+    category,
+    customItems = null,
+    customTitle = null,
+    customDescription = null
+) {
+
+    if (!customItems) {
+        document.getElementById('animalSearch').value = '';
+        document.getElementById('animalFilter').value = 'all';
+    }
+
+    const data = animals[category];
+
+    if (!data) return;
+
+    document.getElementById('categories').style.display = 'none';
+
+    const itemsToShow = customItems || data.items;
+    const headingTitle = customTitle || data.title;
+    const headingDescription = customDescription || data.description;
+
+    const section = document.getElementById('animalSection');
+
+    document.getElementById('categoryTitle').textContent = headingTitle;
+
+    document.getElementById('categoryDescription').textContent =
+        headingDescription;
+
+    document.getElementById('animalCount').textContent =
+        itemsToShow.length + ' حیوان';
+
+    const list = document.getElementById('animalList');
+
+    list.innerHTML = '';
+
+    itemsToShow.forEach((animal, index) => {
+
+        const item = document.createElement('details');
+        item.className = 'animal-item';
+
+        /* ANIMAL SUMMARY */
+
+        const summary = document.createElement('summary');
+        summary.className = 'animal-summary';
+
+        const thumb = document.createElement('img');
+
+        thumb.className = 'animal-thumb';
+        thumb.src = animal.image;
+        thumb.alt = animal.name;
+        thumb.loading = 'lazy';
+
+        const main = document.createElement('div');
+        main.className = 'animal-main';
+
+        const number = document.createElement('span');
+
+        number.className = 'animal-number';
+        number.textContent =
+            'ANIMAL ' + String(index + 1).padStart(2, '0');
+
+        const title = document.createElement('h3');
+        title.textContent = animal.name;
+
+        const description = document.createElement('p');
+        description.textContent = animal.intro;
+
+        const english = document.createElement('span');
+
+        english.className = 'animal-english';
+        english.textContent = animal.english;
+
+        main.append(
+            number,
+            title,
+            description,
+            english
+        );
+
+        if (animal.categoryTitle) {
+
+            const categoryLabel = document.createElement('span');
+
+            categoryLabel.className = 'result-category';
+            categoryLabel.textContent =
+                'گروه: ' + animal.categoryTitle;
+
+            main.appendChild(categoryLabel);
+        }
+
+        const icon = document.createElement('span');
+
+        icon.className = 'expand-icon';
+        icon.textContent = '+';
+
+        summary.append(
+            thumb,
+            main,
+            icon
+        );
+
+        /* ANIMAL DETAILS */
+
+        const details = document.createElement('div');
+        details.className = 'animal-details';
+
+        const layout = document.createElement('div');
+        layout.className = 'details-layout';
+
+        const largeImage = document.createElement('img');
+
+        largeImage.className = 'details-image';
+        largeImage.src = animal.image;
+        largeImage.alt = animal.name;
+        largeImage.loading = 'lazy';
+
+        const info = document.createElement('div');
+        info.className = 'details-info';
+
+        const name = document.createElement('h3');
+        name.textContent = animal.name;
+
+        const scientific = document.createElement('span');
+
+        scientific.className = 'scientific';
+        scientific.textContent = animal.scientific;
+
+        const intro = document.createElement('p');
+        intro.textContent = animal.intro;
+
+        /* ANIMAL FACTS */
+
+        const facts = document.createElement('div');
+        facts.className = 'facts';
+
+        const factItems = [
+
+            ['زیستگاه', animal.habitat],
+            ['نوع تغذیه', animal.food],
+            ['طول عمر', animal.lifespan],
+            ['خانواده جانوری', animal.family]
+
+        ];
+
+        factItems.forEach(([label, value]) => {
+
+            const box = document.createElement('div');
+            box.className = 'fact';
+
+            const span = document.createElement('span');
+            span.textContent = label;
+
+            const strong = document.createElement('strong');
+            strong.textContent = value;
+
+            box.append(
+                span,
+                strong
+            );
+
+            facts.appendChild(box);
+
+        });
+
+        /* FUN FACT */
+
+        const funFact = document.createElement('div');
+        funFact.className = 'fun-fact';
+
+        const funTitle = document.createElement('h4');
+        funTitle.textContent = '✦ آیا می‌دانستید؟';
+
+        const funText = document.createElement('p');
+        funText.textContent = animal.fact;
+
+        funFact.append(
+            funTitle,
+            funText
+        );
+
+        info.append(
+            name,
+            scientific,
+            intro,
+            facts,
+            funFact
+        );
+
+        layout.append(
+            largeImage,
+            info
+        );
+
+        details.appendChild(layout);
+
+        item.append(
+            summary,
+            details
+        );
+
+        /* فقط یک حیوان در هر لحظه باز باشد */
+
+        item.addEventListener('toggle', () => {
+
+            if (item.open) {
+
+                list.querySelectorAll('.animal-item[open]').forEach(other => {
+
+                    if (other !== item) {
+                        other.open = false;
+                    }
+
+                });
+
+            }
+
+        });
+
+        list.appendChild(item);
+
+    });
+
+    /* نمایش بخش حیوانات */
+
+    section.classList.add('active');
+
+    /* ساخت ردپاها */
+
+    createFootprints();
+
+    section.scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+
+}
+
+/* =====================================
+   GLOBAL ANIMAL SEARCH
+===================================== */
+
+const searchInput = document.getElementById('animalSearch');
+
+const categoryFilter = document.getElementById('animalFilter');
+
+function normalizeText(value) {
+
+    return String(value || '')
+        .toLocaleLowerCase('fa')
+        .trim();
+
+}
+
+function searchAnimals() {
+
+    const query = normalizeText(searchInput.value);
+
+    const selectedCategory = categoryFilter.value;
+
+    const allAnimals = [];
+
+    Object.entries(animals).forEach(([key, group]) => {
+
+        group.items.forEach(animal => {
+
+            allAnimals.push({
+
+                ...animal,
+
+                categoryKey: key,
+
+                categoryTitle: group.title
+
+            });
+
+        });
+
+    });
+
+    const results = allAnimals.filter(animal => {
+
+        const matchesCategory =
+            selectedCategory === 'all' ||
+            animal.categoryKey === selectedCategory;
+
+        const searchable = normalizeText([
+
+            animal.name,
+            animal.english,
+            animal.scientific
+
+        ].join(' '));
+
+        return matchesCategory &&
+            (!query || searchable.includes(query));
+
+    });
+
+    const categories = document.getElementById('categories');
+
+    const section = document.getElementById('animalSection');
+
+    categories.style.display = 'none';
+
+    section.classList.add('active');
+
+    const title = selectedCategory === 'all'
+        ? 'نتایج جست‌وجوی حیوانات'
+        : animals[selectedCategory].title;
+
+    const description = query
+        ? `نتایج پیدا شده برای «${searchInput.value.trim()}»`
+        : 'فهرست حیوانات این گروه را مرور کنید.';
+
+    document.getElementById('categoryTitle').textContent = title;
+
+    document.getElementById('categoryDescription').textContent =
+        description;
+
+    document.getElementById('animalCount').textContent =
+        results.length + ' حیوان پیدا شد';
+
+    const list = document.getElementById('animalList');
+
+    if (!results.length) {
+
+        list.innerHTML = `
+            <div class="no-results">
+                <strong>حیوانی پیدا نشد!</strong>
+                نام واردشده را بررسی کن یا فیلتر گروه جانوری را روی «همه گروه‌های جانوری» قرار بده.
+            </div>
+        `;
+
+        createFootprints();
+
+        section.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+        });
+
+        return;
+    }
+
+    const firstCategory = results[0].categoryKey;
+
+    showCategory(
+        firstCategory,
+        results,
+        title,
+        description
+    );
+
+}
+
+/* =====================================
+   CLEAR SEARCH
+===================================== */
+
+function clearAnimalSearch() {
+
+    searchInput.value = '';
+
+    categoryFilter.value = 'all';
+
+    document.getElementById('animalSection').classList.remove('active');
+
+    document.getElementById('categories').style.display = 'grid';
+
+    document.getElementById('animalList').innerHTML = '';
+
+    document.getElementById('categories').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+
+}
+
+searchInput.addEventListener('input', searchAnimals);
+
+categoryFilter.addEventListener('change', searchAnimals);
+
+/* =====================================
+   BACK TO CATEGORIES
+===================================== */
+
+function backToCategories() {
+
+    document.getElementById('animalSection').classList.remove('active');
+
+    document.getElementById('categories').style.display = 'grid';
+
+    document.getElementById('animalSearch').value = '';
+
+    document.getElementById('animalFilter').value = 'all';
+
+    document.getElementById('animalList').innerHTML = '';
+
+    document.getElementById('categories').scrollIntoView({
+        behavior: 'smooth',
+        block: 'start'
+    });
+
+}
+
+</script>
+
+</body>
+</html>
+
+
+
+
+
+

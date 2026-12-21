@@ -1,0 +1,1040 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>ساعت‌های بازدید | دنیای حیات‌وحش</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+:root {
+    --green: #49796B;
+    --deep-green: #31584C;
+    --cream: #FBF8ED;
+    --paper: #fffdf6;
+    --ink: #353832;
+    --muted: #777D75;
+    --line: #deddd3;
+    --gold: #D5B66A;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font: inherit;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+header {
+    background: var(--green);
+    color: white;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 4px 18px #203b3020;
+}
+
+.navwrap {
+    width: min(1200px, 92%);
+    min-height: 80px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+    white-space: nowrap;
+}
+
+.brand img {
+    width: 46px;
+    height: 46px;
+    object-fit: contain;
+}
+
+nav {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    font-size: 14px;
+}
+
+nav > a,
+.dropbtn {
+    color: white;
+    background: none;
+    border: none;
+    padding: 12px 0;
+    cursor: pointer;
+}
+
+nav > a:hover,
+.dropbtn:hover {
+    color: #f3d994;
+}
+
+/* Dropdown */
+
+.dropdown {
+    position: relative;
+}
+
+.dropmenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    right: -12px;
+
+    min-width: 210px;
+    padding: 9px;
+
+    background: var(--paper);
+    color: var(--ink);
+
+    border-radius: 13px;
+    box-shadow: 0 12px 30px #0002;
+}
+
+.dropdown:hover .dropmenu,
+.dropdown:focus-within .dropmenu {
+    display: grid;
+}
+
+.dropmenu a {
+    padding: 11px;
+    border-radius: 8px;
+}
+
+.dropmenu a:hover {
+    background: #e8f0eb;
+}
+
+.nav-cta {
+    background: var(--gold);
+    color: #263f36;
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+.hamb {
+    display: none;
+    background: transparent;
+    color: white;
+    border: 1px solid #ffffff80;
+    border-radius: 9px;
+    padding: 8px 12px;
+    cursor: pointer;
+}
+
+
+/* =========================
+   PAGE INTRODUCTION
+========================= */
+
+.container {
+    width: min(1200px, 92%);
+    margin: auto;
+}
+
+.hero {
+    padding: 65px 0 35px;
+    text-align: center;
+}
+
+.eyebrow {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.hero h1 {
+    font-family: 'Estedad', sans-serif;
+    font-size: clamp(28px, 4vw, 43px);
+    margin: 12px 0;
+}
+
+.hero p {
+    color: var(--muted);
+    line-height: 2;
+    max-width: 650px;
+    margin: auto;
+}
+
+
+/* =========================
+   OPENING HOURS SECTION
+========================= */
+
+.hours-section {
+    padding: 35px 0 85px;
+}
+
+.hours-container {
+    width: min(1200px, 94%);
+    margin: auto;
+    text-align: center;
+}
+
+
+/* TODAY */
+
+.today-box {
+    padding: 25px 15px 70px;
+}
+
+.today-label {
+    color: #555b54;
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.today-date {
+    color: var(--green);
+    font-weight: 700;
+}
+
+.today-time {
+    font-family: 'Estedad', sans-serif;
+    font-size: clamp(30px, 5vw, 54px);
+    font-weight: 800;
+    color: #383b37;
+    direction: rtl;
+    line-height: 1.5;
+}
+
+.today-status {
+    display: inline-block;
+    margin-top: 15px;
+    padding: 6px 18px;
+    border-radius: 30px;
+    background: #e5efe7;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.today-status.closed {
+    background: #f3e5df;
+    color: #a65340;
+}
+
+
+/* FUTURE DAYS */
+
+.week-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    margin-top: 15px;
+}
+
+.day-item {
+    min-height: 155px;
+    padding: 15px 12px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    border-left: 1px solid var(--line);
+}
+
+.day-item:last-child {
+    border-left: none;
+}
+
+.day-name {
+    font-size: 16px;
+    line-height: 1.9;
+    color: #454a44;
+}
+
+.day-date {
+    font-size: 14px;
+    color: var(--muted);
+    margin-bottom: 10px;
+}
+
+.day-time {
+    font-family: 'Estedad', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    line-height: 1.8;
+    color: #343a35;
+}
+
+.day-closed {
+    color: #a65340;
+    font-weight: 700;
+    font-size: 15px;
+}
+
+
+/* SEE ALL HOURS */
+
+.all-hours {
+    display: inline-block;
+    margin-top: 75px;
+
+    font-size: 16px;
+    font-weight: 700;
+
+    color: var(--deep-green);
+    border-bottom: 1px solid transparent;
+    padding-bottom: 5px;
+
+    transition: 0.3s;
+}
+
+.all-hours:hover {
+    border-color: var(--green);
+    color: var(--green);
+}
+
+
+/* =========================
+   EXTRA INFORMATION
+========================= */
+
+.info-section {
+    background: #f0f2e9;
+    padding: 55px 0;
+}
+
+.info-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.info-card {
+    background: var(--paper);
+    padding: 25px;
+    border-radius: 18px;
+    border: 1px solid #e8e4d8;
+    transition: 0.3s;
+}
+
+.info-card:hover {
+    transform: translateY(-4px);
+}
+
+.info-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 14px;
+
+    display: grid;
+    place-items: center;
+
+    background: #e5f0ea;
+    color: var(--green);
+
+    margin-bottom: 15px;
+    font-size: 21px;
+}
+
+.info-card h3 {
+    font-family: 'Estedad', sans-serif;
+    font-size: 17px;
+}
+
+.info-card p {
+    color: var(--muted);
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #263f36;
+    color: #eaf1e9;
+    padding: 30px 0;
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+footer p {
+    color: #d0ddd4;
+    font-size: 13px;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 900px) {
+
+    .hamb {
+        display: block;
+    }
+
+    nav {
+        display: none;
+
+        position: absolute;
+        top: 80px;
+        right: 0;
+        left: 0;
+
+        background: var(--green);
+        padding: 15px 4%;
+
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    nav.open {
+        display: flex;
+    }
+
+    .dropmenu {
+        position: static;
+        box-shadow: none;
+        margin: 5px 0;
+    }
+
+    .week-grid {
+        grid-template-columns: repeat(3, 1fr);
+        row-gap: 15px;
+    }
+
+    .day-item:nth-child(3) {
+        border-left: none;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+
+@media (max-width: 560px) {
+
+    .hero {
+        padding: 40px 0 20px;
+    }
+
+    .hours-section {
+        padding: 20px 0 55px;
+    }
+
+    .today-box {
+        padding-bottom: 40px;
+    }
+
+    .week-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .day-item:nth-child(3) {
+        border-left: 1px solid var(--line);
+    }
+
+    .day-item:nth-child(2n) {
+        border-left: none;
+    }
+
+    .day-item {
+        min-height: 135px;
+    }
+
+    .info-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .all-hours {
+        margin-top: 40px;
+    }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header>
+
+    <div class="navwrap">
+
+        <a class="brand" href="index.html">
+
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+
+            <span>دنیای حیات‌وحش</span>
+
+        </a>
+
+
+        <button
+            class="hamb"
+            onclick="document.querySelector('nav').classList.toggle('open')"
+            aria-label="باز کردن منو"
+        >
+            ☰
+        </button>
+
+
+        <nav>
+
+            <a href="index.html">صفحه اصلی</a>
+
+            <a href="animals.html">حیوانات</a>
+
+            <a href="habitats.html">زیستگاه‌ها</a>
+
+            <a href="conservation.html">حفاظت از حیات‌وحش</a>
+
+
+            <div class="dropdown">
+
+                <button class="dropbtn">
+                    بازدید و بلیت⌄
+                </button>
+
+                <div class="dropmenu">
+
+                    <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+
+                    <a href="tickets.html">رزرو و خرید بلیت</a>
+
+                    <a href="opening-hours.html">ساعت‌های بازدید</a>
+
+                    <a href="map.html">نقشه باغ‌وحش</a>
+
+                    <a href="facilities.html">امکانات رفاهی</a>
+
+                </div>
+
+            </div>
+
+
+            <a href="about.html">درباره ما</a>
+
+            <a href="contact.html">تماس با ما</a>
+
+            <a class="nav-cta" href="tickets.html">
+                خرید بلیت
+            </a>
+
+        </nav>
+
+    </div>
+
+</header>
+
+
+
+<!-- =========================
+     MAIN
+========================= -->
+
+<main>
+
+
+    <!-- INTRODUCTION -->
+
+    <section class="hero">
+
+        <div class="container">
+
+            <span class="eyebrow">
+                برای بازدید خود برنامه‌ریزی کنید
+            </span>
+
+            <h1>
+                ساعت‌های بازدید باغ‌وحش
+            </h1>
+
+            <p>
+                برنامه روزانه باغ‌وحش را مشاهده کن و
+                برای یک روز خاطره‌انگیز در دنیای حیات‌وحش آماده شو.
+            </p>
+
+        </div>
+
+    </section>
+
+
+
+    <!-- OPENING HOURS -->
+
+    <section class="hours-section">
+
+        <div class="hours-container">
+
+
+            <!-- TODAY -->
+
+            <div class="today-box">
+
+                <div class="today-label">
+
+                    امروز،
+
+                    <span class="today-date" id="todayDate">
+                        در حال بارگذاری...
+                    </span>
+
+                </div>
+
+
+                <div class="today-time" id="todayHours">
+                    --
+                </div>
+
+
+                <div class="today-status" id="todayStatus">
+                    در حال بررسی...
+                </div>
+
+            </div>
+
+
+
+            <!-- NEXT SIX DAYS -->
+
+            <div class="week-grid" id="weekGrid">
+
+                <!-- JavaScript fills this section -->
+
+            </div>
+
+
+
+            <!-- ALL HOURS LINK -->
+
+            <a href="tickets.html" class="all-hours">
+
+                مشاهده و رزرو بلیت ←
+
+            </a>
+
+
+        </div>
+
+    </section>
+
+
+
+    <!-- ADDITIONAL INFORMATION -->
+
+    <section class="info-section">
+
+        <div class="container">
+
+            <div class="info-grid">
+
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ◷
+                    </div>
+
+                    <h3>
+                        بهترین زمان بازدید
+                    </h3>
+
+                    <p>
+                        ساعات ابتدایی روز فرصت مناسبی برای
+                        گشت‌وگذار و دیدن بخش‌های مختلف باغ‌وحش است.
+                    </p>
+
+                </div>
+
+
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ⏳
+                    </div>
+
+                    <h3>
+                        مدت زمان بازدید
+                    </h3>
+
+                    <p>
+                        برای بازدید کامل از بخش‌های مختلف،
+                        زمان کافی در برنامه روزانه خود در نظر بگیر.
+                    </p>
+
+                </div>
+
+
+
+                <div class="info-card">
+
+                    <div class="info-icon">
+                        ♧
+                    </div>
+
+                    <h3>
+                        پیش از مراجعه
+                    </h3>
+
+                    <p>
+                        پیش از حرکت، برنامه روزانه را بررسی کن
+                        و در صورت نیاز بلیت خود را رزرو کن.
+                    </p>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer>
+
+    <div class="container">
+
+        <div>
+
+            <strong>
+                دنیای حیات‌وحش
+            </strong>
+
+            <p>
+                ماجراجویی، یادگیری و حفاظت از طبیعت
+            </p>
+
+        </div>
+
+
+        <p>
+            برای اطلاعات بیشتر درباره بازدید،
+            با ما در ارتباط باشید.
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- =========================
+     JAVASCRIPT
+========================= -->
+
+<script>
+
+/*
+    برنامه ساعت‌های هفتگی باغ‌وحش
+
+    عدد روزها در JavaScript:
+    0 = یکشنبه
+    1 = دوشنبه
+    2 = سه‌شنبه
+    3 = چهارشنبه
+    4 = پنجشنبه
+    5 = جمعه
+    6 = شنبه
+
+    ساعت هر روز را می‌توان جداگانه تغییر داد.
+*/
+
+const openingHours = {
+
+    0: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    1: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    2: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    3: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    4: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    5: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false },
+    6: { open: "۱۰:۰۰", close: "۱۶:۰۰", closed: false }
+
+};
+
+
+/* =========================
+   DATE FORMATTING
+========================= */
+
+// نام روزها به فارسی
+
+const persianDays = [
+    "یکشنبه",
+    "دوشنبه",
+    "سه‌شنبه",
+    "چهارشنبه",
+    "پنجشنبه",
+    "جمعه",
+    "شنبه"
+];
+
+
+// فرمت تاریخ فارسی
+
+const persianDateFormatter = new Intl.DateTimeFormat(
+    "fa-IR-u-ca-persian",
+    {
+        day: "numeric",
+        month: "long",
+        year: "numeric"
+    }
+);
+
+
+// نمایش ساعت
+
+function formatHours(day) {
+
+    if (day.closed) {
+        return "تعطیل";
+    }
+
+    return day.open + " تا " + day.close;
+
+}
+
+
+/* =========================
+   DISPLAY TODAY
+========================= */
+
+function showToday() {
+
+    const now = new Date();
+
+    // تشخیص روز جاری
+
+    const todayNumber = now.getDay();
+
+    // دریافت برنامه امروز
+
+    const todaySchedule = openingHours[todayNumber];
+
+
+    // نمایش تاریخ امروز
+
+    document.getElementById("todayDate").textContent =
+        persianDateFormatter.format(now);
+
+
+    // نمایش نام روز و ساعت
+
+    document.getElementById("todayHours").textContent =
+        formatHours(todaySchedule);
+
+
+    // وضعیت تعطیلی یا فعالیت
+
+    const status = document.getElementById("todayStatus");
+
+    if (todaySchedule.closed) {
+
+        status.textContent = "امروز باغ‌وحش تعطیل است";
+
+        status.classList.add("closed");
+
+    } else {
+
+        status.textContent = "امروز پذیرای بازدیدکنندگان هستیم";
+
+        status.classList.remove("closed");
+
+    }
+
+}
+
+
+/* =========================
+   DISPLAY NEXT SIX DAYS
+========================= */
+
+function showNextDays() {
+
+    const weekGrid = document.getElementById("weekGrid");
+
+    weekGrid.innerHTML = "";
+
+
+    const today = new Date();
+
+
+    // نمایش شش روز آینده
+
+    for (let i = 1; i <= 6; i++) {
+
+        const futureDate = new Date(today);
+
+        futureDate.setDate(today.getDate() + i);
+
+
+        // تشخیص روز هفته
+
+        const dayNumber = futureDate.getDay();
+
+        // دریافت ساعت همان روز
+
+        const schedule = openingHours[dayNumber];
+
+
+        // نام روز
+
+        const dayName = persianDays[dayNumber];
+
+
+        // تاریخ
+
+        const dateText =
+            persianDateFormatter.format(futureDate);
+
+
+        // ساخت کارت
+
+        const dayItem = document.createElement("div");
+
+        dayItem.className = "day-item";
+
+
+        // نام روز
+
+        const name = document.createElement("div");
+
+        name.className = "day-name";
+
+        name.textContent = dayName;
+
+
+        // تاریخ روز
+
+        const date = document.createElement("div");
+
+        date.className = "day-date";
+
+        date.textContent = dateText;
+
+
+        // ساعت
+
+        const time = document.createElement("div");
+
+        if (schedule.closed) {
+
+            time.className = "day-closed";
+
+        } else {
+
+            time.className = "day-time";
+
+        }
+
+        time.textContent = formatHours(schedule);
+
+
+        // اضافه کردن به کارت
+
+        dayItem.appendChild(name);
+
+        dayItem.appendChild(date);
+
+        dayItem.appendChild(time);
+
+
+        // نمایش کارت در صفحه
+
+        weekGrid.appendChild(dayItem);
+
+    }
+
+}
+
+
+/* =========================
+   INITIALIZE PAGE
+========================= */
+
+function initializeOpeningHours() {
+
+    showToday();
+
+    showNextDays();
+
+}
+
+
+// اجرای برنامه هنگام بارگذاری صفحه
+
+initializeOpeningHours();
+
+
+</script>
+
+
+</body>
+</html>
+
+

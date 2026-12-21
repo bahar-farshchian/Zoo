@@ -1,0 +1,1537 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>باغ وحش | دنیای شگفت‌انگیز حیوانات</title>
+
+<!-- آیکون سایت و لوگو -->
+<link rel="icon" type="image/webp" href="logo.webp">
+
+<!-- Tailwind -->
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- فونت فارسی -->
+<link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+
+<style>
+
+/* =========================
+   GENERAL
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #FBF8ED;
+    font-family: 'Vazirmatn', sans-serif;
+    color: #333;
+}
+
+h1, h2, h3, h4 {
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+}
+
+button, input {
+    font-family: 'Vazirmatn', sans-serif;
+}
+
+a {
+    text-decoration: none;
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header {
+    background: #49796B;
+    color: rgb(226, 118, 118);
+
+    width: 100%;
+    height: 80px;
+
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    z-index: 1000;
+
+    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
+}
+
+.header-container {
+    max-width: 1450px;
+    height: 80px;
+
+    margin: auto;
+    padding: 0 30px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+
+/* LOGO */
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.site-logo {
+    width: 75px;
+    height: 65px;
+    object-fit: contain;
+}
+
+
+/* NAVIGATION */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+
+.nav-link {
+    color: white;
+    font-size: 13px;
+    font-weight: 500;
+
+    white-space: nowrap;
+
+    background: none;
+    border: none;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #DCECE4;
+}
+
+.arrow {
+    display: inline-block;
+    margin-right: 5px;
+    transition: transform 0.3s;
+}
+
+.menu-trigger.active .arrow {
+    transform: rotate(180deg);
+}
+
+
+/* SEARCH */
+
+.search-box {
+    display: flex;
+    align-items: center;
+
+    background: white;
+    border-radius: 25px;
+
+    padding: 4px 10px;
+
+    width: 185px;
+    height: 40px;
+    flex-shrink: 0;
+}
+
+.search-box input {
+    width: 100%;
+    border: none;
+    outline: none;
+
+    background: transparent;
+
+    color: #333;
+    font-size: 12px;
+}
+
+.search-box input::placeholder {
+    color: #888;
+}
+
+.search-box button {
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+
+/* MOBILE BUTTON */
+
+.menu-button {
+    display: none;
+
+    background: none;
+    border: none;
+
+    color: white;
+    font-size: 27px;
+
+    cursor: pointer;
+}
+
+
+/* =========================
+   DROPDOWN MENUS
+========================= */
+
+.mega-menu {
+    display: none;
+
+    position: absolute;
+    top: 80px;
+    right: 0;
+
+    width: 100%;
+
+    background: white;
+    color: #333;
+
+    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
+
+    border-top: 1px solid #eee;
+}
+
+.mega-menu.open {
+    display: block;
+}
+
+.mega-menu-inner {
+    max-width: 1300px;
+    margin: auto;
+
+    padding: 30px;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 40px;
+}
+
+.menu-column h3 {
+    font-size: 23px;
+    color: #31584C;
+    margin-bottom: 15px;
+}
+
+.menu-column p {
+    color: #777;
+    font-size: 13px;
+    line-height: 2;
+    margin-bottom: 15px;
+}
+
+.menu-column a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 10px;
+    margin-bottom: 5px;
+
+    color: #444;
+    font-size: 14px;
+
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.menu-column a:hover {
+    background: #EDF4F0;
+    color: #49796B;
+    padding-right: 18px;
+}
+
+.menu-icon {
+    font-size: 21px;
+}
+
+
+/* MENU IMAGE */
+
+.menu-image {
+    height: 250px;
+
+    position: relative;
+    border-radius: 15px;
+    overflow: hidden;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.menu-image:hover img {
+    transform: scale(1.05);
+}
+
+.menu-image-text {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+
+    width: 100%;
+    padding: 35px 20px 18px;
+
+    color: white;
+    font-family: 'Estedad', sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+
+    background: linear-gradient(
+        transparent,
+        rgba(0,0,0,0.8)
+    );
+}
+
+
+/* =========================
+   MAIN CONTENT
+========================= */
+
+main {
+    padding-top: 80px;
+}
+
+
+/* =========================
+   EDITORIAL SECTIONS
+========================= */
+
+.editorial-section {
+    min-height: 650px;
+
+    padding: 100px 8%;
+
+    background: #FBF8ED;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.section-inner {
+    max-width: 1450px;
+    width: 100%;
+
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+
+    align-items: center;
+    gap: 75px;
+}
+
+
+/* TEXT */
+
+.editorial-text {
+    max-width: 600px;
+}
+
+.editorial-text h1,
+.editorial-text h2 {
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+
+    color: #333333;
+
+    font-size: clamp(30px, 4vw, 52px);
+    line-height: 1.7;
+
+    margin-bottom: 22px;
+}
+
+.editorial-text p {
+    color: #555555;
+
+    font-size: 16px;
+    line-height: 2.4;
+
+    margin-bottom: 28px;
+}
+
+
+/* IMAGE */
+
+.editorial-image {
+    width: 100%;
+    height: 430px;
+
+    object-fit: cover;
+
+    border-radius: 8% 14% 10% 7%;
+}
+
+
+/* ALTERNATE SECTIONS */
+
+.editorial-section.reverse .section-inner {
+    direction: ltr;
+}
+
+.editorial-section.reverse .editorial-text {
+    direction: rtl;
+}
+
+
+/* BUTTON */
+
+.outline-button {
+    display: inline-block;
+
+    padding: 14px 30px;
+
+    border: 2px solid #49796B;
+    border-radius: 18px;
+
+    color: #31584C;
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition: 0.3s;
+}
+
+.outline-button:hover {
+    background: #49796B;
+    color: white;
+
+    transform: translateY(-3px);
+}
+
+
+/* =========================
+   MEMBERSHIP SECTION
+========================= */
+
+.membership-section {
+    background: #F2EEDF;
+    padding: 100px 8%;
+}
+
+.membership-inner {
+    max-width: 1450px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    align-items: center;
+    gap: 65px;
+}
+
+.membership-image {
+    width: 100%;
+    height: 430px;
+
+    object-fit: cover;
+
+    border-radius: 12% 7% 12% 7%;
+}
+
+.membership-form {
+    display: flex;
+    gap: 10px;
+
+    max-width: 500px;
+}
+
+.membership-form input {
+    flex: 1;
+    min-width: 0;
+
+    padding: 15px;
+
+    border: 1px solid #49796B;
+    border-radius: 10px;
+
+    outline: none;
+    background: white;
+
+    font-size: 14px;
+}
+
+.membership-form input:focus {
+    box-shadow: 0 0 0 3px rgba(73,121,107,0.15);
+}
+
+.membership-form button {
+    padding: 12px 22px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #49796B;
+    color: white;
+
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.membership-form button:hover {
+    background: #31584C;
+}
+
+.membership-message {
+    font-size: 13px;
+    margin-top: 15px;
+    color: #31584C;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #31584C;
+    color: white;
+
+    padding: 35px 8%;
+}
+
+.footer-inner {
+    max-width: 1300px;
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+.footer-logo {
+    width: 75px;
+    height: 65px;
+    object-fit: contain;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.footer-links a {
+    color: white;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.footer-links a:hover {
+    color: #C7E1D3;
+}
+
+.footer-copy {
+    text-align: center;
+    font-size: 12px;
+    margin-top: 25px;
+    opacity: 0.8;
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+
+    .navigation {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .search-box {
+        width: 145px;
+    }
+
+}
+
+
+@media (max-width: 900px) {
+
+    .header-container {
+        padding: 0 20px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+
+        position: absolute;
+        top: 80px;
+        right: 0;
+
+        width: 100%;
+
+        background: #49796B;
+
+        flex-direction: column;
+        align-items: stretch;
+
+        padding: 20px;
+        gap: 17px;
+
+        max-height: calc(100vh - 80px);
+        overflow-y: auto;
+    }
+
+    .navigation.active {
+        display: flex;
+    }
+
+    .nav-link {
+        font-size: 14px;
+        text-align: right;
+    }
+
+    .search-box {
+        width: 100%;
+    }
+
+    .mega-menu {
+        position: static;
+        width: 100%;
+
+        box-shadow: none;
+        border: none;
+        border-radius: 8px;
+    }
+
+    .mega-menu-inner {
+        grid-template-columns: 1fr;
+        padding: 15px;
+        gap: 15px;
+    }
+
+    .menu-image {
+        height: 160px;
+    }
+
+    .site-logo {
+        width: 65px;
+        height: 58px;
+    }
+
+    .editorial-section {
+        min-height: auto;
+        padding: 75px 6%;
+    }
+
+    .section-inner,
+    .membership-inner {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .editorial-image,
+    .membership-image {
+        height: 300px;
+    }
+
+    .editorial-section.reverse .section-inner {
+        direction: rtl;
+    }
+
+    .membership-section {
+        padding: 75px 6%;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        text-align: center;
+    }
+
+}
+
+
+@media (max-width: 500px) {
+
+    .editorial-text h1,
+    .editorial-text h2 {
+        font-size: 29px;
+    }
+
+    .editorial-text p {
+        font-size: 14px;
+    }
+
+    .editorial-image,
+    .membership-image {
+        height: 240px;
+    }
+
+    .membership-form {
+        flex-direction: column;
+    }
+
+    .membership-form button {
+        width: 100%;
+    }
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="main-header">
+
+    <div class="header-container">
+
+        <!-- LOGO -->
+
+        <a href="index.html" class="logo-container">
+
+            <img
+                src="logo.webp"
+                alt="لوگوی باغ وحش"
+                class="site-logo"
+            >
+
+        </a>
+
+
+        <!-- MOBILE MENU -->
+
+        <button
+            class="menu-button"
+            onclick="toggleMobileMenu()"
+            aria-label="باز کردن منو"
+        >
+            ☰
+        </button>
+
+
+        <!-- NAVIGATION -->
+
+        <nav id="navigation" class="navigation">
+
+
+            <a href="index.html" class="nav-link">
+                صفحه اصلی
+            </a>
+
+
+            <!-- ANIMALS -->
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('animalsMenu', this)"
+            >
+                حیوانات
+                <span class="arrow">⌄</span>
+            </button>
+
+
+            <!-- HABITATS -->
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('habitatsMenu', this)"
+            >
+                زیستگاه‌ها
+                <span class="arrow">⌄</span>
+            </button>
+
+
+            <!-- CONSERVATION -->
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('conservationMenu', this)"
+            >
+                حفاظت از حیات وحش
+                <span class="arrow">⌄</span>
+            </button>
+
+
+            <!-- ABOUT -->
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('aboutMenu', this)"
+            >
+                درباره ما
+                <span class="arrow">⌄</span>
+            </button>
+
+
+            <!-- VISIT -->
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('visitMenu', this)"
+            >
+                بازدید و بلیت
+                <span class="arrow">⌄</span>
+            </button>
+
+
+            <!-- SEARCH -->
+
+            <form
+                action="animals.html"
+                method="GET"
+                class="search-box"
+            >
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="جستجوی حیوان..."
+                    aria-label="جستجوی حیوان"
+                >
+
+                <button type="submit" aria-label="جستجو">
+                    🔍
+                </button>
+
+            </form>
+
+        </nav>
+
+    </div>
+
+
+    <!-- =====================================
+         ANIMALS MENU
+    ====================================== -->
+
+    <div class="mega-menu" id="animalsMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>دنیای حیوانات</h3>
+
+                <p>
+                    با گونه‌های شگفت‌انگیز جانوری آشنا شوید.
+                </p>
+
+                <a href="animals.html">
+                    <span class="menu-icon">🐾</span>
+                    دیدن حیوانات
+                </a>
+
+                <a href="animal-webcams.html">
+                    <span class="menu-icon">📹</span>
+                    وب‌کم حیوانات
+                </a>
+
+                <a href="habitats.html">
+                    <span class="menu-icon">🌳</span>
+                    زیستگاه‌ها
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/nikolay-tchaouchev-ttpNCevA1tA-unsplash.jpg"
+                    alt="حیوانات"
+                >
+
+                <div class="menu-image-text">
+                    دنیای شگفت‌انگیز حیوانات
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         HABITATS MENU
+    ====================================== -->
+
+    <div class="mega-menu" id="habitatsMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>زیستگاه‌های طبیعی</h3>
+
+                <p>
+                    زیستگاه‌های مختلف زمین را کشف کنید.
+                </p>
+
+                <a href="habitats.html">
+                    <span class="menu-icon">🌍</span>
+                    مشاهده همه زیستگاه‌ها
+                </a>
+
+                <a href="habitats.html#savanna">
+                    <span class="menu-icon">🦒</span>
+                    ساوانا و علفزارها
+                </a>
+
+                <a href="habitats.html#forest">
+                    <span class="menu-icon">🌲</span>
+                    جنگل‌های بارانی
+                </a>
+
+                <a href="habitats.html#polar">
+                    <span class="menu-icon">❄️</span>
+                    مناطق قطبی
+                </a>
+
+                <a href="habitats.html#ocean">
+                    <span class="menu-icon">🌊</span>
+                    اقیانوس‌ها و دریاها
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/forest.jpg"
+                    alt="جنگل"
+                >
+
+                <div class="menu-image-text">
+                    خانه طبیعی حیوانات
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         CONSERVATION MENU
+    ====================================== -->
+
+    <div class="mega-menu" id="conservationMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>حفاظت از حیات وحش</h3>
+
+                <p>
+                    آینده طبیعت به حفاظت امروز ما وابسته است.
+                </p>
+
+                <a href="conservation.html">
+                    <span class="menu-icon">🌱</span>
+                    آشنایی با حفاظت از طبیعت
+                </a>
+
+                <a href="endangered-species.html">
+                    <span class="menu-icon">🐼</span>
+                    گونه‌های در معرض خطر
+                </a>
+
+                <a href="wildlife-projects.html">
+                    <span class="menu-icon">🌍</span>
+                    پروژه‌های حفاظت
+                </a>
+
+                <a href="education.html">
+                    <span class="menu-icon">📚</span>
+                    آموزش و آگاهی‌رسانی
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/wildlife-conservation.jpg"
+                    alt="حفاظت از حیات وحش"
+                >
+
+                <div class="menu-image-text">
+                    از حیات وحش محافظت کنیم
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         ABOUT MENU
+    ====================================== -->
+
+    <div class="mega-menu" id="aboutMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>درباره باغ وحش</h3>
+
+                <p>
+                    با داستان، اهداف و فعالیت‌های ما آشنا شوید.
+                </p>
+
+                <a href="about.html">
+                    <span class="menu-icon">🏡</span>
+                    معرفی باغ وحش
+                </a>
+
+                <a href="our-mission.html">
+                    <span class="menu-icon">🎯</span>
+                    مأموریت و اهداف ما
+                </a>
+
+                <a href="our-team.html">
+                    <span class="menu-icon">👥</span>
+                    تیم ما
+                </a>
+
+                <a href="contact.html">
+                    <span class="menu-icon">📞</span>
+                    تماس با ما
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/nature-lake.jpg"
+                    alt="طبیعت"
+                >
+
+                <div class="menu-image-text">
+                    همراه با طبیعت و حیات وحش
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =====================================
+         VISIT MENU
+    ====================================== -->
+
+    <div class="mega-menu" id="visitMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>برنامه‌ریزی بازدید</h3>
+
+                <p>
+                    برای یک روز خاطره‌انگیز در باغ وحش آماده شوید.
+                </p>
+
+                <a href="visit-planning.html">
+                    <span class="menu-icon">📅</span>
+                    برنامه‌ریزی بازدید
+                </a>
+
+                <a href="opening-hours.html">
+                    <span class="menu-icon">🕒</span>
+                    ساعت‌های بازدید
+                </a>
+
+                <a href="map.html">
+                    <span class="menu-icon">🗺️</span>
+                    نقشه و راهنما
+                </a>
+
+                <a href="facilities.html">
+                    <span class="menu-icon">☕</span>
+                    امکانات
+                </a>
+
+                <a href="tickets.html">
+                    <span class="menu-icon">🎟️</span>
+                    خرید بلیت
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/deer-nature.jpg"
+                    alt="بازدید از طبیعت"
+                >
+
+                <div class="menu-image-text">
+                    یک روز خاطره‌انگیز در باغ وحش
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+
+<!-- =====================================
+     MAIN CONTENT
+===================================== -->
+
+<main>
+
+
+    <!-- SECTION 1: INTRODUCTION -->
+
+    <section class="editorial-section">
+
+        <div class="section-inner">
+
+            <div class="editorial-text">
+
+                <h1>
+                    به دنیای شگفت‌انگیز حیوانات خوش آمدید
+                </h1>
+
+                <p>
+                    به دنیایی سرشار از زیبایی، طبیعت و حیات وحش قدم بگذارید.
+                    با حیوانات شگفت‌انگیز آشنا شوید و زیبایی‌های دنیای طبیعت را کشف کنید.
+                </p>
+
+                <a href="animals.html" class="outline-button">
+                    کشف دنیای حیوانات ←
+                </a>
+
+            </div>
+
+            <img
+                class="editorial-image"
+                src="images/sung-jin-cho-Ld1zZ8Io3So-unsplash.jpg"
+                alt="حیات وحش آفریقا"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SECTION 2: ANIMALS -->
+
+    <section class="editorial-section reverse">
+
+        <div class="section-inner">
+
+            <div class="editorial-text">
+
+                <h2>
+                    با حیوانات شگفت‌انگیز آشنا شوید
+                </h2>
+
+                <p>
+                    از شیرهای باشکوه و فیل‌های عظیم‌الجثه تا پرندگان رنگارنگ
+                    و حیوانات کمیاب؛ دنیای متنوع حیوانات را کشف کنید.
+                </p>
+
+                <a href="animals.html" class="outline-button">
+                    دیدن حیوانات ←
+                </a>
+
+            </div>
+
+            <img
+                class="editorial-image"
+                src="images/leandra-giger-9bkk-ou1JIU-unsplash.jpg"
+                alt="ببر"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SECTION 3: HABITATS -->
+
+    <section class="editorial-section">
+
+        <div class="section-inner">
+
+            <div class="editorial-text">
+
+                <h2>
+                    زیستگاه‌های شگفت‌انگیز طبیعت
+                </h2>
+
+                <p>
+                    از جنگل‌های بارانی تا دشت‌های آفریقا و مناطق قطبی،
+                    با محیط زندگی گونه‌های مختلف جانوری آشنا شوید.
+                </p>
+
+                <a href="habitats.html" class="outline-button">
+                    کشف زیستگاه‌ها ←
+                </a>
+
+            </div>
+
+            <img
+                class="editorial-image"
+                src="images/wilkins-morales-eLcPJeK_Unk-unsplash.jpg"
+                alt="جنگل طبیعی"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SECTION 4: CONSERVATION -->
+
+    <section class="editorial-section reverse">
+
+        <div class="section-inner">
+
+            <div class="editorial-text">
+
+                <h2>
+                    برای آینده حیات وحش تلاش کنیم
+                </h2>
+
+                <p>
+                    هر گونه جانوری نقش مهمی در طبیعت دارد.
+                    با شناخت گونه‌های در معرض خطر و حمایت از برنامه‌های حفاظتی،
+                    به آینده بهتر طبیعت کمک کنیم.
+                </p>
+
+                <a href="conservation.html" class="outline-button">
+                    آشنایی با حفاظت از حیات وحش ←
+                </a>
+
+            </div>
+
+            <img
+                class="editorial-image"
+                src="images/wildlife-conservation.jpg"
+                alt="حفاظت از حیات وحش"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SECTION 5: VISIT -->
+
+    <section class="editorial-section">
+
+        <div class="section-inner">
+
+            <div class="editorial-text">
+
+                <h2>
+                    یک روز متفاوت در باغ وحش تجربه کنید
+                </h2>
+
+                <p>
+                    با خانواده و دوستان خود از دنیای حیوانات دیدن کنید،
+                    مسیر بازدید خود را برنامه‌ریزی کنید و لحظاتی خاطره‌انگیز بسازید.
+                </p>
+
+                <a href="visit-planning.html" class="outline-button">
+                    برنامه‌ریزی بازدید ←
+                </a>
+
+            </div>
+
+            <img
+                class="editorial-image"
+                src="images/dusan-veverkolog-ah7KHxYg6Ow-unsplash.jpg"
+                alt="طبیعت و حیوانات"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+
+    <!-- SECTION 6: MEMBERSHIP -->
+
+    <section class="membership-section">
+
+        <div class="membership-inner">
+
+            <div class="editorial-text">
+
+                <h2>
+                    با دنیای حیات وحش در ارتباط باشید
+                </h2>
+
+                <p>
+                    اولین نفری باشید که از اخبار باغ وحش، داستان‌های حیوانات،
+                    رویدادها و فعالیت‌های حفاظت از گونه‌های در معرض خطر باخبر می‌شوید.
+                </p>
+
+                <form class="membership-form" id="membershipForm">
+
+                    <input
+                        type="email"
+                        id="memberEmail"
+                        placeholder="آدرس ایمیل شما"
+                        required
+                    >
+
+                    <button type="submit">
+                        عضویت
+                    </button>
+
+                </form>
+
+                <p
+                    id="membershipMessage"
+                    class="membership-message"
+                    aria-live="polite"
+                ></p>
+
+            </div>
+
+            <img
+                class="membership-image"
+                src="images/wildlife.jpg"
+                alt="حیات وحش"
+                loading="lazy"
+            >
+
+        </div>
+
+    </section>
+
+
+</main>
+
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <div class="footer-inner">
+
+        <a href="index.html">
+            <img
+                src="logo.webp"
+                alt="لوگوی باغ وحش"
+                class="footer-logo"
+            >
+        </a>
+
+        <div class="footer-links">
+
+            <a href="index.html">صفحه اصلی</a>
+
+            <a href="animals.html">حیوانات</a>
+
+            <a href="habitats.html">زیستگاه‌ها</a>
+
+            <a href="conservation.html">حفاظت از حیات وحش</a>
+
+            <a href="about.html">درباره ما</a>
+
+            <a href="contact.html">تماس با ما</a>
+
+        </div>
+
+    </div>
+
+    <p class="footer-copy">
+        © تمامی حقوق این وب‌سایت متعلق به باغ وحش است.
+    </p>
+
+</footer>
+
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+
+/* OPEN AND CLOSE DROPDOWN MENUS */
+
+function toggleDropdown(menuId, button) {
+
+    const selectedMenu = document.getElementById(menuId);
+
+    const allMenus = document.querySelectorAll('.mega-menu');
+
+    const allButtons = document.querySelectorAll('.menu-trigger');
+
+    const wasOpen = selectedMenu.classList.contains('open');
+
+
+    // بستن تمام منوها
+
+    allMenus.forEach(menu => {
+        menu.classList.remove('open');
+    });
+
+    allButtons.forEach(btn => {
+        btn.classList.remove('active');
+        btn.setAttribute('aria-expanded', 'false');
+    });
+
+
+    // باز کردن منوی انتخاب شده
+
+    if (!wasOpen) {
+
+        selectedMenu.classList.add('open');
+
+        button.classList.add('active');
+
+        button.setAttribute('aria-expanded', 'true');
+
+    }
+
+}
+
+
+
+/* MOBILE MENU */
+
+function toggleMobileMenu() {
+
+    const navigation = document.getElementById('navigation');
+
+    navigation.classList.toggle('active');
+
+}
+
+
+
+/* CLOSE MENU WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click', function(event) {
+
+    if (!event.target.closest('.main-header')) {
+
+        document.querySelectorAll('.mega-menu').forEach(menu => {
+            menu.classList.remove('open');
+        });
+
+        document.querySelectorAll('.menu-trigger').forEach(button => {
+            button.classList.remove('active');
+            button.setAttribute('aria-expanded', 'false');
+        });
+
+    }
+
+});
+
+
+
+/* CLOSE MOBILE MENU AFTER NAVIGATION */
+
+document.querySelectorAll('.mega-menu a, .navigation > a').forEach(link => {
+
+    link.addEventListener('click', function() {
+
+        document.getElementById('navigation').classList.remove('active');
+
+    });
+
+});
+
+
+
+/* MEMBERSHIP FORM - DEMO */
+
+document.getElementById('membershipForm').addEventListener('submit', function(event) {
+
+    event.preventDefault();
+
+    const email = document.getElementById('memberEmail').value;
+
+    const message = document.getElementById('membershipMessage');
+
+    message.textContent = 'از علاقه شما به حیات وحش سپاسگزاریم!';
+
+    this.reset();
+
+});
+
+
+</script>
+
+
+</body>
+</html>
+
+
+
+

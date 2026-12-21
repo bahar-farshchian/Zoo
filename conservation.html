@@ -1,0 +1,2284 @@
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>حفاظت از حیات وحش | باغ وحش طبیعت</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+    --green: #49796B;
+    --dark-green: #203F35;
+    --light-green: #EAF1EC;
+    --cream: #F7F6F0;
+    --orange: #D88B55;
+    --text: #26372F;
+    --muted: #748078;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Vazirmatn', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button,
+input {
+    font-family: inherit;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+    border: none;
+    box-shadow: none;
+}
+
+.container {
+    width: min(1180px, 90%);
+    margin: auto;
+}
+
+.section {
+    padding: 110px 0;
+}
+
+.section-label {
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 800;
+    margin-bottom: 15px;
+}
+
+.section-title {
+    font-size: clamp(29px, 4vw, 45px);
+    line-height: 1.6;
+    font-weight: 800;
+    color: var(--dark-green);
+}
+
+.section-description {
+    color: var(--muted);
+    line-height: 2.2;
+    font-size: 15px;
+    max-width: 650px;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 14px 27px;
+    border-radius: 50px;
+    background: var(--green);
+    color: white;
+    font-size: 14px;
+    font-weight: 700;
+    transition: .3s;
+}
+
+.btn:hover {
+    background: var(--dark-green);
+    transform: translateY(-4px);
+}
+
+.btn-light {
+    background: white;
+    color: var(--dark-green);
+}
+
+.btn-light:hover {
+    background: var(--light-green);
+    color: var(--dark-green);
+}
+
+
+/* =========================
+   HEADER
+========================= */
+
+.main-header {
+    background: #49796B;
+    color: white;
+    position: relative;
+    z-index: 1000;
+}
+
+.header-container {
+    width: 94%;
+    max-width: 1450px;
+    margin: auto;
+    min-height: 90px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.logo-container {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.site-logo {
+    width: 68px;
+    height: 68px;
+    object-fit: contain;
+}
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-link {
+    color: white;
+    font-size: 13px;
+    font-weight: 600;
+    background: none;
+    border: none;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: .25s;
+    padding: 12px 0;
+}
+
+.nav-link:hover {
+    color: #E2D6B9;
+}
+
+.menu-trigger {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.arrow {
+    font-size: 16px;
+    transition: .3s;
+}
+
+.menu-trigger.active .arrow {
+    transform: rotate(180deg);
+}
+
+.search-box {
+    display: flex;
+    align-items: center;
+    background: rgba(255,255,255,.15);
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 30px;
+    padding: 5px 12px;
+}
+
+.search-box input {
+    width: 125px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: white;
+    font-size: 11px;
+}
+
+.search-box input::placeholder {
+    color: rgba(255,255,255,.8);
+}
+
+.search-box button {
+    background: none;
+    border: none;
+    color: white;
+    cursor: pointer;
+    font-size: 17px;
+}
+
+.menu-button {
+    display: none;
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 27px;
+    cursor: pointer;
+}
+
+
+/* MEGA MENU */
+
+.mega-menu {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: 100%;
+    background: white;
+    color: var(--text);
+    display: none;
+    box-shadow: 0 18px 35px rgba(0,0,0,.1);
+    animation: menuAppear .25s ease;
+}
+
+.mega-menu.show {
+    display: block;
+}
+
+@keyframes menuAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.mega-menu-inner {
+    width: min(1100px, 90%);
+    margin: auto;
+    padding: 35px 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+.menu-column h3 {
+    font-size: 21px;
+    color: var(--dark-green);
+    margin-bottom: 12px;
+}
+
+.menu-column p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-bottom: 20px;
+    line-height: 2;
+}
+
+.menu-column a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.menu-column a:hover {
+    color: var(--green);
+    transform: translateX(-5px);
+}
+
+.menu-icon {
+    font-size: 19px;
+}
+
+.menu-image {
+    height: 230px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 16px;
+}
+
+.menu-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.menu-image-text {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 100%;
+    padding: 25px;
+    color: white;
+    font-size: 18px;
+    font-weight: 800;
+    background: linear-gradient(transparent, rgba(0,0,0,.65));
+}
+
+
+/* =========================
+   HERO
+========================= */
+
+.hero {
+    min-height: 680px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    color: white;
+    background:
+        linear-gradient(90deg, rgba(10,32,25,.15), rgba(10,32,25,.85)),
+        url('images/deer-nature.jpg')
+        center/cover no-repeat;
+}
+
+.hero-content {
+    width: min(1180px, 90%);
+    margin: auto;
+    padding: 100px 0;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-tag {
+    display: inline-block;
+    padding: 9px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,.16);
+    backdrop-filter: blur(8px);
+    font-size: 12px;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    max-width: 700px;
+    font-size: clamp(40px, 6vw, 76px);
+    line-height: 1.45;
+    font-weight: 900;
+    margin-bottom: 22px;
+}
+
+.hero h1 span {
+    color: #D7B98D;
+}
+
+.hero p {
+    max-width: 550px;
+    line-height: 2.3;
+    font-size: 16px;
+    color: rgba(255,255,255,.85);
+    margin-bottom: 32px;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+
+/* =========================
+   INTRODUCTION
+========================= */
+
+.intro-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 85px;
+}
+
+.intro-image {
+    height: 520px;
+    overflow: hidden;
+    border-radius: 180px 180px 18px 18px;
+}
+
+.intro-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform .7s;
+}
+
+.intro-image:hover img {
+    transform: scale(1.05);
+}
+
+.intro-content .section-description {
+    margin: 22px 0 28px;
+}
+
+.intro-note {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-top: 30px;
+    padding-top: 22px;
+    border-top: 1px solid #DDE4DD;
+}
+
+.intro-note-icon {
+    width: 50px;
+    height: 50px;
+    flex-shrink: 0;
+    background: var(--light-green);
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 23px;
+}
+
+.intro-note p {
+    font-size: 13px;
+    color: var(--muted);
+    line-height: 2;
+}
+
+
+/* =========================
+   WHY CONSERVATION
+========================= */
+
+.why-section {
+    background: #EAF0E9;
+}
+
+.center-heading {
+    text-align: center;
+    margin: 0 auto 55px;
+}
+
+.center-heading .section-description {
+    margin: 12px auto 0;
+}
+
+.why-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+}
+
+.why-card {
+    padding: 15px 10px;
+    transition: .3s;
+}
+
+.why-card:hover {
+    transform: translateY(-8px);
+}
+
+.why-icon {
+    font-size: 36px;
+    margin-bottom: 20px;
+}
+
+.why-card h3 {
+    color: var(--dark-green);
+    font-size: 19px;
+    margin-bottom: 12px;
+}
+
+.why-card p {
+    font-size: 13px;
+    line-height: 2.2;
+    color: var(--muted);
+}
+
+
+/* =========================
+   DARK SECTION
+========================= */
+
+.dark-section {
+    background: var(--dark-green);
+    color: white;
+    padding: 100px 0;
+}
+
+.dark-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 70px;
+    align-items: center;
+}
+
+.dark-image {
+    height: 420px;
+    border-radius: 18px 160px 18px 18px;
+    overflow: hidden;
+}
+
+.dark-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.dark-section .section-label {
+    color: #C8B58D;
+}
+
+.dark-section .section-title {
+    color: white;
+}
+
+.dark-section .section-description {
+    color: rgba(255,255,255,.7);
+    margin: 20px 0 25px;
+}
+
+
+/* =========================
+   THREATS
+========================= */
+
+.threats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 55px 45px;
+    margin-top: 55px;
+}
+
+.threat-card {
+    display: grid;
+    grid-template-columns: 190px 1fr;
+    gap: 25px;
+    align-items: center;
+}
+
+.threat-image {
+    height: 210px;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.threat-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .5s;
+}
+
+.threat-card:hover .threat-image img {
+    transform: scale(1.08);
+}
+
+.threat-card h3 {
+    color: var(--dark-green);
+    font-size: 18px;
+    margin-bottom: 12px;
+}
+
+.threat-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2.1;
+}
+
+
+/* =========================
+   STATISTICS
+========================= */
+
+.stats-section {
+    background: #E7EEE7;
+    padding: 85px 0;
+}
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 35px;
+    text-align: center;
+    margin-top: 45px;
+}
+
+.stat-item h3 {
+    color: var(--green);
+    font-size: clamp(35px, 5vw, 55px);
+    font-weight: 900;
+    margin-bottom: 10px;
+}
+
+.stat-item p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 2;
+}
+
+.stats-source {
+    text-align: center;
+    margin-top: 35px;
+    font-size: 11px;
+    color: #87928B;
+}
+
+
+/* =========================
+   PROJECTS
+========================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr 1fr;
+    gap: 25px;
+    margin-top: 50px;
+}
+
+.project-card {
+    position: relative;
+    height: 390px;
+    overflow: hidden;
+    border-radius: 14px;
+    color: white;
+}
+
+.project-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: .6s;
+}
+
+.project-card:hover img {
+    transform: scale(1.08);
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(transparent 25%, rgba(12,35,26,.88));
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 25px;
+}
+
+.project-overlay span {
+    font-size: 12px;
+    color: #D7C39B;
+    margin-bottom: 10px;
+}
+
+.project-overlay h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+}
+
+.project-overlay p {
+    font-size: 12px;
+    line-height: 2;
+    color: rgba(255,255,255,.8);
+}
+
+
+/* =========================
+   ACTIONS
+========================= */
+
+.action-section {
+    background: #F0EEE5;
+}
+
+.action-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 75px;
+    align-items: center;
+}
+
+.action-image {
+    height: 500px;
+    overflow: hidden;
+    border-radius: 15px 150px 15px 15px;
+}
+
+.action-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.action-list {
+    margin-top: 28px;
+}
+
+.action-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    margin-bottom: 23px;
+}
+
+.action-check {
+    width: 35px;
+    height: 35px;
+    background: #DDE9DD;
+    border-radius: 50%;
+    color: var(--green);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+}
+
+.action-item h4 {
+    color: var(--dark-green);
+    font-size: 15px;
+    margin-bottom: 5px;
+}
+
+.action-item p {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 2;
+}
+
+
+/* =========================
+   JOIN CTA
+========================= */
+
+.join-section {
+    padding: 100px 0;
+    background:
+        linear-gradient(rgba(25,60,45,.85), rgba(25,60,45,.9)),
+        url('images/rainforest.jpg')
+        center/cover;
+    color: white;
+    text-align: center;
+}
+
+.join-section h2 {
+    font-size: clamp(30px, 4vw, 46px);
+    margin-bottom: 18px;
+}
+
+.join-section p {
+    color: rgba(255,255,255,.8);
+    line-height: 2.2;
+    font-size: 14px;
+    max-width: 650px;
+    margin: 0 auto 30px;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+
+footer {
+    background: #1D352D;
+    color: white;
+    padding: 65px 0 25px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 40px;
+    padding-bottom: 45px;
+}
+
+.footer-brand h3 {
+    font-size: 22px;
+    margin-bottom: 15px;
+}
+
+.footer-brand p {
+    font-size: 12px;
+    line-height: 2.2;
+    color: rgba(255,255,255,.65);
+    max-width: 280px;
+}
+
+.footer-column h4 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    color: rgba(255,255,255,.65);
+    font-size: 12px;
+    margin-bottom: 13px;
+    transition: .2s;
+}
+
+.footer-column a:hover {
+    color: white;
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,.12);
+    padding-top: 22px;
+    text-align: center;
+    font-size: 11px;
+    color: rgba(255,255,255,.5);
+}
+
+
+/* =========================
+   ANIMATIONS
+========================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+    transition: opacity .8s ease, transform .8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 1100px) {
+    .navigation {
+        gap: 13px;
+    }
+
+    .nav-link {
+        font-size: 11px;
+    }
+
+    .search-box input {
+        width: 95px;
+    }
+}
+
+@media (max-width: 900px) {
+
+    .header-container {
+        min-height: 75px;
+    }
+
+    .menu-button {
+        display: block;
+    }
+
+    .navigation {
+        display: none;
+        position: absolute;
+        top: 100%;
+        right: 0;
+        width: 100%;
+        background: #49796B;
+        padding: 20px 6%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 5px;
+    }
+
+    .navigation.mobile-open {
+        display: flex;
+    }
+
+    .nav-link {
+        width: 100%;
+        text-align: right;
+        padding: 13px 0;
+        font-size: 14px;
+    }
+
+    .search-box {
+        margin-top: 10px;
+    }
+
+    .search-box input {
+        width: 100%;
+    }
+
+    .mega-menu {
+        position: relative;
+        top: auto;
+    }
+
+    .mega-menu-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .menu-image {
+        height: 170px;
+    }
+
+    .intro-grid,
+    .dark-grid,
+    .action-grid {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .intro-image {
+        height: 400px;
+        max-width: 550px;
+        margin: auto;
+    }
+
+    .dark-image {
+        height: 350px;
+    }
+
+    .action-image {
+        height: 350px;
+    }
+
+    .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .section {
+        padding: 75px 0;
+    }
+
+    .hero {
+        min-height: 620px;
+    }
+
+    .hero h1 {
+        font-size: 39px;
+    }
+
+    .hero p {
+        font-size: 13px;
+    }
+
+    .why-grid {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .threats-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .threat-card {
+        grid-template-columns: 115px 1fr;
+        gap: 15px;
+    }
+
+    .threat-image {
+        height: 150px;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 35px;
+    }
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .project-card {
+        height: 330px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 30px 20px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .intro-image {
+        height: 340px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- =====================================
+     HEADER
+===================================== -->
+
+<header class="main-header">
+
+    <div class="header-container">
+
+        <a href="index.html" class="logo-container">
+            <img
+                src="logo.webp"
+                alt="لوگوی باغ وحش"
+                class="site-logo"
+            >
+        </a>
+
+        <button
+            class="menu-button"
+            onclick="toggleMobileMenu()"
+            aria-label="باز کردن منو"
+        >
+            ☰
+        </button>
+
+        <nav id="navigation" class="navigation">
+
+            <a href="index.html" class="nav-link">
+                صفحه اصلی
+            </a>
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('animalsMenu', this)"
+            >
+                حیوانات
+                <span class="arrow">⌄</span>
+            </button>
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('habitatsMenu', this)"
+            >
+                زیستگاه‌ها
+                <span class="arrow">⌄</span>
+            </button>
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('conservationMenu', this)"
+            >
+                حفاظت از حیات وحش
+                <span class="arrow">⌄</span>
+            </button>
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('aboutMenu', this)"
+            >
+                درباره ما
+                <span class="arrow">⌄</span>
+            </button>
+
+            <button
+                class="nav-link menu-trigger"
+                onclick="toggleDropdown('visitMenu', this)"
+            >
+                بازدید و بلیت
+                <span class="arrow">⌄</span>
+            </button>
+
+            <form
+                action="animals.html"
+                method="GET"
+                class="search-box"
+            >
+
+                <input
+                    type="search"
+                    name="q"
+                    placeholder="جستجوی حیوان..."
+                    aria-label="جستجوی حیوان"
+                >
+
+                <button type="submit" aria-label="جستجو">
+                    🔍
+                </button>
+
+            </form>
+
+        </nav>
+
+    </div>
+
+
+    <!-- ANIMALS MENU -->
+
+    <div class="mega-menu" id="animalsMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>دنیای حیوانات</h3>
+
+                <p>
+                    با گونه‌های شگفت‌انگیز جانوری آشنا شوید.
+                </p>
+
+                <a href="animals.html">
+                    <span class="menu-icon">🐾</span>
+                    دیدن حیوانات
+                </a>
+
+                <a href="animal-webcams.html">
+                    <span class="menu-icon">📹</span>
+                    وب‌کم حیوانات
+                </a>
+
+                <a href="habitats.html">
+                    <span class="menu-icon">🌳</span>
+                    زیستگاه‌ها
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/tiger.jpg"
+                    alt="حیوانات"
+                >
+
+                <div class="menu-image-text">
+                    دنیای شگفت‌انگیز حیوانات
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- HABITATS MENU -->
+
+    <div class="mega-menu" id="habitatsMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>زیستگاه‌های طبیعی</h3>
+
+                <p>
+                    زیستگاه‌های مختلف زمین را کشف کنید.
+                </p>
+
+                <a href="habitats.html">
+                    <span class="menu-icon">🌍</span>
+                    مشاهده همه زیستگاه‌ها
+                </a>
+
+                <a href="habitats.html#savanna">
+                    <span class="menu-icon">🦒</span>
+                    ساوانا و علفزارها
+                </a>
+
+                <a href="habitats.html#forest">
+                    <span class="menu-icon">🌲</span>
+                    جنگل‌های بارانی
+                </a>
+
+                <a href="habitats.html#polar">
+                    <span class="menu-icon">❄️</span>
+                    مناطق قطبی
+                </a>
+
+                <a href="habitats.html#ocean">
+                    <span class="menu-icon">🌊</span>
+                    اقیانوس‌ها و دریاها
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/forest.jpg"
+                    alt="جنگل"
+                >
+
+                <div class="menu-image-text">
+                    خانه طبیعی حیوانات
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- CONSERVATION MENU -->
+
+    <div class="mega-menu" id="conservationMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>حفاظت از حیات وحش</h3>
+
+                <p>
+                    آینده طبیعت به حفاظت امروز ما وابسته است.
+                </p>
+
+                <a href="conservation.html">
+                    <span class="menu-icon">🌱</span>
+                    آشنایی با حفاظت از طبیعت
+                </a>
+
+                <a href="wildlife-projects.html">
+                    <span class="menu-icon">🌍</span>
+                    پروژه‌های حفاظت
+                </a>
+
+                <a href="education.html">
+                    <span class="menu-icon">📚</span>
+                    آموزش و آگاهی‌رسانی
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/wildlife-conservation.jpg"
+                    alt="حفاظت از حیات وحش"
+                >
+
+                <div class="menu-image-text">
+                    از حیات وحش محافظت کنیم
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ABOUT MENU -->
+
+    <div class="mega-menu" id="aboutMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>درباره باغ وحش</h3>
+
+                <p>
+                    با داستان، اهداف و فعالیت‌های ما آشنا شوید.
+                </p>
+
+                <a href="about.html">
+                    <span class="menu-icon">🏡</span>
+                    معرفی باغ وحش
+                </a>
+
+                <a href="our-mission.html">
+                    <span class="menu-icon">🎯</span>
+                    مأموریت و اهداف ما
+                </a>
+
+                <a href="our-team.html">
+                    <span class="menu-icon">👥</span>
+                    تیم ما
+                </a>
+
+                <a href="contact.html">
+                    <span class="menu-icon">📞</span>
+                    تماس با ما
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/nature-lake.jpg"
+                    alt="طبیعت"
+                >
+
+                <div class="menu-image-text">
+                    همراه با طبیعت و حیات وحش
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- VISIT MENU -->
+
+    <div class="mega-menu" id="visitMenu">
+
+        <div class="mega-menu-inner">
+
+            <div class="menu-column">
+
+                <h3>برنامه‌ریزی بازدید</h3>
+
+                <p>
+                    برای یک روز خاطره‌انگیز در باغ وحش آماده شوید.
+                </p>
+
+                <a href="visit-planning.html">
+                    <span class="menu-icon">📅</span>
+                    برنامه‌ریزی بازدید
+                </a>
+
+                <a href="opening-hours.html">
+                    <span class="menu-icon">🕒</span>
+                    ساعت‌های بازدید
+                </a>
+
+                <a href="map.html">
+                    <span class="menu-icon">🗺️</span>
+                    نقشه و راهنما
+                </a>
+
+                <a href="facilities.html">
+                    <span class="menu-icon">☕</span>
+                    امکانات
+                </a>
+
+                <a href="tickets.html">
+                    <span class="menu-icon">🎟️</span>
+                    خرید بلیت
+                </a>
+
+            </div>
+
+            <div class="menu-image">
+
+                <img
+                    src="images/deer-nature.jpg"
+                    alt="بازدید از طبیعت"
+                >
+
+                <div class="menu-image-text">
+                    یک روز خاطره‌انگیز در باغ وحش
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</header>
+
+
+<!-- =====================================
+     HERO
+===================================== -->
+
+<section class="hero">
+
+    <div class="hero-content">
+
+        <span class="hero-tag">
+            🌿 آینده طبیعت در دستان ماست
+        </span>
+
+        <h1>
+            حفاظت از حیات وحش،
+            <span>حفاظت از آینده</span>
+        </h1>
+
+        <p>
+            هر گونه جانوری بخشی ارزشمند از تعادل طبیعت است.
+            با شناخت تهدیدهای محیط زیست و حمایت از برنامه‌های
+            حفاظتی، می‌توانیم برای حفظ تنوع زیستی زمین قدم برداریم.
+        </p>
+
+        <div class="hero-buttons">
+
+            <a href="#about-conservation" class="btn">
+                بیشتر بدانید ←
+            </a>
+
+            <a href="#take-action" class="btn btn-light">
+                چگونه کمک کنیم؟
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     INTRODUCTION
+===================================== -->
+
+<section class="section" id="about-conservation">
+
+    <div class="container intro-grid">
+
+        <div class="intro-image reveal">
+
+            <img
+                src="images/wildlife-protection.jpg"
+                alt="حیات وحش آفریقا"
+            >
+
+        </div>
+
+        <div class="intro-content reveal">
+
+            <div class="section-label">
+                درباره حفاظت از طبیعت
+            </div>
+
+            <h2 class="section-title">
+                چرا حفاظت از حیات وحش اهمیت دارد؟
+            </h2>
+
+            <p class="section-description">
+                حیات وحش تنها مجموعه‌ای از حیوانات و گیاهان نیست؛
+                بلکه شبکه‌ای پیچیده از موجودات زنده است که برای
+                حفظ تعادل اکوسیستم‌ها به یکدیگر وابسته‌اند.
+            </p>
+
+            <p class="section-description">
+                از جنگل‌های بارانی تا اقیانوس‌ها، هر زیستگاه
+                نقش مهمی در پایداری زمین دارد. از دست رفتن
+                گونه‌های جانوری می‌تواند زنجیره‌ای از تغییرات
+                را در محیط زیست ایجاد کند.
+            </p>
+
+            <div class="intro-note">
+
+                <div class="intro-note-icon">
+                    🌱
+                </div>
+
+                <p>
+                    حفاظت از طبیعت یعنی حفظ فرصت زندگی برای
+                    نسل‌های آینده و تمام موجودات زنده.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     WHY CONSERVATION
+===================================== -->
+
+<section class="section why-section">
+
+    <div class="container">
+
+        <div class="center-heading reveal">
+
+            <div class="section-label">
+                ارزش تنوع زیستی
+            </div>
+
+            <h2 class="section-title">
+                طبیعت به چه چیزی نیاز دارد؟
+            </h2>
+
+            <p class="section-description">
+                حفاظت از حیات وحش فقط به معنای نجات حیوانات
+                نیست؛ بلکه به معنای محافظت از سیستم‌هایی است
+                که زندگی روی زمین را ممکن می‌کنند.
+            </p>
+
+        </div>
+
+        <div class="why-grid">
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">🌳</div>
+
+                <h3>حفظ زیستگاه‌ها</h3>
+
+                <p>
+                    جنگل‌ها، تالاب‌ها و اقیانوس‌ها خانه هزاران
+                    گونه جانوری هستند. حفاظت از این محیط‌ها
+                    به بقای گونه‌های مختلف کمک می‌کند.
+                </p>
+
+            </div>
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">🦋</div>
+
+                <h3>حفظ تنوع زیستی</h3>
+
+                <p>
+                    تنوع گونه‌های گیاهی و جانوری باعث پایداری
+                    اکوسیستم‌ها می‌شود و به طبیعت توانایی
+                    سازگاری با تغییرات را می‌دهد.
+                </p>
+
+            </div>
+
+            <div class="why-card reveal">
+
+                <div class="why-icon">🌍</div>
+
+                <h3>تعادل اکوسیستم</h3>
+
+                <p>
+                    هر موجود زنده نقشی در طبیعت دارد؛ از
+                    گرده‌افشانی گیاهان گرفته تا کنترل جمعیت
+                    گونه‌های دیگر.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     DARK SECTION
+===================================== -->
+
+<section class="dark-section">
+
+    <div class="container dark-grid">
+
+        <div class="dark-image reveal">
+
+            <img
+                src="images/african-savanna.jpg"
+                alt="جنگل و طبیعت"
+            >
+
+        </div>
+
+        <div class="reveal">
+
+            <div class="section-label">
+                مسئولیت مشترک
+            </div>
+
+            <h2 class="section-title">
+                وقتی طبیعت آسیب می‌بیند، همه ما تحت تأثیر قرار می‌گیریم.
+            </h2>
+
+            <p class="section-description">
+                تخریب زیستگاه‌ها، آلودگی و تغییرات اقلیمی
+                تنها زندگی حیوانات را تهدید نمی‌کنند؛
+                این عوامل بر منابع طبیعی، آب‌وهوا و کیفیت
+                زندگی انسان‌ها نیز تأثیر می‌گذارند.
+            </p>
+
+            <a href="#threats" class="btn btn-light">
+                شناخت تهدیدها ←
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     THREATS
+===================================== -->
+
+<section class="section" id="threats">
+
+    <div class="container">
+
+        <div class="center-heading reveal">
+
+            <div class="section-label">
+                چالش‌های حیات وحش
+            </div>
+
+            <h2 class="section-title">
+                چه چیزهایی طبیعت را تهدید می‌کنند؟
+            </h2>
+
+            <p class="section-description">
+                بسیاری از گونه‌های جانوری به دلیل فعالیت‌های
+                انسانی و تغییرات محیطی با خطر کاهش جمعیت
+                و نابودی زیستگاه روبه‌رو هستند.
+            </p>
+
+        </div>
+
+        <div class="threats-grid">
+
+            <div class="threat-card reveal">
+
+                <div class="threat-image">
+
+                    <img
+                        src="images/rainforest.jpg"
+                        alt="جنگل"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h3>جنگل‌زدایی</h3>
+
+                    <p>
+                        قطع درختان و تبدیل جنگل‌ها به زمین‌های
+                        کشاورزی و شهری باعث از بین رفتن خانه
+                        طبیعی بسیاری از گونه‌ها می‌شود.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="threat-card reveal">
+
+                <div class="threat-image">
+
+                    <img
+                        src="images/environment.jpg"
+                        alt="آلودگی محیط زیست"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h3>آلودگی محیط زیست</h3>
+
+                    <p>
+                        زباله‌های پلاستیکی، مواد شیمیایی و
+                        آلودگی آب و خاک می‌توانند سلامت
+                        حیوانات و زیستگاه‌های طبیعی را تهدید کنند.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="threat-card reveal">
+
+                <div class="threat-image">
+
+                    <img
+                        src="images/climate.jpg"
+                        alt="تغییرات آب و هوایی"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h3>تغییرات اقلیمی</h3>
+
+                    <p>
+                        افزایش دما و تغییر الگوهای بارندگی
+                        می‌تواند منابع غذایی و شرایط زندگی
+                        بسیاری از گونه‌های جانوری را تغییر دهد.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="threat-card reveal">
+
+                <div class="threat-image">
+
+                    <img
+                        src="images/elephant.jpg"
+                        alt="فیل در طبیعت"
+                    >
+
+                </div>
+
+                <div>
+
+                    <h3>شکار و تجارت غیرقانونی</h3>
+
+                    <p>
+                        شکار غیرقانونی و تجارت گونه‌های وحشی
+                        می‌تواند جمعیت جانوران را کاهش دهد
+                        و بقای برخی گونه‌ها را به خطر بیندازد.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     STATISTICS
+===================================== -->
+
+<section class="stats-section">
+
+    <div class="container">
+
+        <div class="center-heading reveal">
+
+            <div class="section-label">
+                نگاهی به وضعیت زمین
+            </div>
+
+            <h2 class="section-title">
+                طبیعت به توجه ما نیاز دارد
+            </h2>
+
+            <p class="section-description">
+                برخی از گزارش‌های جهانی، ابعاد چالش‌های
+                پیش روی تنوع زیستی و اکوسیستم‌ها را نشان می‌دهند.
+            </p>
+
+        </div>
+
+        <div class="stats-grid">
+
+            <div class="stat-item reveal">
+
+                <h3 class="counter" data-target="75">0</h3>
+
+                <p>
+                    درصد از محیط خشکی زمین به‌طور قابل توجهی
+                    تحت تأثیر فعالیت‌های انسانی قرار گرفته است.
+                </p>
+
+            </div>
+
+            <div class="stat-item reveal">
+
+                <h3>
+                    <span class="counter" data-target="1">0</span>
+                    میلیون
+                </h3>
+
+                <p>
+                    گونه جانوری و گیاهی در معرض خطر انقراض
+                    قرار دارند.
+                </p>
+
+            </div>
+
+            <div class="stat-item reveal">
+
+                <h3 class="counter" data-target="85">0</h3>
+
+                <p>
+                    درصد از تالاب‌های جهان از بین رفته‌اند.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="stats-source">
+            منبع: گزارش ارزیابی جهانی IPBES، سال ۲۰۱۹
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     PROJECTS
+===================================== -->
+
+<section class="section">
+
+    <div class="container">
+
+        <div class="center-heading reveal">
+
+            <div class="section-label">
+                اقدامات حفاظتی
+            </div>
+
+            <h2 class="section-title">
+                حفاظت در عمل چگونه انجام می‌شود؟
+            </h2>
+
+            <p class="section-description">
+                برنامه‌های حفاظتی با هدف حمایت از گونه‌های
+                آسیب‌پذیر، بازسازی زیستگاه‌ها و افزایش آگاهی
+                عمومی اجرا می‌شوند.
+            </p>
+
+        </div>
+
+        <div class="projects-grid">
+
+            <div class="project-card reveal">
+
+                <img
+                    src="images/nature-lake.jpg"
+                    alt="حفاظت از جنگل"
+                >
+
+                <div class="project-overlay">
+
+                    <span>حفاظت از زیستگاه</span>
+
+                    <h3>بازسازی جنگل‌ها</h3>
+
+                    <p>
+                        کمک به احیای محیط‌های طبیعی و ایجاد
+                        شرایط مناسب برای بازگشت گونه‌ها.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="project-card reveal">
+
+                <img
+                    src="images/wildlife-protection.jpg"
+                    alt="حفاظت از جانوران"
+                >
+
+                <div class="project-overlay">
+
+                    <span>حمایت از گونه‌ها</span>
+
+                    <h3>مراقبت از حیات وحش</h3>
+
+                    <p>
+                        پایش جمعیت جانوران و حمایت از
+                        برنامه‌های علمی حفاظت.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="project-card reveal">
+
+                <img
+                    src="images/forest-education.jpg"
+                    alt="آموزش محیط زیست"
+                >
+
+                <div class="project-overlay">
+
+                    <span>آموزش و آگاهی</span>
+
+                    <h3>آموزش نسل آینده</h3>
+
+                    <p>
+                        آشنایی کودکان و خانواده‌ها با اهمیت
+                        طبیعت و مسئولیت حفاظت از آن.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     HOW TO HELP
+===================================== -->
+
+<section class="section action-section" id="take-action">
+
+    <div class="container action-grid">
+
+        <div class="action-image reveal">
+
+            <img
+                src="images/nature-conservation.jpg"
+                alt="حفاظت از طبیعت"
+            >
+
+        </div>
+
+        <div class="reveal">
+
+            <div class="section-label">
+                سهم تو در حفاظت از طبیعت
+            </div>
+
+            <h2 class="section-title">
+                تغییرات بزرگ با قدم‌های کوچک آغاز می‌شوند.
+            </h2>
+
+            <p class="section-description">
+                برای کمک به طبیعت لازم نیست حتماً یک
+                فعالیت بزرگ انجام دهید. انتخاب‌های روزمره
+                ما نیز می‌توانند تأثیر مثبتی داشته باشند.
+            </p>
+
+            <div class="action-list">
+
+                <div class="action-item">
+
+                    <div class="action-check">✓</div>
+
+                    <div>
+
+                        <h4>کاهش مصرف پلاستیک</h4>
+
+                        <p>
+                            از کیسه‌ها و بطری‌های چندبارمصرف استفاده کنید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="action-item">
+
+                    <div class="action-check">✓</div>
+
+                    <div>
+
+                        <h4>حمایت از محیط زیست</h4>
+
+                        <p>
+                            در فعالیت‌های پاک‌سازی طبیعت و حفاظت از
+                            زیستگاه‌ها مشارکت کنید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="action-item">
+
+                    <div class="action-check">✓</div>
+
+                    <div>
+
+                        <h4>افزایش آگاهی</h4>
+
+                        <p>
+                            اطلاعات درست درباره حیات وحش را با دیگران
+                            به اشتراک بگذارید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="action-item">
+
+                    <div class="action-check">✓</div>
+
+                    <div>
+
+                        <h4>انتخاب مسئولانه</h4>
+
+                        <p>
+                            از خرید محصولات حاصل از تجارت غیرقانونی
+                            حیات وحش خودداری کنید.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     JOIN
+===================================== -->
+
+<section class="join-section">
+
+    <div class="container reveal">
+
+        <h2>
+            آینده حیات وحش به انتخاب‌های امروز ما بستگی دارد.
+        </h2>
+
+        <p>
+            با شناخت بهتر طبیعت، حمایت از اقدامات حفاظتی
+            و انتقال آگاهی به دیگران، می‌توانیم در ساختن
+            آینده‌ای پایدارتر نقش داشته باشیم.
+        </p>
+
+        <a href="wildlife-projects.html" class="btn btn-light">
+            آشنایی با پروژه‌های حفاظتی ←
+        </a>
+
+    </div>
+
+</section>
+
+
+<!-- =====================================
+     FOOTER
+===================================== -->
+
+<footer>
+
+    <div class="container">
+
+        <div class="footer-grid">
+
+            <div class="footer-brand">
+
+                <h3>باغ وحش طبیعت</h3>
+
+                <p>
+                    جایی برای شناخت شگفتی‌های حیات وحش،
+                    آشنایی با گونه‌های جانوری و یادگیری
+                    اهمیت حفاظت از طبیعت.
+                </p>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>دسترسی سریع</h4>
+
+                <a href="index.html">صفحه اصلی</a>
+                <a href="animals.html">حیوانات</a>
+                <a href="habitats.html">زیستگاه‌ها</a>
+                <a href="about.html">درباره ما</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>حفاظت از طبیعت</h4>
+
+                <a href="conservation.html">آشنایی با حفاظت</a>
+                <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+                <a href="education.html">آموزش</a>
+
+            </div>
+
+            <div class="footer-column">
+
+                <h4>بازدید</h4>
+
+                <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html">ساعت‌های بازدید</a>
+                <a href="tickets.html">خرید بلیت</a>
+                <a href="contact.html">تماس با ما</a>
+
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            © تمامی حقوق برای باغ وحش طبیعت محفوظ است.
+        </div>
+
+    </div>
+
+</footer>
+
+
+<!-- =====================================
+     JAVASCRIPT
+===================================== -->
+
+<script>
+
+/* MOBILE MENU */
+
+function toggleMobileMenu() {
+
+    const navigation = document.getElementById('navigation');
+
+    navigation.classList.toggle('mobile-open');
+
+}
+
+
+/* DROPDOWN MENUS */
+
+function toggleDropdown(menuId, button) {
+
+    const selectedMenu = document.getElementById(menuId);
+
+    const allMenus = document.querySelectorAll('.mega-menu');
+
+    const allButtons = document.querySelectorAll('.menu-trigger');
+
+    allMenus.forEach(menu => {
+
+        if (menu !== selectedMenu) {
+            menu.classList.remove('show');
+        }
+
+    });
+
+    allButtons.forEach(btn => {
+
+        if (btn !== button) {
+            btn.classList.remove('active');
+        }
+
+    });
+
+    selectedMenu.classList.toggle('show');
+
+    button.classList.toggle('active');
+
+}
+
+
+/* CLOSE DROPDOWNS WHEN CLICKING OUTSIDE */
+
+document.addEventListener('click', function(event) {
+
+    const header = document.querySelector('.main-header');
+
+    if (!header.contains(event.target)) {
+
+        document.querySelectorAll('.mega-menu').forEach(menu => {
+            menu.classList.remove('show');
+        });
+
+        document.querySelectorAll('.menu-trigger').forEach(button => {
+            button.classList.remove('active');
+        });
+
+    }
+
+});
+
+
+/* REVEAL ANIMATION */
+
+const revealElements = document.querySelectorAll('.reveal');
+
+const revealObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting) {
+
+            entry.target.classList.add('visible');
+
+            revealObserver.unobserve(entry.target);
+
+        }
+
+    });
+
+}, {
+    threshold: 0.12
+});
+
+revealElements.forEach(element => {
+    revealObserver.observe(element);
+});
+
+
+/* STATISTICS COUNTER */
+
+const counters = document.querySelectorAll('.counter');
+
+let counterStarted = false;
+
+const statsSection = document.querySelector('.stats-section');
+
+const statsObserver = new IntersectionObserver((entries) => {
+
+    entries.forEach(entry => {
+
+        if (entry.isIntersecting && !counterStarted) {
+
+            counterStarted = true;
+
+            counters.forEach(counter => {
+
+                const target = Number(counter.dataset.target);
+
+                let current = 0;
+
+                const duration = 1600;
+
+                const increment = target / (duration / 20);
+
+                const timer = setInterval(() => {
+
+                    current += increment;
+
+                    if (current >= target) {
+
+                        current = target;
+
+                        clearInterval(timer);
+
+                    }
+
+                    counter.textContent = Math.floor(current).toLocaleString('fa-IR');
+
+                }, 20);
+
+            });
+
+        }
+
+    });
+
+}, {
+    threshold: 0.3
+});
+
+statsObserver.observe(statsSection);
+
+
+/* CLOSE MOBILE MENU AFTER NAVIGATION */
+
+document.querySelectorAll('.navigation a').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+        document.getElementById('navigation').classList.remove('mobile-open');
+
+    });
+
+});
+
+</script>
+
+</body>
+</html>
+

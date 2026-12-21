@@ -1,0 +1,824 @@
+
+
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>رزرو و خرید بلیت | دنیای حیات‌وحش</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+
+:root {
+    --green:#49796B;
+    --deep:#31584C;
+    --cream:#FBF8ED;
+    --paper:#fffdf6;
+    --sage:#D1E8D9;
+    --soft:#E5F0EA;
+    --gold:#D5B66A;
+    --ink:#29352f;
+    --muted:#758078;
+    --line:#e8e4d8;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+    margin:0;
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Vazirmatn',sans-serif;
+    direction:rtl;
+}
+
+a{text-decoration:none;color:inherit}
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+.container{
+    width:min(1160px,92%);
+    margin:auto;
+}
+
+/* Header */
+
+header{
+    min-height:82px;
+    background:var(--green);
+    color:white;
+    display:flex;
+    align-items:center;
+    position:sticky;
+    top:0;
+    z-index:20;
+    box-shadow:0 4px 18px #203b3020;
+}
+
+.nav-wrap{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:22px;
+}
+
+.brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Estedad',sans-serif;
+    font-weight:800;
+    font-size:19px;
+    white-space:nowrap;
+}
+
+.brand img{
+    width:48px;
+    height:48px;
+    object-fit:contain;
+}
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:23px;
+    font-size:14px;
+}
+
+.nav>a,.drop-btn{
+    color:white;
+    background:none;
+    border:0;
+    padding:12px 0;
+}
+
+.nav>a:hover,.drop-btn:hover{color:#f3d994}
+
+.dropdown{position:relative}
+
+.drop-menu{
+    display:none;
+    position:absolute;
+    top:100%;
+    right:-18px;
+    min-width:210px;
+    background:var(--paper);
+    color:var(--ink);
+    padding:10px;
+    border-radius:14px;
+    box-shadow:0 14px 35px #203b3020;
+}
+
+.dropdown:hover .drop-menu,
+.dropdown:focus-within .drop-menu{
+    display:grid;
+}
+
+.drop-menu a{
+    padding:10px 12px;
+    border-radius:9px;
+}
+
+.drop-menu a:hover{
+    background:var(--soft);
+    color:var(--deep);
+}
+
+.nav-cta{
+    background:#f1c96b!important;
+    color:#263f36!important;
+    padding:10px 17px!important;
+    border-radius:30px;
+    font-weight:700;
+}
+
+.menu-toggle{
+    display:none;
+    background:transparent;
+    border:1px solid #ffffff70;
+    color:white;
+    border-radius:10px;
+    padding:8px 12px;
+}
+
+/* Hero */
+
+.hero{
+    padding:72px 0 62px;
+    background:linear-gradient(115deg,#e7efe4 0%,#fbf8ed 60%,#f3e7d8 100%);
+}
+
+.eyebrow{
+    color:var(--green);
+    font-weight:800;
+    font-size:13px;
+}
+
+.hero h1{
+    font-family:'Estedad',sans-serif;
+    font-size:clamp(30px,4vw,48px);
+    line-height:1.55;
+    margin:10px 0 12px;
+}
+
+.hero p{
+    color:#65736a;
+    line-height:2;
+    max-width:680px;
+}
+
+/* Buttons */
+
+.btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    border:0;
+    border-radius:30px;
+    padding:12px 22px;
+    background:var(--green);
+    color:white;
+    font-weight:700;
+    transition:.2s;
+}
+
+.btn:hover{
+    background:var(--deep);
+    transform:translateY(-2px);
+}
+
+.btn.outline{
+    background:transparent;
+    color:var(--green);
+    border:1px solid var(--green);
+}
+
+/* Booking */
+
+section{padding:58px 0}
+
+.booking-layout{
+    display:grid;
+    grid-template-columns:1.5fr .8fr;
+    gap:24px;
+    align-items:start;
+}
+
+.booking-card,.summary{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:22px;
+    padding:25px;
+    box-shadow:0 10px 28px #344c3a0a;
+}
+
+.steps{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:8px;
+    margin-bottom:30px;
+}
+
+.step{
+    text-align:center;
+    color:#8b958d;
+    font-size:13px;
+}
+
+.step b{
+    width:42px;
+    height:42px;
+    border:1px solid #cbd4cc;
+    border-radius:50%;
+    display:grid;
+    place-items:center;
+    margin:0 auto 8px;
+    font-size:16px;
+}
+
+.step.active{
+    color:var(--deep);
+    font-weight:800;
+}
+
+.step.active b{
+    border:2px solid var(--green);
+    color:var(--green);
+}
+
+.step.done b{
+    background:var(--green);
+    color:white;
+    border-color:var(--green);
+}
+
+.panel-title{
+    font-family:'Estedad',sans-serif;
+    font-size:23px;
+    margin:0 0 20px;
+}
+
+.quick-dates{
+    display:flex;
+    gap:12px;
+    flex-wrap:wrap;
+    margin:15px 0 25px;
+}
+
+.quick-date{
+    background:#f0f4eb;
+    border:1px solid #dce7dc;
+    color:var(--deep);
+    padding:12px 24px;
+    border-radius:14px;
+    font-weight:700;
+}
+
+.quick-date.selected{
+    background:var(--green);
+    color:white;
+}
+
+.form-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:16px;
+}
+
+label{
+    display:block;
+    font-weight:700;
+    margin-bottom:8px;
+}
+
+input{
+    width:100%;
+    border:1px solid #d9d8cd;
+    background:#fffdf7;
+    border-radius:12px;
+    padding:12px;
+    color:var(--ink);
+    outline:none;
+}
+
+input:focus{
+    border-color:var(--green);
+    box-shadow:0 0 0 3px #49796b20;
+}
+
+.ticket-row{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:15px;
+    padding:17px 0;
+    border-bottom:1px solid var(--line);
+}
+
+.ticket-row small{
+    display:block;
+    color:var(--muted);
+    margin-top:4px;
+}
+
+.counter{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.counter button{
+    width:32px;
+    height:32px;
+    border:0;
+    border-radius:50%;
+    background:var(--soft);
+    color:var(--deep);
+    font-size:20px;
+}
+
+.summary{
+    position:sticky;
+    top:105px;
+}
+
+.summary h3{
+    font-family:'Estedad',sans-serif;
+    font-size:22px;
+    margin-top:0;
+}
+
+.summary-line{
+    display:flex;
+    justify-content:space-between;
+    gap:10px;
+    margin:15px 0;
+    color:var(--muted);
+}
+
+.total{
+    border-top:1px solid var(--line);
+    padding-top:16px;
+    font-weight:800;
+    color:var(--ink);
+}
+
+.full{
+    width:100%;
+    margin-top:18px;
+}
+
+.step-panel{display:none}
+.step-panel.active{display:block}
+
+.result{
+    margin-top:14px;
+    color:var(--green);
+    font-weight:700;
+    line-height:1.8;
+}
+
+.notice{
+    background:#f4ead5;
+    border-right:4px solid var(--gold);
+    padding:16px 18px;
+    border-radius:12px;
+    color:#62563d;
+    line-height:1.9;
+}
+
+/* Footer */
+
+footer{
+    background:#263f36;
+    color:#eaf1e9;
+    padding:30px 0;
+    margin-top:30px;
+}
+
+.footer-inner{
+    display:flex;
+    justify-content:space-between;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.footer-inner p{
+    color:#d0ddd4;
+    font-size:13px;
+}
+
+/* Responsive */
+
+@media(max-width:850px){
+    .menu-toggle{display:block}
+
+    .nav{
+        display:none;
+        position:absolute;
+        top:82px;
+        right:0;
+        left:0;
+        background:var(--green);
+        padding:15px 5%;
+        align-items:stretch;
+        flex-direction:column;
+        gap:4px;
+    }
+
+    .nav.open{display:flex}
+
+    .drop-menu{
+        position:static;
+        box-shadow:none;
+        margin:5px 0;
+    }
+
+    .dropdown:hover .drop-menu{display:none}
+    .dropdown:focus-within .drop-menu{display:grid}
+
+    .booking-layout{grid-template-columns:1fr}
+    .summary{position:static}
+    .steps{gap:2px}
+    .step{font-size:11px}
+    .form-grid{grid-template-columns:1fr}
+}
+
+@media(max-width:560px){
+    .brand{font-size:14px}
+    .brand img{width:40px;height:40px}
+    section{padding:42px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container nav-wrap">
+
+<a class="brand" href="index.html">
+<img src="logo.webp" alt="لوگوی باغ‌وحش">
+<span>دنیای حیات‌وحش</span>
+</a>
+
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+
+<nav class="nav">
+<a href="index.html">صفحه اصلی</a>
+<a href="animals.html">حیوانات</a>
+<a href="habitats.html">زیستگاه‌ها</a>
+<a href="conservation.html">حفاظت از حیات‌وحش</a>
+
+<div class="dropdown">
+<button class="drop-btn">بازدید و بلیت⌄</button>
+<div class="drop-menu">
+<a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+<a href="tickets.html">رزرو و خرید بلیت</a>
+<a href="opening-hours.html">ساعت‌های بازدید</a>
+<a href="map.html">نقشه باغ‌وحش</a>
+<a href="facilities.html">امکانات رفاهی</a>
+</div>
+</div>
+
+<a href="about.html">درباره ما</a>
+<a href="contact.html">تماس با ما</a>
+<a class="nav-cta" href="tickets.html">خرید بلیت</a>
+</nav>
+
+</div>
+</header>
+
+<main>
+
+<div class="hero">
+<div class="container">
+<span class="eyebrow">رزرو آسان و سریع</span>
+<h1>برای دیدار با دنیای حیات‌وحش آماده‌ای؟</h1>
+<p>
+تاریخ بازدیدت را انتخاب کن، ساعت ورود را مشخص کن
+و تعداد بلیت‌ها را وارد کن. تمام مراحل رزرو در همین صفحه انجام می‌شود.
+</p>
+</div>
+</div>
+
+<section>
+<div class="container booking-layout">
+
+<div class="booking-card">
+
+<div class="steps">
+<div class="step active" id="s1"><b>۱</b>تاریخ</div>
+<div class="step" id="s2"><b>۲</b>ساعت</div>
+<div class="step" id="s3"><b>۳</b>بلیت‌ها</div>
+<div class="step" id="s4"><b>۴</b>تأیید</div>
+</div>
+
+<!-- Step 1 -->
+
+<div class="step-panel active" id="p1">
+<h2 class="panel-title">چه روزی می‌خواهی از ما بازدید کنی؟</h2>
+
+<div class="quick-dates">
+<button class="quick-date" type="button" onclick="quickDate(0,this)">امروز</button>
+<button class="quick-date" type="button" onclick="quickDate(1,this)">فردا</button>
+</div>
+
+<div class="form-grid">
+<div>
+<label for="visitDate">انتخاب تاریخ</label>
+<input id="visitDate" type="date">
+</div>
+</div>
+
+<button class="btn full" onclick="goStep(2)">ادامه و انتخاب ساعت</button>
+</div>
+
+<!-- Step 2 -->
+
+<div class="step-panel" id="p2">
+<h2 class="panel-title">چه ساعتی می‌رسی؟</h2>
+<p style="color:var(--muted)">یکی از ساعت‌های نمونه زیر را انتخاب کن.</p>
+
+<div class="form-grid" id="timeChoices">
+<button class="quick-date" onclick="chooseTime('۰۹:۰۰',this)">۰۹:۰۰</button>
+<button class="quick-date" onclick="chooseTime('۱۱:۰۰',this)">۱۱:۰۰</button>
+<button class="quick-date" onclick="chooseTime('۱۳:۰۰',this)">۱۳:۰۰</button>
+<button class="quick-date" onclick="chooseTime('۱۵:۰۰',this)">۱۵:۰۰</button>
+</div>
+
+<div style="display:flex;gap:10px;margin-top:25px">
+<button class="btn outline" onclick="goStep(1)">بازگشت</button>
+<button class="btn" onclick="goStep(3)">ادامه</button>
+</div>
+</div>
+
+<!-- Step 3 -->
+
+<div class="step-panel" id="p3">
+<h2 class="panel-title">تعداد بلیت‌ها را مشخص کن</h2>
+
+<div class="ticket-row">
+<div>
+<strong>بزرگسال</strong>
+<small>بلیت بازدید برای بزرگسالان</small>
+</div>
+<div class="counter">
+<button onclick="changeCount('adult',-1)">−</button>
+<strong id="adultCount">۰</strong>
+<button onclick="changeCount('adult',1)">+</button>
+</div>
+</div>
+
+<div class="ticket-row">
+<div>
+<strong>کودک</strong>
+<small>بلیت کودک</small>
+</div>
+<div class="counter">
+<button onclick="changeCount('child',-1)">−</button>
+<strong id="childCount">۰</strong>
+<button onclick="changeCount('child',1)">+</button>
+</div>
+</div>
+
+<div class="ticket-row">
+<div>
+<strong>خانوادگی</strong>
+<small>بسته نمونه برای خانواده</small>
+</div>
+<div class="counter">
+<button onclick="changeCount('family',-1)">−</button>
+<strong id="familyCount">۰</strong>
+<button onclick="changeCount('family',1)">+</button>
+</div>
+</div>
+
+<div class="notice" style="margin-top:18px">
+قیمت‌های این نسخه صرفاً آزمایشی هستند.
+</div>
+
+<div style="display:flex;gap:10px;margin-top:22px">
+<button class="btn outline" onclick="goStep(2)">بازگشت</button>
+<button class="btn" onclick="goStep(4)">ادامه و بررسی سفارش</button>
+</div>
+</div>
+
+<!-- Step 4 -->
+
+<div class="step-panel" id="p4">
+<h2 class="panel-title">اطلاعات تماس و تأیید رزرو</h2>
+
+<div class="form-grid">
+<div>
+<label for="fullName">نام و نام خانوادگی</label>
+<input id="fullName" placeholder="نام شما">
+</div>
+
+<div>
+<label for="phone">شماره تماس</label>
+<input id="phone" type="tel" placeholder="09xxxxxxxxx">
+</div>
+
+<div>
+<label for="email">ایمیل (اختیاری)</label>
+<input id="email" type="email" placeholder="name@example.com">
+</div>
+</div>
+
+<div class="notice" style="margin-top:18px">
+این صفحه نسخه نمایشی است؛ پرداخت واقعی انجام نمی‌شود و اطلاعاتی به سرور ارسال نخواهد شد.
+</div>
+
+<div style="display:flex;gap:10px;margin-top:22px">
+<button class="btn outline" onclick="goStep(3)">بازگشت</button>
+<button class="btn" onclick="confirmBooking()">ثبت آزمایشی رزرو</button>
+</div>
+
+<div id="confirmation" class="result"></div>
+</div>
+
+</div>
+
+<!-- Summary -->
+
+<aside class="summary">
+<h3>خلاصه رزرو شما</h3>
+
+<div class="summary-line">
+<span>تاریخ</span>
+<strong id="sumDate">انتخاب نشده</strong>
+</div>
+
+<div class="summary-line">
+<span>ساعت</span>
+<strong id="sumTime">انتخاب نشده</strong>
+</div>
+
+<div class="summary-line">
+<span>تعداد بلیت</span>
+<strong id="sumCount">۰</strong>
+</div>
+
+<div class="summary-line total">
+<span>مبلغ تقریبی</span>
+<strong id="sumTotal">۰ تومان</strong>
+</div>
+
+<small style="color:var(--muted);line-height:1.8">
+مبالغ نمونه‌اند و قبل از انتشار باید با تعرفه واقعی جایگزین شوند.
+</small>
+</aside>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+<div class="container footer-inner">
+<div>
+<strong>دنیای حیات‌وحش</strong>
+<p>ماجراجویی، یادگیری و حفاظت از طبیعت</p>
+</div>
+<p>برای اطلاعات بیشتر درباره بازدید، با ما در ارتباط باشید.</p>
+</div>
+</footer>
+
+<script>
+function toggleMenu(){
+    document.querySelector('.nav').classList.toggle('open');
+}
+
+const prices = {
+    adult:250000,
+    child:150000,
+    family:700000
+};
+
+const counts = {
+    adult:0,
+    child:0,
+    family:0
+};
+
+let selectedTime = '';
+
+const fa = n => Number(n).toLocaleString('fa-IR');
+
+function quickDate(offset,el){
+    const d = new Date();
+    d.setDate(d.getDate()+offset);
+
+    document.getElementById('visitDate').value =
+        d.toISOString().slice(0,10);
+
+    document.querySelectorAll('.quick-date').forEach(x=>{
+        x.classList.remove('selected');
+    });
+
+    el.classList.add('selected');
+    updateSummary();
+}
+
+document.getElementById('visitDate')
+.addEventListener('change',updateSummary);
+
+function chooseTime(t,el){
+    selectedTime = t;
+
+    document.querySelectorAll('#timeChoices button')
+    .forEach(x=>x.classList.remove('selected'));
+
+    el.classList.add('selected');
+    updateSummary();
+}
+
+function changeCount(type,delta){
+    counts[type] = Math.max(0,counts[type]+delta);
+
+    document.getElementById(type+'Count').textContent =
+        fa(counts[type]);
+
+    updateSummary();
+}
+
+function updateSummary(){
+    const d = document.getElementById('visitDate').value;
+
+    document.getElementById('sumDate').textContent =
+        d ? new Date(d+'T12:00:00').toLocaleDateString('fa-IR')
+        : 'انتخاب نشده';
+
+    document.getElementById('sumTime').textContent =
+        selectedTime || 'انتخاب نشده';
+
+    const totalCount =
+        counts.adult + counts.child + counts.family;
+
+    const total =
+        counts.adult*prices.adult +
+        counts.child*prices.child +
+        counts.family*prices.family;
+
+    document.getElementById('sumCount').textContent =
+        fa(totalCount);
+
+    document.getElementById('sumTotal').textContent =
+        fa(total)+' تومان';
+}
+
+function goStep(n){
+
+    if(n===2 && !document.getElementById('visitDate').value){
+        alert('لطفاً ابتدا تاریخ بازدید را انتخاب کن.');
+        return;
+    }
+
+    if(n===3 && !selectedTime){
+        alert('لطفاً ساعت ورود را انتخاب کن.');
+        return;
+    }
+
+    if(n===4 && counts.adult+counts.child+counts.family===0){
+        alert('حداقل یک بلیت انتخاب کن.');
+        return;
+    }
+
+    for(let i=1;i<=4;i++){
+        document.getElementById('p'+i)
+        .classList.toggle('active',i===n);
+
+        document.getElementById('s'+i)
+        .classList.toggle('active',i===n);
+
+        document.getElementById('s'+i)
+        .classList.toggle('done',i<n);
+    }
+}
+
+function confirmBooking(){
+
+    const name =
+        document.getElementById('fullName').value.trim();
+
+    const phone =
+        document.getElementById('phone').value.trim();
+
+    if(!name || !phone){
+        alert('لطفاً نام و شماره تماس را وارد کن.');
+        return;
+    }
+
+    document.getElementById('confirmation').textContent =
+        'رزرو آزمایشی شما ثبت شد، '+name+
+        '! این پیام صرفاً نمایشی است و پرداختی انجام نشده است.';
+}
+
+updateSummary();
+</script>
+
+</body>
+</html>
