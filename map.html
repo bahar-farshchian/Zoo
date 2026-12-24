@@ -8,50 +8,151 @@
 <style>
 .map-layout {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1fr 1.55fr;
     gap: 26px;
     align-items: start;
 }
 
-.map-canvas {
-    background: #eef3e6;
-    border: 1px solid var(--line);
-    border-radius: 24px;
-    padding: 18px;
-    box-shadow: 0 12px 30px #344c3a10;
+.map-layout .map-legend {
+    order: -1;
 }
 
-.map-canvas svg {
+.map-canvas {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 26px;
+    padding: 14px;
+    box-shadow: 0 18px 40px #344c3a14;
+}
+
+.map-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    flex-wrap: wrap;
+    padding: 8px 10px 14px;
+}
+
+.map-top h3 {
+    margin: 0;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.map-hint {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--deep);
+    background: var(--soft);
+    border-radius: 30px;
+    padding: 5px 13px;
+}
+
+.map-frame {
+    border-radius: 20px;
+    overflow: hidden;
+    border: 1px solid #dfe7d6;
+    background: #f3f6ea;
+}
+
+.map-frame svg {
     width: 100%;
     height: auto;
     display: block;
-    border-radius: 16px;
+}
+
+.zone-g {
+    cursor: pointer;
+    transition: transform .25s;
+    transform-box: fill-box;
+    transform-origin: center;
+}
+
+.zone-g:hover,
+.zone-g.active {
+    transform: scale(1.025);
+}
+
+.zone-bg {
+    transition: stroke .25s, stroke-width .25s;
+}
+
+.zone-g:hover .zone-bg,
+.zone-g.active .zone-bg {
+    stroke: var(--deep);
+    stroke-width: 3.5;
+}
+
+.map-foot {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 20px;
+    padding: 14px 8px 4px;
+    font-size: 12.5px;
+    color: var(--muted);
+}
+
+.map-foot span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
 }
 
 .map-legend {
     background: var(--paper);
     border: 1px solid var(--line);
-    border-radius: 22px;
-    padding: 24px;
-    box-shadow: 0 10px 28px #344c3a0a;
+    border-radius: 24px;
+    padding: 24px 22px;
+    box-shadow: 0 12px 30px #344c3a0d;
 }
 
 .map-legend h3 {
-    margin: 0 0 14px;
+    margin: 0 0 6px;
     font-size: 18px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.legend-sub {
+    margin: 0 0 16px;
+    color: var(--muted);
+    font-size: 12.5px;
+    line-height: 1.9;
+}
+
+.legend-list {
+    display: grid;
+    gap: 6px;
+    justify-content: start;
 }
 
 .legend-item {
+    width: 100%;
     display: flex;
     align-items: center;
     gap: 12px;
-    padding: 9px 0;
-    border-bottom: 1px dashed var(--line);
+    text-align: right;
+    padding: 11px 12px;
+    border-radius: 14px;
+    border: 1px solid transparent;
+    background: transparent;
+    color: var(--ink);
+    font-family: inherit;
     font-size: 14px;
+    transition: .25s;
 }
 
-.legend-item:last-child {
-    border-bottom: none;
+.legend-item:hover {
+    background: #f7f5ec;
+}
+
+.legend-item.active {
+    background: var(--soft);
+    border-color: #c4d9ca;
 }
 
 .legend-dot {
@@ -59,12 +160,28 @@
     height: 16px;
     border-radius: 5px;
     flex: none;
+    box-shadow: inset 0 0 0 1px #00000014;
+}
+
+.legend-item b {
+    font-weight: 600;
 }
 
 .legend-item span {
     color: var(--muted);
     font-size: 12px;
-    margin-right: auto;
+    margin-right: 0;
+    text-align: left;
+}
+
+.legend-cta {
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px dashed var(--line);
+}
+
+.legend-cta .btn {
+    width: 100%;
 }
 
 .zone-grid {
@@ -85,6 +202,11 @@
     transform: translateY(-4px);
     border-color: #c4d9ca;
     box-shadow: 0 14px 30px #344c3a12;
+}
+
+.zone:hover .icon-badge {
+    background: var(--green);
+    color: #fff;
 }
 
 .zone h3 {
@@ -109,14 +231,40 @@
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
+    counter-reset: route;
 }
 
 .route {
+    position: relative;
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 20px;
     padding: 24px;
     border-top: 4px solid var(--green);
+    transition: .3s;
+}
+
+.route:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 30px #344c3a12;
+}
+
+.route::before {
+    counter-increment: route;
+    content: counter(route);
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #f6ecd8;
+    color: #8a6a2f;
+    display: grid;
+    place-items: center;
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+    font-size: 14px;
 }
 
 .route h3 {
@@ -147,6 +295,10 @@
         grid-template-columns: 1fr;
     }
 
+    .map-layout .map-legend {
+        order: 0;
+    }
+
     .zone-grid,
     .route-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -161,6 +313,10 @@
 
     .map-canvas {
         padding: 10px;
+    }
+
+    .map-top {
+        padding: 6px 6px 12px;
     }
 }
 </style>
@@ -234,7 +390,6 @@
                 <div class="zh-menu">
                 <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
                 <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
-                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
                 <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
                 </div>
             </div>
@@ -283,83 +438,160 @@
         <div class="map-layout">
 
             <div class="map-canvas">
-                <svg viewBox="0 0 820 540" role="img" aria-label="نقشه شماتیک بخش‌های باغ‌وحش">
-                    <rect width="820" height="540" rx="18" fill="#f3f6ea"/>
-                    <path d="M60 470 C 170 460, 230 400, 300 380 C 400 350, 430 300, 520 290 C 610 280, 670 300, 770 250" fill="none" stroke="#ffffff" stroke-width="26" stroke-linecap="round"/>
-                    <path d="M60 470 C 170 460, 230 400, 300 380 C 400 350, 430 300, 520 290 C 610 280, 670 300, 770 250" fill="none" stroke="#cfdcc6" stroke-width="2" stroke-dasharray="8 9"/>
-                    <path d="M410 395 C 410 320, 385 250, 380 170" fill="none" stroke="#ffffff" stroke-width="22" stroke-linecap="round"/>
 
-                    <rect x="520" y="110" width="250" height="170" rx="20" fill="#ead9ad"/>
-                    <text x="645" y="190" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="21" font-weight="700" fill="#6b5526">ساوانا و علفزارها</text>
-                    <text x="645" y="220" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="14" fill="#7a673d">شیر، فیل، زرافه</text>
+                <div class="map-top">
+                    <h3><span aria-hidden="true">🗺️</span> نقشه باغ‌وحش</h3>
+                    <span class="map-hint">روی هر بخش بزن تا مشخص شود</span>
+                </div>
 
-                    <rect x="300" y="70" width="190" height="160" rx="20" fill="#c6dfc8"/>
-                    <text x="395" y="148" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="700" fill="#2f5a40">جنگل بارانی</text>
-                    <text x="395" y="176" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#47705a">طوطی، قورباغه، ایگوانا</text>
+                <div class="map-frame">
+                    <svg viewBox="0 0 900 620" role="img" aria-label="نقشه شماتیک بخش‌های باغ‌وحش">
+                        <defs>
+                            <pattern id="mapDots" width="24" height="24" patternUnits="userSpaceOnUse">
+                                <circle cx="2" cy="2" r="1.2" fill="#49796b1a"/>
+                            </pattern>
+                            <path id="mapRoads" d="M450 538 C360 538 282 520 282 452 L282 120 Q282 40 362 40 L460 40 Q540 40 540 120 L540 452 C540 520 462 538 450 538 M450 538 L450 556 M282 170 L264 170 M282 350 L264 350 M282 150 L302 150 M540 165 L562 165 M540 440 L562 440"/>
+                        </defs>
 
-                    <rect x="50" y="70" width="220" height="150" rx="20" fill="#c9dff0"/>
-                    <text x="160" y="143" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="700" fill="#2c567a">مناطق قطبی</text>
-                    <text x="160" y="171" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#3e6a8e">پنگوئن امپراتور</text>
+                        <rect width="900" height="620" fill="#f3f6ea"/>
+                        <rect width="900" height="620" fill="url(#mapDots)"/>
 
-                    <rect x="50" y="255" width="200" height="150" rx="20" fill="#bfe0e6"/>
-                    <text x="150" y="326" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="700" fill="#1f5b68">اقیانوس‌ها</text>
-                    <text x="150" y="354" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#2c6f7d">لاک‌پشت، کوسه، ماهی‌ها</text>
+                        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                            <use href="#mapRoads" stroke="#d3e0cb" stroke-width="38"/>
+                            <use href="#mapRoads" stroke="#fffdf6" stroke-width="28"/>
+                            <use href="#mapRoads" stroke="#cbd9c3" stroke-width="2.5" stroke-dasharray="2 10"/>
+                        </g>
 
-                    <rect x="555" y="330" width="205" height="150" rx="20" fill="#f0d8c6"/>
-                    <text x="657" y="398" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="19" font-weight="700" fill="#7c4a2c">پرندگان و خزندگان</text>
-                    <text x="657" y="425" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#8a5a3d">طاووس، فلامینگو، کروکودیل</text>
+                        <g class="zone-g" data-zone="polar">
+                            <title>مناطق قطبی</title>
+                            <rect class="zone-bg" x="48" y="62" width="212" height="166" rx="26" fill="#cfe3f2" stroke="#b9d4e8" stroke-width="2"/>
+                            <circle cx="154" cy="118" r="26" fill="#ffffffd9"/>
+                            <text x="154" y="128" text-anchor="middle" font-size="26">❄️</text>
+                            <text x="154" y="176" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="19" font-weight="700" fill="#2c567a">مناطق قطبی</text>
+                            <text x="154" y="202" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12.5" fill="#4c7396">پنگوئن امپراتور</text>
+                        </g>
 
-                    <rect x="295" y="350" width="170" height="120" rx="20" fill="#dfd5ee"/>
-                    <text x="380" y="401" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="18" font-weight="700" fill="#51406e">کودکان و آموزش</text>
-                    <text x="380" y="426" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" fill="#665680">زمین بازی و کارگاه</text>
+                        <g class="zone-g" data-zone="forest">
+                            <title>جنگل بارانی</title>
+                            <rect class="zone-bg" x="300" y="64" width="200" height="172" rx="26" fill="#c6dfc8" stroke="#aed3b3" stroke-width="2"/>
+                            <circle cx="400" cy="116" r="26" fill="#ffffffd9"/>
+                            <text x="400" y="126" text-anchor="middle" font-size="26">🌲</text>
+                            <text x="400" y="174" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="19" font-weight="700" fill="#2f5a40">جنگل بارانی</text>
+                            <text x="400" y="200" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12.5" fill="#47705a">طوطی، قورباغه، ایگوانا</text>
+                        </g>
 
-                    <rect x="295" y="488" width="230" height="40" rx="20" fill="#49796B"/>
-                    <text x="410" y="514" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="700" fill="#ffffff">ورودی اصلی و امکانات</text>
+                        <g class="zone-g" data-zone="savanna">
+                            <title>ساوانا و علفزارها</title>
+                            <rect class="zone-bg" x="566" y="62" width="286" height="188" rx="26" fill="#ead9a8" stroke="#dcc68d" stroke-width="2"/>
+                            <circle cx="709" cy="116" r="26" fill="#ffffffd9"/>
+                            <text x="709" y="126" text-anchor="middle" font-size="26">🦒</text>
+                            <text x="709" y="176" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="20" font-weight="700" fill="#6b5526">ساوانا و علفزارها</text>
+                            <text x="709" y="204" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="13" fill="#806c40">شیر، فیل، زرافه</text>
+                        </g>
 
-                    <circle cx="70" cy="470" r="9" fill="#49796B"/>
-                    <text x="70" y="500" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" fill="#35544a">شروع مسیر</text>
-                </svg>
+                        <g class="zone-g" data-zone="ocean">
+                            <title>اقیانوس‌ها و دریاها</title>
+                            <rect class="zone-bg" x="48" y="272" width="214" height="156" rx="26" fill="#bfe0e6" stroke="#a6d2da" stroke-width="2"/>
+                            <circle cx="155" cy="324" r="26" fill="#ffffffd9"/>
+                            <text x="155" y="334" text-anchor="middle" font-size="26">🌊</text>
+                            <text x="155" y="380" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="18.5" font-weight="700" fill="#1f5b68">اقیانوس‌ها و دریاها</text>
+                            <text x="155" y="406" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" fill="#2c6f7d">لاک‌پشت، کوسه، ماهی‌ها</text>
+                        </g>
+
+                        <g class="zone-g" data-zone="kids">
+                            <title>کودکان و آموزش</title>
+                            <rect class="zone-bg" x="300" y="384" width="200" height="126" rx="26" fill="#e0d6ee" stroke="#cbbde3" stroke-width="2"/>
+                            <circle cx="400" cy="426" r="24" fill="#ffffffd9"/>
+                            <text x="400" y="435" text-anchor="middle" font-size="24">🎠</text>
+                            <text x="400" y="478" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="17.5" font-weight="700" fill="#51406e">کودکان و آموزش</text>
+                            <text x="400" y="502" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" fill="#665680">زمین بازی و کارگاه</text>
+                        </g>
+
+                        <g class="zone-g" data-zone="birds">
+                            <title>پرندگان و خزندگان</title>
+                            <rect class="zone-bg" x="566" y="360" width="286" height="160" rx="26" fill="#f0d8c6" stroke="#e2c1a8" stroke-width="2"/>
+                            <circle cx="709" cy="408" r="26" fill="#ffffffd9"/>
+                            <text x="709" y="418" text-anchor="middle" font-size="26">🦜</text>
+                            <text x="709" y="462" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="19" font-weight="700" fill="#7c4a2c">پرندگان و خزندگان</text>
+                            <text x="709" y="488" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12.5" fill="#8a5a3d">طاووس، فلامینگو، کروکودیل</text>
+                        </g>
+
+                        <g class="zone-g" data-zone="entrance">
+                            <title>ورودی اصلی و امکانات</title>
+                            <rect class="zone-bg" x="330" y="552" width="240" height="46" rx="23" fill="#49796B" stroke="#31584C" stroke-width="2"/>
+                            <text x="450" y="580" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="16" font-weight="700" fill="#ffffff">ورودی اصلی و امکانات</text>
+                        </g>
+
+                        <ellipse cx="150" cy="530" rx="72" ry="36" fill="#bfe0e6" stroke="#a6d2da" stroke-width="2"/>
+                        <text x="150" y="535" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="12" font-weight="600" fill="#2c6f7d">دریاچه</text>
+
+                        <g fill="#c6dfc8">
+                            <circle cx="690" cy="566" r="15"/>
+                            <circle cx="722" cy="574" r="11"/>
+                            <circle cx="748" cy="560" r="13"/>
+                        </g>
+                        <text x="808" y="573" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="11.5" fill="#6f8a76">فضای سبز</text>
+
+                        <g transform="translate(845 560)">
+                            <circle r="26" fill="#fffdf6" stroke="#d6e0d0" stroke-width="1.5"/>
+                            <path d="M0 -15 L7 6 L0 2 L-7 6 Z" fill="#49796B"/>
+                            <text y="21" text-anchor="middle" font-family="Vazirmatn, sans-serif" font-size="9" font-weight="700" fill="#49796B">شمال</text>
+                        </g>
+                    </svg>
+                </div>
+
+                <div class="map-foot">
+                    <span>🎟️ بلیت‌فروشی نزدیک ورودی</span>
+                    <span>☕ کافه و فضای استراحت</span>
+                    <span>🚻 سرویس‌های بهداشتی</span>
+                </div>
+
             </div>
 
             <aside class="map-legend">
-                <h3>راهنمای نقشه</h3>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#ead9ad"></span>
-                    ساوانا و علفزارها
-                    <span>شیر، فیل، زرافه</span>
+                <h3><span aria-hidden="true">🧭</span> راهنمای نقشه</h3>
+                <p class="legend-sub">
+                    هر بخش را از فهرست انتخاب کن تا روی نقشه پررنگ شود.
+                </p>
+                <div class="legend-list">
+                    <button type="button" class="legend-item" data-zone="savanna" aria-pressed="false">
+                        <span class="legend-dot" style="background:#ead9a8"></span>
+                        <b>ساوانا و علفزارها</b>
+                        <span>شیر، فیل، زرافه</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="forest" aria-pressed="false">
+                        <span class="legend-dot" style="background:#c6dfc8"></span>
+                        <b>جنگل بارانی</b>
+                        <span>طوطی، قورباغه، ایگوانا</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="polar" aria-pressed="false">
+                        <span class="legend-dot" style="background:#cfe3f2"></span>
+                        <b>مناطق قطبی</b>
+                        <span>پنگوئن امپراتور</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="ocean" aria-pressed="false">
+                        <span class="legend-dot" style="background:#bfe0e6"></span>
+                        <b>اقیانوس‌ها و دریاها</b>
+                        <span>لاک‌پشت، کوسه، ماهی‌ها</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="birds" aria-pressed="false">
+                        <span class="legend-dot" style="background:#f0d8c6"></span>
+                        <b>پرندگان و خزندگان</b>
+                        <span>طاووس، فلامینگو، کروکودیل</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="kids" aria-pressed="false">
+                        <span class="legend-dot" style="background:#e0d6ee"></span>
+                        <b>کودکان و آموزش</b>
+                        <span>زمین بازی و کارگاه</span>
+                    </button>
+                    <button type="button" class="legend-item" data-zone="entrance" aria-pressed="false">
+                        <span class="legend-dot" style="background:#49796B"></span>
+                        <b>ورودی و امکانات</b>
+                        <span>بلیت، کافه، سرویس</span>
+                    </button>
                 </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#c6dfc8"></span>
-                    جنگل بارانی
-                    <span>طوطی، قورباغه، ایگوانا</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#c9dff0"></span>
-                    مناطق قطبی
-                    <span>پنگوئن امپراتور</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#bfe0e6"></span>
-                    اقیانوس‌ها و دریاها
-                    <span>لاک‌پشت، کوسه، ماهی‌ها</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#f0d8c6"></span>
-                    پرندگان و خزندگان
-                    <span>طاووس، فلامینگو، کروکودیل</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#dfd5ee"></span>
-                    کودکان و آموزش
-                    <span>زمین بازی و کارگاه</span>
-                </div>
-                <div class="legend-item">
-                    <span class="legend-dot" style="background:#49796B"></span>
-                    ورودی و امکانات
-                    <span>بلیت، کافه، سرویس</span>
-                </div>
-                <div style="margin-top:18px">
-                    <a class="btn outline" href="facilities.html" style="width:100%">دیدن امکانات رفاهی</a>
+                <div class="legend-cta">
+                    <a class="btn outline" href="facilities.html">دیدن امکانات رفاهی</a>
                 </div>
             </aside>
 
@@ -495,6 +727,40 @@
         © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
     </div>
 </footer>
+
+<script>
+(function () {
+    var zones = document.querySelectorAll('.zone-g');
+    var items = document.querySelectorAll('.legend-item');
+
+    function select(id) {
+        var isActive = document.querySelector('.zone-g.active[data-zone="' + id + '"]') !== null;
+        var next = isActive ? null : id;
+
+        zones.forEach(function (z) {
+            z.classList.toggle('active', z.dataset.zone === next);
+        });
+
+        items.forEach(function (b) {
+            var on = b.dataset.zone === next;
+            b.classList.toggle('active', on);
+            b.setAttribute('aria-pressed', on ? 'true' : 'false');
+        });
+    }
+
+    zones.forEach(function (z) {
+        z.addEventListener('click', function () {
+            select(z.dataset.zone);
+        });
+    });
+
+    items.forEach(function (b) {
+        b.addEventListener('click', function () {
+            select(b.dataset.zone);
+        });
+    });
+})();
+</script>
 
 </body>
 </html>

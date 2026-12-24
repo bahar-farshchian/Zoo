@@ -38,30 +38,34 @@
     background: var(--paper);
     border: 1px solid var(--line);
     border-radius: 20px;
-    overflow: hidden;
     box-shadow: 0 10px 28px #344c3a0a;
+    transition: .3s;
 }
 
-.pillar-photo {
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
+.pillar:hover {
+    transform: translateY(-4px);
+    border-color: #c4d9ca;
+    box-shadow: 0 16px 34px #344c3a18;
+}
+
+.pillar-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
     background: var(--soft);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 14px;
+    transition: .3s;
 }
 
-.pillar-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform .5s;
-}
-
-.pillar:hover .pillar-photo img {
-    transform: scale(1.06);
+.pillar:hover .pillar-icon {
+    background: var(--green);
 }
 
 .pillar-body {
-    padding: 22px;
+    padding: 28px 24px 26px;
 }
 
 .pillar-body h3 {
@@ -119,29 +123,19 @@
 
 .split {
     display: grid;
-    grid-template-columns: 1fr 1.05fr;
-    gap: 44px;
-    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 0;
 }
 
-.split-photo {
-    aspect-ratio: 4 / 3;
+.split-text {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-right: 6px solid var(--green);
     border-radius: 24px;
-    overflow: hidden;
-    background: var(--soft);
-    box-shadow: 0 18px 38px #203b301f;
-}
-
-.split-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform .5s;
-}
-
-.split-photo:hover img {
-    transform: scale(1.05);
+    padding: 36px 34px;
+    box-shadow: 0 12px 30px #344c3a0d;
+    max-width: 900px;
+    margin: 0 auto;
 }
 
 .split-text h2 {
@@ -186,16 +180,8 @@
         grid-template-columns: 1fr;
     }
 
-    .split {
-        grid-template-columns: 1fr;
-        gap: 26px;
-    }
-
-    .split-photo {
-        aspect-ratio: 16 / 10;
-    }
-
-    .mission-box {
+    .mission-box,
+    .split-text {
         padding: 24px 22px;
     }
 }
@@ -270,7 +256,6 @@
                 <div class="zh-menu">
                 <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
                 <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
-                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
                 <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
                 </div>
             </div>
@@ -335,10 +320,8 @@
         </div>
         <div class="pillar-grid">
             <article class="pillar">
-                <div class="pillar-photo">
-                    <img src="images/wildlife-conservation.jpg" alt="حفاظت از حیات وحش" loading="lazy">
-                </div>
                 <div class="pillar-body">
+                    <div class="pillar-icon">🛡️</div>
                     <h3>حفاظت از گونه‌ها</h3>
                     <p>
                         حمایت از گونه‌های در معرض خطر، مشارکت در پروژه‌های حفاظتی
@@ -347,10 +330,8 @@
                 </div>
             </article>
             <article class="pillar">
-                <div class="pillar-photo">
-                    <img src="images/forest-education.jpg" alt="آموزش در طبیعت" loading="lazy">
-                </div>
                 <div class="pillar-body">
+                    <div class="pillar-icon">📚</div>
                     <h3>آموزش و آگاهی‌رسانی</h3>
                     <p>
                         برگزاری تورهای آموزشی، کارگاه‌ها و برنامه‌های ویژه کودکان
@@ -359,10 +340,8 @@
                 </div>
             </article>
             <article class="pillar">
-                <div class="pillar-photo">
-                    <img src="images/elephant-african.jpg" alt="فیل آفریقایی" loading="lazy">
-                </div>
                 <div class="pillar-body">
+                    <div class="pillar-icon">🐘</div>
                     <h3>رفاه حیوانات</h3>
                     <p>
                         فراهم کردن زیستگاه‌های مناسب، تغذیه سالم و مراقبت دامپزشکی
@@ -444,9 +423,6 @@
                     <li>همکاری با متخصصان، دامپزشکان و گروه‌های حفاظتی</li>
                 </ul>
                 <a class="btn" href="wildlife-projects.html">دیدن پروژه‌های حفاظتی</a>
-            </div>
-            <div class="split-photo">
-                <img src="images/nature-conservation.jpg" alt="حفاظت از طبیعت" loading="lazy">
             </div>
         </div>
     </div>

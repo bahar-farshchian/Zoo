@@ -463,6 +463,21 @@ main {
 
 /* ALTERNATE SECTIONS */
 
+/* First section image frame */
+
+.editorial-section:first-of-type .editorial-media {
+    border-radius: 36px;
+    border: 6px solid #fff;
+    box-shadow: 12px 12px 0 #e8ddc4, 0 30px 60px #6b4e252e;
+    transform: rotate(-1.5deg);
+    transition: transform .4s, box-shadow .4s;
+}
+
+.editorial-section:first-of-type .editorial-media:hover {
+    transform: rotate(0) translateY(-4px);
+    box-shadow: 12px 12px 0 #e8ddc4, 0 34px 64px #6b4e2538;
+}
+
 .editorial-section.reverse .section-inner {
     direction: ltr;
 }
@@ -642,6 +657,11 @@ footer {
 
 
 @media (max-width: 900px) {
+
+    .editorial-section:first-of-type .editorial-media {
+        transform: none;
+        box-shadow: 8px 8px 0 #e8ddc4, 0 22px 45px #6b4e2524;
+    }
 
     .header-container {
         padding: 0 20px;
@@ -846,7 +866,6 @@ footer {
                 <div class="zh-menu">
                 <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
                 <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
-                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
                 <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
                 </div>
             </div>
@@ -913,7 +932,6 @@ footer {
                 <img
                     src="images/sung-jin-cho-Ld1zZ8Io3So-unsplash.jpg"
                     alt="حیات وحش آفریقا"
-                    loading="lazy"
                 >
             </figure>
 

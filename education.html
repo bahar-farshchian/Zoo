@@ -26,27 +26,24 @@
     box-shadow: 0 16px 34px #344c3a18;
 }
 
-.program-media {
-    position: relative;
-    aspect-ratio: 16 / 10;
-    overflow: hidden;
+.program-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
     background: var(--soft);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 14px;
+    transition: .3s;
 }
 
-.program-media img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform .5s;
-}
-
-.program:hover .program-media img {
-    transform: scale(1.05);
+.program:hover .program-icon {
+    background: var(--green);
 }
 
 .program-body {
-    padding: 22px;
+    padding: 26px 24px 24px;
 }
 
 .program-body h3 {
@@ -78,29 +75,9 @@
 
 .audience {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 46px;
     align-items: center;
-}
-
-.audience-photo {
-    aspect-ratio: 4 / 3;
-    border-radius: 24px;
-    overflow: hidden;
-    background: var(--soft);
-    box-shadow: 0 18px 38px #203b301f;
-}
-
-.audience-photo img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center;
-    transition: transform .5s;
-}
-
-.audience-photo:hover img {
-    transform: scale(1.05);
 }
 
 .audience-text h2 {
@@ -117,7 +94,7 @@
 .audience-list {
     display: grid;
     gap: 10px;
-    margin: 16px 0 22px;
+    margin: 0;
 }
 
 .audience-item {
@@ -190,10 +167,6 @@
     .audience {
         grid-template-columns: 1fr;
         gap: 26px;
-    }
-
-    .audience-photo {
-        aspect-ratio: 16 / 10;
     }
 
     .steps {
@@ -278,7 +251,6 @@
                 <div class="zh-menu">
                 <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
                 <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
-                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
                 <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
                 </div>
             </div>
@@ -337,10 +309,8 @@
         <div class="program-grid">
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/rainforest.jpg" alt="تور آموزشی در طبیعت" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">🏫</div>
                     <h3>تور آموزشی مدارس</h3>
                     <p>بازدید راهنمادار برای دانش‌آموزان همراه با توضیح درباره زیستگاه‌ها، تغذیه و رفتار حیوانات.</p>
                     <div class="program-meta">
@@ -352,10 +322,8 @@
             </article>
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/butterfly.jpg" alt="پروانه در طبیعت" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">👨‍👩‍👧</div>
                     <h3>کارگاه خانواده</h3>
                     <p>کارگاه‌های عملی برای والدین و کودکان: ساخت لانه پرنده، شناخت حشرات و کاشت گل برای گرده‌افشان‌ها.</p>
                     <div class="program-meta">
@@ -367,10 +335,8 @@
             </article>
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/tree-frog.jpg" alt="قورباغه درختی" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">🔍</div>
                     <h3>باشگاه کاوشگران کوچک</h3>
                     <p>برنامه تابستانی برای کودکان علاقه‌مند به حیوانات؛ بازی، مشاهده و فعالیت‌های گروهی در باغ‌وحش.</p>
                     <div class="program-meta">
@@ -382,10 +348,8 @@
             </article>
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/bald-eagle.jpg" alt="عقاب سرسفید" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">🎤</div>
                     <h3>سخنرانی و وبینار</h3>
                     <p>نشست‌های آنلاین و حضوری با کارشناسان حیات وحش درباره گونه‌های در معرض خطر و حفاظت از طبیعت.</p>
                     <div class="program-meta">
@@ -397,10 +361,8 @@
             </article>
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/honey-bee.jpg" alt="زنبور عسل" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">📦</div>
                     <h3>بسته آموزشی برای مدارس</h3>
                     <p>محتوای آماده شامل کاربرگ، پوستر و پیشنهاد فعالیت کلاسی برای معلمانی که به باغ‌وحش نمی‌آیند.</p>
                     <div class="program-meta">
@@ -412,10 +374,8 @@
             </article>
 
             <article class="program">
-                <div class="program-media">
-                    <img src="images/peacock.jpg" alt="طاووس هندی" loading="lazy">
-                </div>
                 <div class="program-body">
+                    <div class="program-icon">🎉</div>
                     <h3>رویدادهای ویژه</h3>
                     <p>برنامه‌های مناسبتی مانند روز جهانی حیات وحش، روز زمین پاک و هفته محیط زیست با فعالیت‌های متنوع.</p>
                     <div class="program-meta">
@@ -441,16 +401,13 @@
                     اگر معلم هستی، والد هستی یا فقط به طبیعت علاقه داری،
                     یکی از برنامه‌ها مناسب توست.
                 </p>
-                <div class="audience-list">
-                    <div class="audience-item"><span class="dot">🎒</span> دانش‌آموزان و کلاس‌های درس</div>
-                    <div class="audience-item"><span class="dot">👨‍👩‍👧</span> خانواده‌ها و کودکان</div>
-                    <div class="audience-item"><span class="dot">👩‍🏫</span> معلمان و مربیان</div>
-                    <div class="audience-item"><span class="dot">🌍</span> علاقه‌مندان به حیات وحش</div>
-                </div>
                 <a class="btn outline" href="endangered-species.html">آشنایی با گونه‌های در خطر</a>
             </div>
-            <div class="audience-photo">
-                <img src="images/forest-education.jpg" alt="آموزش در فضای طبیعی" loading="lazy">
+            <div class="audience-list">
+                <div class="audience-item"><span class="dot">🎒</span> دانش‌آموزان و کلاس‌های درس</div>
+                <div class="audience-item"><span class="dot">👨‍👩‍👧</span> خانواده‌ها و کودکان</div>
+                <div class="audience-item"><span class="dot">👩‍🏫</span> معلمان و مربیان</div>
+                <div class="audience-item"><span class="dot">🌍</span> علاقه‌مندان به حیات وحش</div>
             </div>
         </div>
     </div>

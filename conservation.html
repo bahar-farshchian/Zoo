@@ -352,59 +352,204 @@ img {
 ========================= */
 
 .hero {
-    min-height: 680px;
     position: relative;
-    display: flex;
-    align-items: center;
-    color: white;
+    overflow: hidden;
+    color: var(--dark-green);
     background:
-        linear-gradient(90deg, rgba(10,32,25,.15), rgba(10,32,25,.85)),
-        url('images/deer-nature.jpg')
-        center/cover no-repeat;
+        radial-gradient(circle at 12% 18%, #cfe5d9 0, transparent 42%),
+        radial-gradient(circle at 88% 82%, #f2e2c6 0, transparent 44%),
+        linear-gradient(120deg, #eef4ec 0%, #fbf8ed 55%, #f6efe1 100%);
+    border-bottom: 1px solid #e6e1d2;
+}
+
+.hero::before {
+    content: '';
+    position: absolute;
+    width: 420px;
+    height: 420px;
+    border-radius: 50%;
+    border: 1px dashed #b9d3c4;
+    top: -170px;
+    left: -130px;
+    opacity: .8;
+}
+
+.hero::after {
+    content: '';
+    position: absolute;
+    width: 260px;
+    height: 260px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #ffffffb3, transparent 70%);
+    bottom: -100px;
+    right: -70px;
 }
 
 .hero-content {
     width: min(1180px, 90%);
     margin: auto;
-    padding: 100px 0;
+    padding: 92px 0 88px;
+    display: grid;
+    grid-template-columns: 1.05fr .95fr;
+    gap: 50px;
+    align-items: center;
+    position: relative;
+    z-index: 2;
+}
+
+.hero-text {
     position: relative;
     z-index: 2;
 }
 
 .hero-tag {
-    display: inline-block;
-    padding: 9px 18px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
     border-radius: 30px;
-    background: rgba(255,255,255,.16);
-    backdrop-filter: blur(8px);
+    background: #e3efe7;
+    border: 1px solid #cfe3d6;
+    color: var(--green);
     font-size: 12px;
-    margin-bottom: 25px;
+    font-weight: 700;
+    margin-bottom: 20px;
 }
 
 .hero h1 {
-    max-width: 700px;
-    font-size: clamp(40px, 6vw, 76px);
-    line-height: 1.45;
+    max-width: 640px;
+    font-size: clamp(34px, 5vw, 60px);
+    line-height: 1.5;
     font-weight: 900;
-    margin-bottom: 22px;
+    color: var(--dark-green);
+    margin-bottom: 18px;
 }
 
 .hero h1 span {
-    color: #D7B98D;
+    color: var(--green);
+    background: linear-gradient(transparent 64%, #d5e8db 64%);
+    padding: 0 4px;
+    border-radius: 4px;
 }
 
 .hero p {
-    max-width: 550px;
-    line-height: 2.3;
+    max-width: 540px;
+    line-height: 2.2;
     font-size: 16px;
-    color: rgba(255,255,255,.85);
-    margin-bottom: 32px;
+    color: #5d6b62;
+    margin-bottom: 30px;
 }
 
 .hero-buttons {
     display: flex;
-    gap: 15px;
+    gap: 12px;
     flex-wrap: wrap;
+}
+
+.hero-buttons .btn-light {
+    background: #fff;
+    color: var(--dark-green);
+    border: 1px solid #cfe0d4;
+    box-shadow: 0 6px 16px #16302614;
+}
+
+.hero-buttons .btn-light:hover {
+    background: var(--light-green);
+}
+
+.hero-visual {
+    position: relative;
+    min-height: 380px;
+    display: grid;
+    place-items: center;
+}
+
+.hero-orb {
+    position: absolute;
+    border-radius: 50%;
+}
+
+.hero-orb-1 {
+    width: 300px;
+    height: 300px;
+    background: linear-gradient(145deg, #4e8172, #2f5a4c);
+    box-shadow: 0 26px 50px #203f3533;
+}
+
+.hero-orb-1::after {
+    content: '🌿';
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    font-size: 110px;
+}
+
+.hero-orb-2 {
+    width: 160px;
+    height: 160px;
+    top: 8px;
+    left: 24px;
+    background: linear-gradient(145deg, #e8cd8a, #D88B55);
+    box-shadow: 0 18px 36px #d88b5540;
+    animation: heroFloat 7s ease-in-out infinite;
+}
+
+.hero-card {
+    position: absolute;
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    padding: 12px 18px;
+    border-radius: 16px;
+    background: #fffffff2;
+    border: 1px solid #e4ece5;
+    box-shadow: 0 14px 30px #203f3524;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--dark-green);
+    white-space: nowrap;
+    backdrop-filter: blur(6px);
+}
+
+.hero-card span {
+    font-size: 18px;
+}
+
+.hero-card-1 {
+    top: 8px;
+    right: 6px;
+    animation: heroFloat 5s ease-in-out infinite;
+}
+
+.hero-card-2 {
+    bottom: 16px;
+    left: 0;
+    animation: heroFloat 6s ease-in-out .8s infinite;
+}
+
+.hero-card-3 {
+    bottom: 78px;
+    right: 0;
+    animation: heroFloat 5.5s ease-in-out .4s infinite;
+}
+
+@keyframes heroFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-9px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hero-card-1,
+    .hero-card-2,
+    .hero-card-3,
+    .hero-orb-2 {
+        animation: none;
+    }
 }
 
 
@@ -414,28 +559,17 @@ img {
 
 .intro-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    align-items: center;
-    gap: 85px;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 900px;
 }
 
-.intro-image {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
+.intro-content {
+    background: #fff;
+    border: 1px solid #E1E8E1;
     border-radius: 24px;
-    background: var(--soft);
+    padding: 40px 38px;
     box-shadow: 0 20px 42px #1630261f;
-}
-
-.intro-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .7s;
-}
-
-.intro-image:hover img {
-    transform: scale(1.05);
 }
 
 .intro-content .section-description {
@@ -531,28 +665,9 @@ img {
 
 .dark-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 70px;
-    align-items: center;
-}
-
-.dark-image {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border-radius: 24px;
-    background: #1a342c;
-    box-shadow: 0 20px 42px #0b1d1733;
-}
-
-.dark-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s;
-}
-
-.dark-image:hover img {
-    transform: scale(1.05);
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 860px;
 }
 
 .dark-section .section-label {
@@ -576,32 +691,32 @@ img {
 .threats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 55px 45px;
+    gap: 26px;
     margin-top: 55px;
 }
 
 .threat-card {
-    display: grid;
-    grid-template-columns: 190px 1fr;
-    gap: 25px;
-    align-items: center;
+    background: #fff;
+    border: 1px solid #E1E8E1;
+    border-radius: 20px;
+    padding: 28px 26px;
+    transition: .3s;
 }
 
-.threat-image {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
+.threat-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 16px 34px #1630261a;
+}
+
+.threat-icon {
+    width: 52px;
+    height: 52px;
     border-radius: 16px;
-}
-
-.threat-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .5s;
-}
-
-.threat-card:hover .threat-image img {
-    transform: scale(1.08);
+    background: #EAF0E9;
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 16px;
 }
 
 .threat-card h3 {
@@ -667,32 +782,37 @@ img {
 }
 
 .project-card {
-    position: relative;
-    height: 390px;
-    overflow: hidden;
-    border-radius: 14px;
+    min-height: 270px;
+    border-radius: 18px;
     color: white;
+    background:
+        radial-gradient(circle at 85% 15%, #ffffff1f, transparent 45%),
+        linear-gradient(150deg, #3f7263, #22473b);
+    box-shadow: 0 16px 34px #16302633;
+    transition: .3s;
+    display: flex;
 }
 
-.project-card img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: .6s;
-}
-
-.project-card:hover img {
-    transform: scale(1.08);
+.project-card:hover {
+    transform: translateY(-6px);
 }
 
 .project-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(transparent 25%, rgba(12,35,26,.88));
     display: flex;
     flex-direction: column;
-    justify-content: flex-end;
-    padding: 25px;
+    padding: 28px;
+    width: 100%;
+}
+
+.project-icon {
+    width: 54px;
+    height: 54px;
+    border-radius: 16px;
+    background: #ffffff24;
+    display: grid;
+    place-items: center;
+    font-size: 26px;
+    margin-bottom: auto;
 }
 
 .project-overlay span {
@@ -723,39 +843,29 @@ img {
 
 .action-grid {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 75px;
-    align-items: center;
+    grid-template-columns: 1fr;
+    gap: 0;
+    max-width: 920px;
 }
 
-.action-image {
-    aspect-ratio: 5 / 4;
-    overflow: hidden;
+.action-panel {
+    background: #fff;
     border-radius: 24px;
-    background: var(--soft);
+    padding: 40px 38px;
     box-shadow: 0 20px 42px #1630261f;
-}
-
-.action-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    transition: transform .6s;
-}
-
-.action-image:hover img {
-    transform: scale(1.05);
 }
 
 .action-list {
     margin-top: 28px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px 30px;
 }
 
 .action-item {
     display: flex;
     align-items: flex-start;
     gap: 15px;
-    margin-bottom: 23px;
 }
 
 .action-check {
@@ -789,9 +899,8 @@ img {
 .join-section {
     padding: 100px 0;
     background:
-        linear-gradient(rgba(25,60,45,.85), rgba(25,60,45,.9)),
-        url('images/rainforest.jpg')
-        center/cover;
+        radial-gradient(circle at 85% 15%, #ffffff14, transparent 42%),
+        linear-gradient(140deg, #1f4639, #336455);
     color: white;
     text-align: center;
 }
@@ -901,6 +1010,19 @@ footer {
 
 @media (max-width: 900px) {
 
+    .hero-content {
+        grid-template-columns: 1fr;
+        gap: 40px;
+        padding: 76px 0 70px;
+    }
+
+    .hero-visual {
+        width: 100%;
+        max-width: 480px;
+        min-height: 320px;
+        margin: 0 auto;
+    }
+
     .header-container {
         min-height: 75px;
     }
@@ -955,27 +1077,6 @@ footer {
         height: 170px;
     }
 
-    .intro-grid,
-    .dark-grid,
-    .action-grid {
-        grid-template-columns: 1fr;
-        gap: 40px;
-    }
-
-    .intro-image {
-        aspect-ratio: 16 / 10;
-        max-width: 550px;
-        margin: auto;
-    }
-
-    .dark-image {
-        aspect-ratio: 16 / 10;
-    }
-
-    .action-image {
-        aspect-ratio: 16 / 10;
-    }
-
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
@@ -991,16 +1092,22 @@ footer {
         padding: 75px 0;
     }
 
-    .hero {
-        min-height: 620px;
+    .hero-content {
+        padding: 56px 0 60px;
+        gap: 34px;
     }
 
     .hero h1 {
-        font-size: 39px;
+        font-size: 33px;
     }
 
     .hero p {
-        font-size: 13px;
+        font-size: 14px;
+    }
+
+    .hero-visual {
+        min-height: 270px;
+        transform: scale(.9);
     }
 
     .why-grid {
@@ -1013,15 +1120,6 @@ footer {
         gap: 35px;
     }
 
-    .threat-card {
-        grid-template-columns: 115px 1fr;
-        gap: 15px;
-    }
-
-    .threat-image {
-        aspect-ratio: 16 / 10;
-    }
-
     .stats-grid {
         grid-template-columns: 1fr;
         gap: 35px;
@@ -1032,7 +1130,16 @@ footer {
     }
 
     .project-card {
-        height: 330px;
+        min-height: 230px;
+    }
+
+    .action-list {
+        grid-template-columns: 1fr;
+    }
+
+    .intro-content,
+    .action-panel {
+        padding: 26px 22px;
     }
 
     .footer-grid {
@@ -1042,10 +1149,6 @@ footer {
 
     .footer-brand {
         grid-column: 1 / -1;
-    }
-
-    .intro-image {
-        aspect-ratio: 4 / 3;
     }
 }
 </style>
@@ -1124,7 +1227,6 @@ footer {
                 <div class="zh-menu">
                 <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
                 <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
-                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
                 <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
                 </div>
             </div>
@@ -1164,30 +1266,45 @@ footer {
 
     <div class="hero-content">
 
-        <span class="hero-tag">
-            🌿 آینده طبیعت در دستان ماست
-        </span>
+        <div class="hero-text">
 
-        <h1>
-            حفاظت از حیات وحش،
-            <span>حفاظت از آینده</span>
-        </h1>
+            <span class="hero-tag">
+                🌿 آینده طبیعت در دستان ماست
+            </span>
 
-        <p>
-            هر گونه جانوری بخشی ارزشمند از تعادل طبیعت است.
-            با شناخت تهدیدهای محیط زیست و حمایت از برنامه‌های
-            حفاظتی، می‌توانیم برای حفظ تنوع زیستی زمین قدم برداریم.
-        </p>
+            <h1>
+                حفاظت از حیات وحش،
+                <span>حفاظت از آینده</span>
+            </h1>
 
-        <div class="hero-buttons">
+            <p>
+                هر گونه جانوری بخشی ارزشمند از تعادل طبیعت است.
+                با شناخت تهدیدهای محیط زیست و حمایت از برنامه‌های
+                حفاظتی، می‌توانیم برای حفظ تنوع زیستی زمین قدم برداریم.
+            </p>
 
-            <a href="#about-conservation" class="btn">
-                بیشتر بدانید ←
-            </a>
+            <div class="hero-buttons">
 
-            <a href="#take-action" class="btn btn-light">
-                چگونه کمک کنیم؟
-            </a>
+                <a href="#about-conservation" class="btn">
+                    بیشتر بدانید ←
+                </a>
+
+                <a href="#take-action" class="btn btn-light">
+                    چگونه کمک کنیم؟
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+
+            <div class="hero-orb hero-orb-1"></div>
+            <div class="hero-orb hero-orb-2"></div>
+
+            <div class="hero-card hero-card-1"><span>🌳</span>زیستگاه‌های سالم</div>
+            <div class="hero-card hero-card-2"><span>🦋</span>تنوع زیستی</div>
+            <div class="hero-card hero-card-3"><span>🌍</span>تعادل اکوسیستم</div>
 
         </div>
 
@@ -1203,15 +1320,6 @@ footer {
 <section class="section" id="about-conservation">
 
     <div class="container intro-grid">
-
-        <div class="intro-image reveal">
-
-            <img
-                src="images/wildlife-protection.jpg"
-                alt="حیات وحش آفریقا"
-            >
-
-        </div>
 
         <div class="intro-content reveal">
 
@@ -1341,15 +1449,6 @@ footer {
 
     <div class="container dark-grid">
 
-        <div class="dark-image reveal">
-
-            <img
-                src="images/african-savanna.jpg"
-                alt="جنگل و طبیعت"
-            >
-
-        </div>
-
         <div class="reveal">
 
             <div class="section-label">
@@ -1408,16 +1507,9 @@ footer {
 
             <div class="threat-card reveal">
 
-                <div class="threat-image">
-
-                    <img
-                        src="images/rainforest.jpg"
-                        alt="جنگل"
-                    >
-
-                </div>
-
                 <div>
+
+                    <div class="threat-icon">🌲</div>
 
                     <h3>جنگل‌زدایی</h3>
 
@@ -1433,16 +1525,9 @@ footer {
 
             <div class="threat-card reveal">
 
-                <div class="threat-image">
-
-                    <img
-                        src="images/environment.jpg"
-                        alt="آلودگی محیط زیست"
-                    >
-
-                </div>
-
                 <div>
+
+                    <div class="threat-icon">🏭</div>
 
                     <h3>آلودگی محیط زیست</h3>
 
@@ -1458,16 +1543,9 @@ footer {
 
             <div class="threat-card reveal">
 
-                <div class="threat-image">
-
-                    <img
-                        src="images/climate.jpg"
-                        alt="تغییرات آب و هوایی"
-                    >
-
-                </div>
-
                 <div>
+
+                    <div class="threat-icon">🌡️</div>
 
                     <h3>تغییرات اقلیمی</h3>
 
@@ -1483,16 +1561,9 @@ footer {
 
             <div class="threat-card reveal">
 
-                <div class="threat-image">
-
-                    <img
-                        src="images/elephant.jpg"
-                        alt="فیل در طبیعت"
-                    >
-
-                </div>
-
                 <div>
+
+                    <div class="threat-icon">🚫</div>
 
                     <h3>شکار و تجارت غیرقانونی</h3>
 
@@ -1616,12 +1687,9 @@ footer {
 
             <div class="project-card reveal">
 
-                <img
-                    src="images/nature-lake.jpg"
-                    alt="حفاظت از جنگل"
-                >
-
                 <div class="project-overlay">
+
+                    <div class="project-icon">🌳</div>
 
                     <span>حفاظت از زیستگاه</span>
 
@@ -1638,12 +1706,9 @@ footer {
 
             <div class="project-card reveal">
 
-                <img
-                    src="images/wildlife-protection.jpg"
-                    alt="حفاظت از جانوران"
-                >
-
                 <div class="project-overlay">
+
+                    <div class="project-icon">🐾</div>
 
                     <span>حمایت از گونه‌ها</span>
 
@@ -1660,12 +1725,9 @@ footer {
 
             <div class="project-card reveal">
 
-                <img
-                    src="images/forest-education.jpg"
-                    alt="آموزش محیط زیست"
-                >
-
                 <div class="project-overlay">
+
+                    <div class="project-icon">🎓</div>
 
                     <span>آموزش و آگاهی</span>
 
@@ -1695,16 +1757,7 @@ footer {
 
     <div class="container action-grid">
 
-        <div class="action-image reveal">
-
-            <img
-                src="images/nature-conservation.jpg"
-                alt="حفاظت از طبیعت"
-            >
-
-        </div>
-
-        <div class="reveal">
+        <div class="action-panel reveal">
 
             <div class="section-label">
                 سهم تو در حفاظت از طبیعت
