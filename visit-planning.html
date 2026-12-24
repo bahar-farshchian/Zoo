@@ -431,24 +431,94 @@ section {
    FOOTER
 ========================= */
 
-footer {
-    background: #263f36;
+[id] {
+    scroll-margin-top: 100px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.site-footer {
+    background: linear-gradient(180deg, #294438, #20372f);
     color: #eaf1e9;
-
-    padding: 27px 0;
-    margin-top: 25px;
+    padding: 52px 0 26px;
+    margin-top: 40px;
 }
 
-footer .container {
-    display: flex;
-    justify-content: space-between;
-    gap: 15px;
-    flex-wrap: wrap;
+.site-footer .footer-grid {
+    width: min(1160px, 92%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.6fr 1fr 1fr 1fr;
+    gap: 34px;
+    align-items: start;
+    text-align: right;
 }
 
-footer p {
-    color: #d0ddd4;
+.site-footer h3 {
+    color: #fff;
+    font-family: 'Estedad', sans-serif;
+    font-size: 21px;
+    margin: 0 0 12px;
+}
+
+.site-footer h4 {
+    color: #fff;
+    font-family: 'Estedad', sans-serif;
+    font-size: 15px;
+    margin: 0 0 14px;
+}
+
+.site-footer p {
+    color: #c8d8ce;
     font-size: 13px;
+    line-height: 2;
+    margin: 0;
+}
+
+.site-footer .footer-col a {
+    display: block;
+    color: #d6e3db;
+    font-size: 13px;
+    padding: 5px 0;
+    transition: .2s;
+}
+
+.site-footer .footer-col a:hover {
+    color: #f3d994;
+    padding-right: 4px;
+}
+
+.site-footer .footer-bottom {
+    width: min(1160px, 92%);
+    margin: 34px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1f;
+    text-align: center;
+    color: #b8c9bf;
+    font-size: 12px;
+}
+
+@media (max-width: 800px) {
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 480px) {
+    .site-footer .footer-grid {
+        gap: 24px;
+    }
 }
 
 
@@ -524,6 +594,8 @@ footer p {
 }
 
 </style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
 </head>
 
 
@@ -534,84 +606,100 @@ footer p {
      HEADER
 ========================= -->
 
-<header>
+<header class="zh-header">
+    <div class="zh-inner">
 
-    <div class="navwrap">
-
-        <a class="brand" href="index.html">
-
+        <a class="zh-brand" href="index.html">
             <img src="logo.webp" alt="لوگوی باغ‌وحش">
-
             <span>دنیای حیات‌وحش</span>
-
         </a>
 
-
-        <button
-            class="hamb"
-            onclick="document.querySelector('nav').classList.toggle('open')"
-            aria-label="باز کردن منو"
-        >
-            ☰
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
 
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
 
-        <nav>
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
 
-            <a href="index.html">صفحه اصلی</a>
-
-            <a href="animals.html">حیوانات</a>
-
-            <a href="habitats.html">زیستگاه‌ها</a>
-
-            <a href="conservation.html">حفاظت از حیات‌وحش</a>
-
-
-            <div class="dropdown">
-
-                <button class="dropbtn">
-                    بازدید و بلیت⌄
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
-
-                <div class="dropmenu">
-
-                    <a href="visit-planning.html">
-                        برنامه‌ریزی بازدید
-                    </a>
-
-                    <a href="tickets.html">
-                        رزرو و خرید بلیت
-                    </a>
-
-                    <a href="opening-hours.html">
-                        ساعت‌های بازدید
-                    </a>
-
-                    <a href="map.html">
-                        نقشه باغ‌وحش
-                    </a>
-
-                    <a href="facilities.html">
-                        امکانات رفاهی
-                    </a>
-
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
                 </div>
-
             </div>
 
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
 
-            <a href="about.html">درباره ما</a>
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
 
-            <a href="contact.html">تماس با ما</a>
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
 
-            <a class="cta" href="tickets.html">
-                خرید بلیت
-            </a>
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
 
         </nav>
 
     </div>
-
 </header>
 
 
@@ -913,28 +1001,66 @@ footer p {
      FOOTER
 ========================= -->
 
-<footer>
+<footer class="site-footer">
 
-    <div class="container">
+    <div class="footer-grid">
 
-        <div>
+        <div class="footer-brand">
 
-            <strong>
+            <h3>
                 دنیای حیات‌وحش
-            </strong>
+            </h3>
 
             <p>
-                ماجراجویی، یادگیری و حفاظت از طبیعت
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
             </p>
 
         </div>
 
+        <div class="footer-col">
 
-        <p>
-            برای اطلاعات بیشتر درباره بازدید،
-            با ما در ارتباط باشید.
-        </p>
+            <h4>
+                دسترسی سریع
+            </h4>
 
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h4>
+                حفاظت از طبیعت
+            </h4>
+
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+
+        </div>
+
+        <div class="footer-col">
+
+            <h4>
+                بازدید
+            </h4>
+
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
     </div>
 
 </footer>

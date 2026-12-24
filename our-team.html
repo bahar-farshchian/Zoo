@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تیم ما | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="inner.css">
+<style>
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.member {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px 20px;
+    text-align: center;
+    box-shadow: 0 8px 25px #344c3a09;
+    transition: .3s;
+}
+
+.member:hover {
+    transform: translateY(-4px);
+    border-color: #c4d9ca;
+    box-shadow: 0 14px 30px #344c3a14;
+}
+
+.avatar {
+    width: 86px;
+    height: 86px;
+    margin: 0 auto 14px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 34px;
+    background: linear-gradient(135deg, #e5f0ea, #d1e8d9);
+    border: 3px solid #fff;
+    box-shadow: 0 6px 16px #203b301f;
+}
+
+.member h3 {
+    margin: 0 0 4px;
+    font-size: 17px;
+}
+
+.member .role {
+    display: block;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: 700;
+    margin-bottom: 10px;
+}
+
+.member p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.dept-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.dept {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px;
+}
+
+.dept h3 {
+    margin: 12px 0 8px;
+    font-size: 17px;
+}
+
+.dept p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.join-band {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+}
+
+.join-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--soft);
+    box-shadow: 0 18px 38px #203b301f;
+}
+
+.join-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s;
+}
+
+.join-photo:hover img {
+    transform: scale(1.05);
+}
+
+.join-text h2 {
+    font-size: clamp(24px, 3vw, 33px);
+    margin: 6px 0 14px;
+}
+
+.join-text p {
+    color: #5d6b62;
+    line-height: 2.1;
+}
+
+@media (max-width: 950px) {
+    .team-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .dept-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .join-band {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+
+    .join-photo {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+@media (max-width: 520px) {
+    .team-grid {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
+</head>
+<body>
+
+<header class="zh-header">
+    <div class="zh-inner">
+
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
+        </a>
+
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero center">
+    <div class="container">
+        <span class="eyebrow">👥 تیم ما</span>
+        <h1>آدم‌هایی که هر روز از حیوانات مراقبت می‌کنند</h1>
+        <p class="lead">
+            پشت هر بخش از باغ‌وحش، گروهی از کارشناسان، دامپزشکان، مربیان و داوطلبان هستند
+            که با علاقه و مسئولیت کار می‌کنند تا حیوانات سلامت باشند و بازدیدکنندگان تجربه‌ای خوب داشته باشند.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">اعضای تیم</span>
+            <h2>با چهره‌های اصلی مجموعه آشنا شو</h2>
+        </div>
+        <div class="team-grid">
+            <div class="member">
+                <div class="avatar">👩‍💼</div>
+                <h3>مهندس سارا رضایی</h3>
+                <span class="role">مدیر باغ‌وحش</span>
+                <p>برنامه‌ریزی و هماهنگی همه بخش‌های مجموعه و ارتباط با نهادهای حفاظتی.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👨‍⚕️</div>
+                <h3>دکتر امیر کریمی</h3>
+                <span class="role">دامپزشک ارشد</span>
+                <p>معاینه روزانه، واکسیناسیون و درمان حیوانات و نظارت بر سلامت آن‌ها.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👨‍🌾</div>
+                <h3>حسین محمدی</h3>
+                <span class="role">مسئول تغذیه</span>
+                <p>تهیه برنامه غذایی مناسب هر گونه با توجه به سن، وزن و فصل.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👩‍🔬</div>
+                <h3>نگار احمدی</h3>
+                <span class="role">زیست‌شناس</span>
+                <p>پژوهش درباره رفتار گونه‌ها و بهبود شرایط زیستگاه‌ها.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👨‍🏫</div>
+                <h3>رضا نادری</h3>
+                <span class="role">مسئول آموزش</span>
+                <p>طراحی و اجرای تورهای مدرسه‌ای و کارگاه‌های آموزشی برای کودکان.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👩‍🌱</div>
+                <h3>مریم قاسمی</h3>
+                <span class="role">هماهنگ‌کننده حفاظت</span>
+                <p>پیگیری پروژه‌های حفاظتی و همکاری با گروه‌های دوستدار طبیعت.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👨‍🔧</div>
+                <h3>علی صادقی</h3>
+                <span class="role">مسئول تأسیسات</span>
+                <p>نگهداری از آکواریوم‌ها، سیستم تصفیه آب و تأسیسات بخش‌های مختلف.</p>
+            </div>
+            <div class="member">
+                <div class="avatar">👩‍💻</div>
+                <h3>زهرا حسینی</h3>
+                <span class="role">روابط عمومی</span>
+                <p>اطلاع‌رسانی، پاسخ به سوالات بازدیدکنندگان و مدیریت شبکه‌های اجتماعی.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">بخش‌های مختلف</span>
+            <h2>چطور برای نیازهای حیوانات و بازدیدکنندگان آماده می‌شویم</h2>
+        </div>
+        <div class="dept-grid">
+            <div class="dept">
+                <div class="icon-badge">🩺</div>
+                <h3>واحد دامپزشکی</h3>
+                <p>بررسی روزانه سلامت حیوانات، مراقبت‌های پیشگیرانه و پیگیری درمان‌ها با همکاری دامپزشکان متخصص.</p>
+            </div>
+            <div class="dept">
+                <div class="icon-badge">🥗</div>
+                <h3>واحد تغذیه و نگهداری</h3>
+                <p>تغذیه دقیق هر گونه، نظافت زیستگاه‌ها و ثبت گزارش‌های روزانه رفتار و اشتهای حیوانات.</p>
+            </div>
+            <div class="dept">
+                <div class="icon-badge">🎓</div>
+                <h3>واحد آموزش و حفاظت</h3>
+                <p>برگزاری برنامه‌های آموزشی برای مدارس و خانواده‌ها و پیشبرد پروژه‌های حفاظتی در کنار بازدید.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="join-band">
+            <div class="join-photo">
+                <img src="images/rainforest.jpg" alt="طبیعت و جنگل" loading="lazy">
+            </div>
+            <div class="join-text">
+                <span class="eyebrow">همراه ما باش</span>
+                <h2>دوست داری به تیم ما بپیوندی؟</h2>
+                <p>
+                    اگر به حیات وحش، آموزش یا حفاظت از طبیعت علاقه داری، همیشه جای یک همیار جدید در کنار ما باز است.
+                    کافی است با ما تماس بگیری و درباره همکاری، داوطلبی یا کارآموزی بپرسی.
+                </p>
+                <div class="actions" style="display:flex;gap:12px;flex-wrap:wrap;margin-top:18px">
+                    <a class="btn" href="contact.html">تماس با ما</a>
+                    <a class="btn outline" href="about.html">درباره باغ‌وحش</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
+</footer>
+
+</body>
+</html>

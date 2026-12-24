@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>زیستگاه‌ها | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="inner.css">
+<style>
+.habitat-row {
+    display: grid;
+    grid-template-columns: 1.05fr 1fr;
+    gap: 46px;
+    align-items: center;
+    padding: 46px 0;
+}
+
+.habitat-row + .habitat-row {
+    border-top: 1px solid var(--line);
+}
+
+.habitat-row.reverse .habitat-text {
+    order: 2;
+}
+
+.habitat-photo {
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--soft);
+    box-shadow: 0 18px 38px #203b301f;
+}
+
+.habitat-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s;
+}
+
+.habitat-photo:hover img {
+    transform: scale(1.05);
+}
+
+.habitat-text h2 {
+    font-size: clamp(23px, 3vw, 32px);
+    margin: 6px 0 12px;
+}
+
+.habitat-text p {
+    color: #5d6b62;
+    line-height: 2.1;
+    margin: 0 0 8px;
+}
+
+.habitat-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 18px 0 22px;
+}
+
+.fact {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.fact strong {
+    display: block;
+    color: var(--deep);
+    font-size: 13px;
+}
+
+@media (max-width: 800px) {
+    .habitat-row {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 34px 0;
+    }
+
+    .habitat-row.reverse .habitat-text {
+        order: 0;
+    }
+
+    .habitat-photo {
+        aspect-ratio: 16 / 10;
+    }
+}
+</style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
+</head>
+<body>
+
+<header class="zh-header">
+    <div class="zh-inner">
+
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
+        </a>
+
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero center">
+    <div class="container">
+        <span class="eyebrow">زیستگاه‌های طبیعی</span>
+        <h1>خانه‌های حیات وحش را کشف کن</h1>
+        <p class="lead">
+            هر حیوان در زیستگاه خودش زندگی می‌کند؛ از دشت‌های گرم ساوانا تا یخ‌های سرد قطب
+            و آب های آرام اقیانوس. با زیستگاه‌های باغ‌وحش آشنا شو و ببین هر گونه به چه محیطی نیاز دارد.
+        </p>
+        <div class="actions">
+            <a class="btn" href="#savanna">شروع گشت‌وگذار</a>
+            <a class="btn outline" href="animals.html">دیدن حیوانات</a>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">چرا مهم است؟</span>
+            <h2>هر زیستگاه، یک دنیای کامل است</h2>
+            <p>
+                وقتی زیستگاه طبیعی حفظ شود، آب، غذا و سرپناه حیوانات هم حفظ می‌شود.
+                در باغ‌وحش تلاش می‌کنیم شرایط هر بخش را شبیه خانه اصلی حیوانات بسازیم.
+            </p>
+        </div>
+        <div class="stat-grid">
+            <div class="stat"><strong>۴</strong><span>زیستگاه اصلی در باغ‌وحش</span></div>
+            <div class="stat"><strong>۴۰+</strong><span>گونه جانوری برای بازدید</span></div>
+            <div class="stat"><strong>۳</strong><span>اقلیم متفاوت: گرم، معتدل و سرد</span></div>
+            <div class="stat"><strong>۱</strong><span>پیام مشترک: حفاظت از طبیعت</span></div>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+
+        <article class="habitat-row" id="savanna">
+            <div class="habitat-photo">
+                <img src="images/Savanna_0.avif" alt="دشت ساوانا و حیات وحش آفریقا" loading="lazy">
+            </div>
+            <div class="habitat-text">
+                <span class="eyebrow">🦒 ساوانا و علفزارها</span>
+                <h2>دشت‌های گرم و وسیع آفریقا</h2>
+                <p>
+                    ساوانا جایی است که شیر، فیل، زرافه و بسیاری از پستانداران بزرگ زندگی می‌کنند.
+                    در این بخش، فضایی باز با نور فراوان ساخته شده تا حیوانات مانند خانه اصلی خود
+                    احساس راحتی کنند.
+                </p>
+                <div class="habitat-facts">
+                    <div class="fact"><strong>آب‌وهوا</strong>گرم و خشک</div>
+                    <div class="fact"><strong>پوشش گیاهی</strong>علفزار و درختان پراکنده</div>
+                    <div class="fact"><strong>گونه‌های شاخص</strong>شیر، فیل، زرافه</div>
+                </div>
+                <a class="btn outline" href="animals.html">دیدن حیوانات ساوانا ←</a>
+            </div>
+        </article>
+
+        <article class="habitat-row reverse" id="forest">
+            <div class="habitat-photo">
+                <img src="images/eyJidWNrZXQiOiJjb250ZW50Lmhzd3N0YXRpYy5jb20iLCJrZXkiOiJnaWZcL2dldHR5aW1hZ2VzLTU3ODM2MzA4MS5qcGciLCJlZGl0cyI6eyJyZXNpemUiOnsid2lkdGgiOjgyOH0sInRvRm9ybWF0IjoiYXZpZiJ9fQ==.avif" alt="جنگل بارانی سرسبز" loading="lazy">
+            </div>
+            <div class="habitat-text">
+                <span class="eyebrow">🌲 جنگل‌های بارانی</span>
+                <h2>جنگل‌های سرسبز و پر از جانداران کوچک</h2>
+                <p>
+                    جنگل بارانی خانه طوطی‌ها، قورباغه‌ها، ایگواناها و گونه‌های بی‌شمار دیگری است.
+                    رطوبت بالا و سایه درختان، محیطی امن برای حیواناتی می‌سازد که به پوشش گیاهی انبوه نیاز دارند.
+                </p>
+                <div class="habitat-facts">
+                    <div class="fact"><strong>آب‌وهوا</strong>گرم و مرطوب</div>
+                    <div class="fact"><strong>پوشش گیاهی</strong>درختان بلند و انبوه</div>
+                    <div class="fact"><strong>گونه‌های شاخص</strong>طوطی ماکائو، قورباغه درختی، ایگوانا</div>
+                </div>
+                <a class="btn outline" href="animals.html">دیدن حیوانات جنگل ←</a>
+            </div>
+        </article>
+
+        <article class="habitat-row" id="polar">
+            <div class="habitat-photo">
+                <img src="images/penguins.jpg" alt="پنگوئن‌ها در مناطق سرد قطبی" loading="lazy">
+            </div>
+            <div class="habitat-text">
+                <span class="eyebrow">❄️ مناطق قطبی</span>
+                <h2>یخ‌ها، سرما و زندگی مقاوم</h2>
+                <p>
+                    پنگوئن‌ها در بخش قطبی باغ‌وحش زندگی می‌کنند؛ جایی که آب خنک و سکوهای یخی
+                    شرایطی نزدیک به قطب جنوب را برایشان فراهم می‌کند. بدن این پرندگان برای تحمل سرما
+                    و شنا در آب سرد سازگار است.
+                </p>
+                <div class="habitat-facts">
+                    <div class="fact"><strong>آب‌وهوا</strong>بسیار سرد</div>
+                    <div class="fact"><strong>ویژگی</strong>آب خنک و سکوهای یخی</div>
+                    <div class="fact"><strong>گونه‌های شاخص</strong>پنگوئن امپراتور</div>
+                </div>
+                <a class="btn outline" href="animals.html">دیدن حیوانات قطبی ←</a>
+            </div>
+        </article>
+
+        <article class="habitat-row reverse" id="ocean">
+            <div class="habitat-photo">
+                <img src="images/coral ecosystems reeffish.jpg" alt="لاک‌پشت دریایی در آب‌های اقیانوس" loading="lazy">
+            </div>
+            <div class="habitat-text">
+                <span class="eyebrow">🌊 اقیانوس‌ها و دریاها</span>
+                <h2>زیر آب، دنیایی دیگر</h2>
+                <p>
+                    در بخش دریاها، لاک‌پشت دریایی، کوسه، ماهی‌های رنگارنگ، عروس دریایی و ستاره دریایی
+                    در آکواریوم‌های بزرگ نگهداری می‌شوند. کیفیت آب، نور و دمای هر مخزن با دقت کنترل می‌شود
+                    تا شرایط زندگی طبیعی برای ساکنان آن فراهم باشد.
+                </p>
+                <div class="habitat-facts">
+                    <div class="fact"><strong>آب‌وهوا</strong>گرمسیری و معتدل</div>
+                    <div class="fact"><strong>ویژگی</strong>آکواریوم‌های بزرگ با آب تصفیه‌شده</div>
+                    <div class="fact"><strong>گونه‌های شاخص</strong>لاک‌پشت دریایی، کوسه، دلقک ماهی</div>
+                </div>
+                <a class="btn outline" href="animals.html">دیدن حیوانات دریایی ←</a>
+            </div>
+        </article>
+
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>بعد از گشت در زیستگاه‌ها، از حفاظت آن‌ها بدان</h2>
+                <p>
+                    زیستگاه‌های طبیعی هر روز کوچک‌تر می‌شوند. با برنامه‌های حفاظتی ما آشنا شو
+                    و ببین چطور می‌توانی به آینده حیات وحش کمک کنی.
+                </p>
+            </div>
+            <div class="actions">
+                <a class="btn gold" href="conservation.html">حفاظت از حیات‌وحش</a>
+                <a class="btn light" href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
+</footer>
+
+</body>
+</html>

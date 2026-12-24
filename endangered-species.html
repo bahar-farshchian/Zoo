@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>گونه‌های در معرض خطر | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="inner.css">
+<style>
+.filter-bar {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 30px;
+}
+
+.filter-btn {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    color: var(--deep);
+    border-radius: 30px;
+    padding: 9px 20px;
+    font-size: 13px;
+    font-weight: 700;
+    transition: .2s;
+}
+
+.filter-btn:hover {
+    border-color: var(--green);
+}
+
+.filter-btn.active {
+    background: var(--green);
+    border-color: var(--green);
+    color: #fff;
+}
+
+.species-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.species {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px #344c3a0a;
+    transition: transform .3s, box-shadow .3s, border-color .3s;
+}
+
+.species:hover {
+    transform: translateY(-4px);
+    border-color: #c4d9ca;
+    box-shadow: 0 16px 34px #344c3a18;
+}
+
+.species-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--soft);
+}
+
+.species-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s;
+}
+
+.species:hover .species-media img {
+    transform: scale(1.05);
+}
+
+.species-body {
+    padding: 18px 20px 22px;
+}
+
+.species-body h3 {
+    margin: 0 0 2px;
+    font-size: 17px;
+}
+
+.species-body .latin {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    direction: ltr;
+    text-align: right;
+    margin-bottom: 10px;
+}
+
+.species-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.species-body .habitat-line {
+    display: block;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--line);
+    font-size: 12px;
+    color: var(--deep);
+    font-weight: 600;
+}
+
+.legend-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+}
+
+.legend-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 22px;
+}
+
+.legend-card .badge {
+    position: static;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+.legend-card h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+}
+
+.legend-card p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.causes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 18px;
+}
+
+.cause {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    padding: 24px 20px;
+    text-align: center;
+}
+
+.cause h3 {
+    margin: 12px 0 6px;
+    font-size: 16px;
+}
+
+.cause p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.cause .icon-badge {
+    margin: 0 auto;
+}
+
+@media (max-width: 1000px) {
+    .species-grid,
+    .causes {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .legend-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 560px) {
+    .species-grid,
+    .causes {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
+</head>
+<body>
+
+<header class="zh-header">
+    <div class="zh-inner">
+
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
+        </a>
+
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero center">
+    <div class="container">
+        <span class="eyebrow">🐼 گونه‌های در معرض خطر</span>
+        <h1>گونه‌هایی که به کمک ما نیاز دارند</h1>
+        <p class="lead">
+            بعضی از حیوانات به دلیل تخریب زیستگاه، شکار غیرقانونی و آلودگی در خطر نابودی هستند.
+            در این صفحه با چند گونه مهم و وضعیت آن‌ها آشنا می‌شوی و می‌بینی چطور می‌توانی کمک کنی.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">راهنمای وضعیت</span>
+            <h2>وضعیت حفاظتی هر گونه چه معنایی دارد؟</h2>
+        </div>
+        <div class="legend-grid">
+            <div class="legend-card">
+                <span class="badge red">در خطر انقراض (EN)</span>
+                <h3>وضعیت بسیار نگران‌کننده</h3>
+                <p>این گونه‌ها در طبیعت با خطر بالای نابودی روبه‌رو هستند و به برنامه‌های جدی حفاظتی نیاز دارند.</p>
+            </div>
+            <div class="legend-card">
+                <span class="badge warn">آسیب‌پذیر (VU)</span>
+                <h3>در معرض خطر</h3>
+                <p>جمعیت این گونه‌ها در حال کاهش است و اگر تهدیدها ادامه پیدا کند، وضعیت آن‌ها بحرانی می‌شود.</p>
+            </div>
+            <div class="legend-card">
+                <span class="badge gold">نزدیک به تهدید (NT)</span>
+                <h3>نیازمند مراقبت</h3>
+                <p>فعلاً در خطر مستقیم نیستند، اما روند جمعیت آن‌ها نیاز به پایش و مراقبت دارد.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">گونه‌های شاخص</span>
+            <h2>با چند گونه در خطر آشنا شو</h2>
+        </div>
+
+        <div class="filter-bar">
+            <button class="filter-btn active" data-filter="all" type="button">همه گونه‌ها</button>
+            <button class="filter-btn" data-filter="en" type="button">در خطر انقراض</button>
+            <button class="filter-btn" data-filter="vu" type="button">آسیب‌پذیر</button>
+            <button class="filter-btn" data-filter="nt" type="button">نزدیک به تهدید</button>
+        </div>
+
+        <div class="species-grid" id="speciesGrid">
+
+            <article class="species" data-status="en">
+                <div class="species-media">
+                    <img src="images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg" alt="ببر بنگال" loading="lazy">
+                    <span class="badge red">در خطر انقراض</span>
+                </div>
+                <div class="species-body">
+                    <h3>ببر بنگال</h3>
+                    <span class="latin">Panthera tigris tigris</span>
+                    <p>شکار غیرقانونی و کوچک شدن جنگل‌ها، جمعیت ببرهای بنگال را به شدت کاهش داده است.</p>
+                    <span class="habitat-line">📍 جنگل‌ها و علفزارهای جنوب آسیا</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="en">
+                <div class="species-media">
+                    <img src="images/elephant-african.jpg" alt="فیل آفریقایی" loading="lazy">
+                    <span class="badge red">در خطر انقراض</span>
+                </div>
+                <div class="species-body">
+                    <h3>فیل آفریقایی</h3>
+                    <span class="latin">Loxodonta africana</span>
+                    <p>تخریب زیستگاه و شکار برای عاج، بزرگ‌ترین حیوان خشکی را در معرض خطر جدی قرار داده است.</p>
+                    <span class="habitat-line">📍 ساواناها و جنگل‌های آفریقا</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="en">
+                <div class="species-media">
+                    <img src="images/sea-turtle.jpg" alt="لاک‌پشت دریایی سبز" loading="lazy">
+                    <span class="badge red">در خطر انقراض</span>
+                </div>
+                <div class="species-body">
+                    <h3>لاک‌پشت دریایی سبز</h3>
+                    <span class="latin">Chelonia mydas</span>
+                    <p>زباله‌های پلاستیکی، صید ناخواسته و از بین رفتن سواحل تخم‌گذاری، زندگی آن‌ها را تهدید می‌کند.</p>
+                    <span class="habitat-line">📍 اقیانوس‌های گرمسیری و نیمه‌گرمسیری</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="vu">
+                <div class="species-media">
+                    <img src="images/panda.jpg" alt="پاندای غول‌پیکر" loading="lazy">
+                    <span class="badge warn">آسیب‌پذیر</span>
+                </div>
+                <div class="species-body">
+                    <h3>پاندای غول‌پیکر</h3>
+                    <span class="latin">Ailuropoda melanoleuca</span>
+                    <p>جنگل‌زدایی، زیستگاه محدود پانداها را کوچک کرده و یافتن بامبو کافی برایشان سخت‌تر شده است.</p>
+                    <span class="habitat-line">📍 جنگل‌های کوهستانی چین</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="vu">
+                <div class="species-media">
+                    <img src="images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg" alt="زرافه" loading="lazy">
+                    <span class="badge warn">آسیب‌پذیر</span>
+                </div>
+                <div class="species-body">
+                    <h3>زرافه</h3>
+                    <span class="latin">Giraffa camelopardalis</span>
+                    <p>تغییرات اقلیمی و از دست رفتن علفزارها، جمعیت زرافه‌ها را در بخش‌هایی از آفریقا کم کرده است.</p>
+                    <span class="habitat-line">📍 ساواناهای آفریقا</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="vu">
+                <div class="species-media">
+                    <img src="images/shark.jpg" alt="کوسه سفید بزرگ" loading="lazy">
+                    <span class="badge warn">آسیب‌پذیر</span>
+                </div>
+                <div class="species-body">
+                    <h3>کوسه سفید بزرگ</h3>
+                    <span class="latin">Carcharodon carcharias</span>
+                    <p>صید بی‌رویه و کاهش طعمه‌های طبیعی، این شکارچی مهم اقیانوس‌ها را در معرض خطر قرار داده است.</p>
+                    <span class="habitat-line">📍 اقیانوس‌های معتدل و گرم</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="nt">
+                <div class="species-media">
+                    <img src="images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg" alt="پنگوئن امپراتور" loading="lazy">
+                    <span class="badge gold">نزدیک به تهدید</span>
+                </div>
+                <div class="species-body">
+                    <h3>پنگوئن امپراتور</h3>
+                    <span class="latin">Aptenodytes forsteri</span>
+                    <p>گرم شدن زمین و آب شدن یخ‌های دریا، زیستگاه و منابع غذایی پنگوئن‌ها را تهدید می‌کند.</p>
+                    <span class="habitat-line">📍 سواحل و یخ‌های قطب جنوب</span>
+                </div>
+            </article>
+
+            <article class="species" data-status="en">
+                <div class="species-media">
+                    <img src="images/crocodile.jpg" alt="کروکودیل نیل" loading="lazy">
+                    <span class="badge red">در خطر انقراض</span>
+                </div>
+                <div class="species-body">
+                    <h3>کروکودیل نیل</h3>
+                    <span class="latin">Crocodylus niloticus</span>
+                    <p>در برخی مناطق، تخریب رودخانه‌ها و شکار برای پوست، جمعیت این خزنده را کاهش داده است.</p>
+                    <span class="habitat-line">📍 رودخانه‌ها و تالاب‌های آفریقا</span>
+                </div>
+            </article>
+
+        </div>
+        <p style="text-align:center;color:var(--muted);font-size:12px;margin:22px 0 0">
+            وضعیت‌های حفاظتی بر اساس فهرست سرخ IUCN به‌صورت تقریبی آورده شده‌اند و برای اهداف آموزشی این نسخه نمایشی است.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">چرا در خطر هستند؟</span>
+            <h2>مهم‌ترین تهدیدهای حیات وحش</h2>
+        </div>
+        <div class="causes">
+            <div class="cause">
+                <div class="icon-badge">🏗️</div>
+                <h3>تخریب زیستگاه</h3>
+                <p>ساخت‌وساز و تغییر کاربری زمین، خانه طبیعی حیوانات را کوچک می‌کند.</p>
+            </div>
+            <div class="cause">
+                <div class="icon-badge">🎯</div>
+                <h3>شکار غیرقانونی</h3>
+                <p>شکار برای پوست، عاج یا فروش حیوانات، جمعیت گونه‌های کمیاب را کم می‌کند.</p>
+            </div>
+            <div class="cause">
+                <div class="icon-badge">🏭</div>
+                <h3>آلودگی</h3>
+                <p>پلاستیک، مواد شیمیایی و پسماند صنعتی، آب و خاک و هوا را آلوده می‌کنند.</p>
+            </div>
+            <div class="cause">
+                <div class="icon-badge">🌡️</div>
+                <h3>تغییرات اقلیمی</h3>
+                <p>گرم شدن زمین، زیستگاه‌های سرد و منابع غذایی را تغییر می‌دهد.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="section tint">
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>می‌خواهی به نجات این گونه‌ها کمک کنی؟</h2>
+                <p>با دیدن پروژه‌های حفاظتی ما، آگاهی‌رسانی و کاهش زباله، قدم اول را بردار.</p>
+            </div>
+            <div class="actions">
+                <a class="btn gold" href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+                <a class="btn light" href="conservation.html">حفاظت از حیات‌وحش</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
+</footer>
+
+<script>
+const filterButtons = document.querySelectorAll('.filter-btn');
+const speciesCards = document.querySelectorAll('#speciesGrid .species');
+
+filterButtons.forEach(function (button) {
+    button.addEventListener('click', function () {
+        const filter = button.getAttribute('data-filter');
+
+        filterButtons.forEach(function (b) {
+            b.classList.remove('active');
+        });
+        button.classList.add('active');
+
+        speciesCards.forEach(function (card) {
+            const match = filter === 'all' || card.getAttribute('data-status') === filter;
+            card.style.display = match ? '' : 'none';
+        });
+    });
+});
+</script>
+
+</body>
+</html>

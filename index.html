@@ -34,6 +34,22 @@ html {
     scroll-behavior: smooth;
 }
 
+[id] {
+    scroll-margin-top: 100px;
+}
+
+::selection {
+    background: #D1E8D9;
+    color: #31584C;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible {
+    outline: 3px solid #D5B66A;
+    outline-offset: 3px;
+}
+
 body {
     background: #FBF8ED;
     font-family: 'Vazirmatn', sans-serif;
@@ -59,7 +75,7 @@ a {
 ========================= */
 
 .main-header {
-    background: #49796B;
+    background: linear-gradient(180deg, #4e8172, #49796B);
     color: rgb(226, 118, 118);
 
     width: 100%;
@@ -93,7 +109,25 @@ a {
 .logo-container {
     display: flex;
     align-items: center;
+    gap: 10px;
     flex-shrink: 0;
+    text-decoration: none;
+}
+
+.logo-text {
+    color: #fff;
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+    font-size: 19px;
+    white-space: nowrap;
+}
+
+.site-logo {
+    transition: transform .3s;
+}
+
+.logo-container:hover .site-logo {
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .site-logo {
@@ -151,10 +185,30 @@ a {
     border-radius: 25px;
 
     padding: 4px 10px;
-
     width: 185px;
     height: 40px;
     flex-shrink: 0;
+    transition: box-shadow .25s;
+}
+
+.search-box:focus-within {
+    box-shadow: 0 0 0 3px rgba(241, 201, 107, .55);
+}
+
+.nav-cta {
+    background: #f1c96b;
+    color: #263f36;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 10px 18px;
+    border-radius: 30px;
+    white-space: nowrap;
+    transition: .3s;
+}
+
+.nav-cta:hover {
+    background: #e5bd5d;
+    color: #263f36;
 }
 
 .search-box input {
@@ -318,7 +372,7 @@ a {
 ========================= */
 
 main {
-    padding-top: 80px;
+    padding-top: 0;
 }
 
 
@@ -327,28 +381,25 @@ main {
 ========================= */
 
 .editorial-section {
-    min-height: 650px;
-
-    padding: 100px 8%;
-
+    padding: 84px 0;
     background: #FBF8ED;
-
     display: flex;
     align-items: center;
     justify-content: center;
 }
 
+.editorial-section:nth-of-type(even) {
+    background: #F5F2E5;
+}
+
 .section-inner {
-    max-width: 1450px;
-    width: 100%;
-
+    max-width: 1240px;
+    width: 92%;
     margin: auto;
-
     display: grid;
     grid-template-columns: 1fr 1.1fr;
-
     align-items: center;
-    gap: 75px;
+    gap: clamp(32px, 5vw, 72px);
 }
 
 
@@ -383,13 +434,30 @@ main {
 
 /* IMAGE */
 
-.editorial-image {
+.editorial-media,
+.membership-media {
+    position: relative;
     width: 100%;
-    height: 430px;
+    aspect-ratio: 4 / 3;
+    margin: 0;
+    border-radius: 28px;
+    overflow: hidden;
+    background: #E5F0EA;
+    box-shadow: 0 22px 45px #203b3024;
+}
 
+.editorial-media img,
+.membership-media img {
+    width: 100%;
+    height: 100%;
     object-fit: cover;
+    object-position: center;
+    transition: transform .6s ease;
+}
 
-    border-radius: 8% 14% 10% 7%;
+.editorial-media:hover img,
+.membership-media:hover img {
+    transform: scale(1.05);
 }
 
 
@@ -436,27 +504,17 @@ main {
 
 .membership-section {
     background: #F2EEDF;
-    padding: 100px 8%;
+    padding: 84px 0;
 }
 
 .membership-inner {
-    max-width: 1450px;
+    max-width: 1240px;
+    width: 92%;
     margin: auto;
-
     display: grid;
     grid-template-columns: 1fr 1fr;
-
     align-items: center;
-    gap: 65px;
-}
-
-.membership-image {
-    width: 100%;
-    height: 430px;
-
-    object-fit: cover;
-
-    border-radius: 12% 7% 12% 7%;
+    gap: clamp(32px, 5vw, 64px);
 }
 
 .membership-form {
@@ -652,8 +710,7 @@ footer {
     }
 
     .editorial-section {
-        min-height: auto;
-        padding: 75px 6%;
+        padding: 60px 0;
     }
 
     .section-inner,
@@ -662,9 +719,9 @@ footer {
         gap: 30px;
     }
 
-    .editorial-image,
-    .membership-image {
-        height: 300px;
+    .editorial-media,
+    .membership-media {
+        aspect-ratio: 16 / 10;
     }
 
     .editorial-section.reverse .section-inner {
@@ -672,7 +729,7 @@ footer {
     }
 
     .membership-section {
-        padding: 75px 6%;
+        padding: 60px 0;
     }
 
     .footer-inner {
@@ -694,9 +751,10 @@ footer {
         font-size: 14px;
     }
 
-    .editorial-image,
-    .membership-image {
-        height: 240px;
+    .editorial-media,
+    .membership-media {
+        aspect-ratio: 16 / 11;
+        border-radius: 22px;
     }
 
     .membership-form {
@@ -711,6 +769,8 @@ footer {
 
 </style>
 
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
 </head>
 
 
@@ -721,409 +781,100 @@ footer {
      HEADER
 ===================================== -->
 
-<header class="main-header">
+<header class="zh-header">
+    <div class="zh-inner">
 
-    <div class="header-container">
-
-        <!-- LOGO -->
-
-        <a href="index.html" class="logo-container">
-
-            <img
-                src="logo.webp"
-                alt="لوگوی باغ وحش"
-                class="site-logo"
-            >
-
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
         </a>
 
-
-        <!-- MOBILE MENU -->
-
-        <button
-            class="menu-button"
-            onclick="toggleMobileMenu()"
-            aria-label="باز کردن منو"
-        >
-            ☰
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
         </button>
 
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
 
-        <!-- NAVIGATION -->
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
 
-        <nav id="navigation" class="navigation">
-
-
-            <a href="index.html" class="nav-link">
-                صفحه اصلی
-            </a>
-
-
-            <!-- ANIMALS -->
-
-            <button
-                class="nav-link menu-trigger"
-                onclick="toggleDropdown('animalsMenu', this)"
-            >
-                حیوانات
-                <span class="arrow">⌄</span>
-            </button>
-
-
-            <!-- HABITATS -->
-
-            <button
-                class="nav-link menu-trigger"
-                onclick="toggleDropdown('habitatsMenu', this)"
-            >
-                زیستگاه‌ها
-                <span class="arrow">⌄</span>
-            </button>
-
-
-            <!-- CONSERVATION -->
-
-            <button
-                class="nav-link menu-trigger"
-                onclick="toggleDropdown('conservationMenu', this)"
-            >
-                حفاظت از حیات وحش
-                <span class="arrow">⌄</span>
-            </button>
-
-
-            <!-- ABOUT -->
-
-            <button
-                class="nav-link menu-trigger"
-                onclick="toggleDropdown('aboutMenu', this)"
-            >
-                درباره ما
-                <span class="arrow">⌄</span>
-            </button>
-
-
-            <!-- VISIT -->
-
-            <button
-                class="nav-link menu-trigger"
-                onclick="toggleDropdown('visitMenu', this)"
-            >
-                بازدید و بلیت
-                <span class="arrow">⌄</span>
-            </button>
-
-
-            <!-- SEARCH -->
-
-            <form
-                action="animals.html"
-                method="GET"
-                class="search-box"
-            >
-
-                <input
-                    type="search"
-                    name="q"
-                    placeholder="جستجوی حیوان..."
-                    aria-label="جستجوی حیوان"
-                >
-
-                <button type="submit" aria-label="جستجو">
-                    🔍
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
 
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
             </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
 
         </nav>
 
     </div>
-
-
-    <!-- =====================================
-         ANIMALS MENU
-    ====================================== -->
-
-    <div class="mega-menu" id="animalsMenu">
-
-        <div class="mega-menu-inner">
-
-            <div class="menu-column">
-
-                <h3>دنیای حیوانات</h3>
-
-                <p>
-                    با گونه‌های شگفت‌انگیز جانوری آشنا شوید.
-                </p>
-
-                <a href="animals.html">
-                    <span class="menu-icon">🐾</span>
-                    دیدن حیوانات
-                </a>
-
-                <a href="animal-webcams.html">
-                    <span class="menu-icon">📹</span>
-                    وب‌کم حیوانات
-                </a>
-
-                <a href="habitats.html">
-                    <span class="menu-icon">🌳</span>
-                    زیستگاه‌ها
-                </a>
-
-            </div>
-
-            <div class="menu-image">
-
-                <img
-                    src="images/nikolay-tchaouchev-ttpNCevA1tA-unsplash.jpg"
-                    alt="حیوانات"
-                >
-
-                <div class="menu-image-text">
-                    دنیای شگفت‌انگیز حیوانات
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================
-         HABITATS MENU
-    ====================================== -->
-
-    <div class="mega-menu" id="habitatsMenu">
-
-        <div class="mega-menu-inner">
-
-            <div class="menu-column">
-
-                <h3>زیستگاه‌های طبیعی</h3>
-
-                <p>
-                    زیستگاه‌های مختلف زمین را کشف کنید.
-                </p>
-
-                <a href="habitats.html">
-                    <span class="menu-icon">🌍</span>
-                    مشاهده همه زیستگاه‌ها
-                </a>
-
-                <a href="habitats.html#savanna">
-                    <span class="menu-icon">🦒</span>
-                    ساوانا و علفزارها
-                </a>
-
-                <a href="habitats.html#forest">
-                    <span class="menu-icon">🌲</span>
-                    جنگل‌های بارانی
-                </a>
-
-                <a href="habitats.html#polar">
-                    <span class="menu-icon">❄️</span>
-                    مناطق قطبی
-                </a>
-
-                <a href="habitats.html#ocean">
-                    <span class="menu-icon">🌊</span>
-                    اقیانوس‌ها و دریاها
-                </a>
-
-            </div>
-
-            <div class="menu-image">
-
-                <img
-                    src="images/forest.jpg"
-                    alt="جنگل"
-                >
-
-                <div class="menu-image-text">
-                    خانه طبیعی حیوانات
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================
-         CONSERVATION MENU
-    ====================================== -->
-
-    <div class="mega-menu" id="conservationMenu">
-
-        <div class="mega-menu-inner">
-
-            <div class="menu-column">
-
-                <h3>حفاظت از حیات وحش</h3>
-
-                <p>
-                    آینده طبیعت به حفاظت امروز ما وابسته است.
-                </p>
-
-                <a href="conservation.html">
-                    <span class="menu-icon">🌱</span>
-                    آشنایی با حفاظت از طبیعت
-                </a>
-
-                <a href="endangered-species.html">
-                    <span class="menu-icon">🐼</span>
-                    گونه‌های در معرض خطر
-                </a>
-
-                <a href="wildlife-projects.html">
-                    <span class="menu-icon">🌍</span>
-                    پروژه‌های حفاظت
-                </a>
-
-                <a href="education.html">
-                    <span class="menu-icon">📚</span>
-                    آموزش و آگاهی‌رسانی
-                </a>
-
-            </div>
-
-            <div class="menu-image">
-
-                <img
-                    src="images/wildlife-conservation.jpg"
-                    alt="حفاظت از حیات وحش"
-                >
-
-                <div class="menu-image-text">
-                    از حیات وحش محافظت کنیم
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================
-         ABOUT MENU
-    ====================================== -->
-
-    <div class="mega-menu" id="aboutMenu">
-
-        <div class="mega-menu-inner">
-
-            <div class="menu-column">
-
-                <h3>درباره باغ وحش</h3>
-
-                <p>
-                    با داستان، اهداف و فعالیت‌های ما آشنا شوید.
-                </p>
-
-                <a href="about.html">
-                    <span class="menu-icon">🏡</span>
-                    معرفی باغ وحش
-                </a>
-
-                <a href="our-mission.html">
-                    <span class="menu-icon">🎯</span>
-                    مأموریت و اهداف ما
-                </a>
-
-                <a href="our-team.html">
-                    <span class="menu-icon">👥</span>
-                    تیم ما
-                </a>
-
-                <a href="contact.html">
-                    <span class="menu-icon">📞</span>
-                    تماس با ما
-                </a>
-
-            </div>
-
-            <div class="menu-image">
-
-                <img
-                    src="images/nature-lake.jpg"
-                    alt="طبیعت"
-                >
-
-                <div class="menu-image-text">
-                    همراه با طبیعت و حیات وحش
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-
-    <!-- =====================================
-         VISIT MENU
-    ====================================== -->
-
-    <div class="mega-menu" id="visitMenu">
-
-        <div class="mega-menu-inner">
-
-            <div class="menu-column">
-
-                <h3>برنامه‌ریزی بازدید</h3>
-
-                <p>
-                    برای یک روز خاطره‌انگیز در باغ وحش آماده شوید.
-                </p>
-
-                <a href="visit-planning.html">
-                    <span class="menu-icon">📅</span>
-                    برنامه‌ریزی بازدید
-                </a>
-
-                <a href="opening-hours.html">
-                    <span class="menu-icon">🕒</span>
-                    ساعت‌های بازدید
-                </a>
-
-                <a href="map.html">
-                    <span class="menu-icon">🗺️</span>
-                    نقشه و راهنما
-                </a>
-
-                <a href="facilities.html">
-                    <span class="menu-icon">☕</span>
-                    امکانات
-                </a>
-
-                <a href="tickets.html">
-                    <span class="menu-icon">🎟️</span>
-                    خرید بلیت
-                </a>
-
-            </div>
-
-            <div class="menu-image">
-
-                <img
-                    src="images/deer-nature.jpg"
-                    alt="بازدید از طبیعت"
-                >
-
-                <div class="menu-image-text">
-                    یک روز خاطره‌انگیز در باغ وحش
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
 </header>
 
 
@@ -1158,12 +909,13 @@ footer {
 
             </div>
 
-            <img
-                class="editorial-image"
-                src="images/sung-jin-cho-Ld1zZ8Io3So-unsplash.jpg"
-                alt="حیات وحش آفریقا"
-                loading="lazy"
-            >
+            <figure class="editorial-media">
+                <img
+                    src="images/sung-jin-cho-Ld1zZ8Io3So-unsplash.jpg"
+                    alt="حیات وحش آفریقا"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 
@@ -1194,12 +946,13 @@ footer {
 
             </div>
 
-            <img
-                class="editorial-image"
-                src="images/leandra-giger-9bkk-ou1JIU-unsplash.jpg"
-                alt="ببر"
-                loading="lazy"
-            >
+            <figure class="editorial-media">
+                <img
+                    src="images/leandra-giger-9bkk-ou1JIU-unsplash.jpg"
+                    alt="ببر"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 
@@ -1230,12 +983,13 @@ footer {
 
             </div>
 
-            <img
-                class="editorial-image"
-                src="images/wilkins-morales-eLcPJeK_Unk-unsplash.jpg"
-                alt="جنگل طبیعی"
-                loading="lazy"
-            >
+            <figure class="editorial-media">
+                <img
+                    src="images/wilkins-morales-eLcPJeK_Unk-unsplash.jpg"
+                    alt="جنگل طبیعی"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 
@@ -1267,12 +1021,13 @@ footer {
 
             </div>
 
-            <img
-                class="editorial-image"
-                src="images/wildlife-conservation.jpg"
-                alt="حفاظت از حیات وحش"
-                loading="lazy"
-            >
+            <figure class="editorial-media">
+                <img
+                    src="images/Asiatic-Cheetah.jpg"
+                    alt="حفاظت از حیات وحش"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 
@@ -1303,12 +1058,13 @@ footer {
 
             </div>
 
-            <img
-                class="editorial-image"
-                src="images/dusan-veverkolog-ah7KHxYg6Ow-unsplash.jpg"
-                alt="طبیعت و حیوانات"
-                loading="lazy"
-            >
+            <figure class="editorial-media">
+                <img
+                    src="images/images.jfif"
+                    alt="طبیعت و حیوانات"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 
@@ -1356,12 +1112,13 @@ footer {
 
             </div>
 
-            <img
-                class="membership-image"
-                src="images/wildlife.jpg"
-                alt="حیات وحش"
-                loading="lazy"
-            >
+            <figure class="membership-media">
+                <img
+                    src="images/jpg.jfif"
+                    alt="حیات وحش"
+                    loading="lazy"
+                >
+            </figure>
 
         </div>
 

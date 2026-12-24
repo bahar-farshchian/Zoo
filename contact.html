@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>تماس با ما | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="inner.css">
+<style>
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr;
+    gap: 26px;
+    align-items: start;
+}
+
+.info-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 26px;
+    box-shadow: 0 10px 28px #344c3a0a;
+}
+
+.info-card h3 {
+    margin: 0 0 18px;
+    font-size: 19px;
+}
+
+.info-item {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    padding: 13px 0;
+    border-bottom: 1px solid var(--line);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+}
+
+.info-item .icon-badge {
+    flex: none;
+    width: 44px;
+    height: 44px;
+    font-size: 20px;
+    border-radius: 13px;
+}
+
+.info-item strong {
+    display: block;
+    font-size: 14px;
+    color: var(--deep);
+}
+
+.info-item span,
+.info-item a {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.info-item a:hover {
+    color: var(--green);
+}
+
+.form-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    padding: 28px;
+    box-shadow: 0 10px 28px #344c3a0a;
+}
+
+.form-card h2 {
+    margin: 0 0 6px;
+    font-size: 22px;
+}
+
+.form-card > p {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0 0 20px;
+}
+
+.form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+
+.field label {
+    display: block;
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.field input,
+.field select,
+.field textarea {
+    width: 100%;
+    border: 1px solid #d9d8cd;
+    background: #fffdf7;
+    border-radius: 12px;
+    padding: 12px 14px;
+    color: var(--ink);
+    outline: none;
+    transition: .2s;
+}
+
+.field textarea {
+    min-height: 130px;
+    resize: vertical;
+}
+
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+    border-color: var(--green);
+    box-shadow: 0 0 0 3px #49796b20;
+}
+
+.form-result {
+    margin-top: 14px;
+    color: var(--green);
+    font-weight: 700;
+    line-height: 1.9;
+}
+
+.faq {
+    max-width: 860px;
+    margin: auto;
+    display: grid;
+    gap: 12px;
+}
+
+.faq details {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 20px;
+}
+
+.faq summary {
+    cursor: pointer;
+    font-weight: 700;
+    font-family: 'Estedad', sans-serif;
+    font-size: 16px;
+    list-style: none;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.faq summary::-webkit-details-marker {
+    display: none;
+}
+
+.faq summary::after {
+    content: '+';
+    color: var(--green);
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1;
+}
+
+.faq details[open] summary::after {
+    content: '−';
+}
+
+.faq details p {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 2;
+}
+
+@media (max-width: 850px) {
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .form-row {
+        grid-template-columns: 1fr;
+        gap: 0;
+    }
+
+    .form-card,
+    .info-card {
+        padding: 22px;
+    }
+}
+</style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
+</head>
+<body>
+
+<header class="zh-header">
+    <div class="zh-inner">
+
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
+        </a>
+
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero center">
+    <div class="container">
+        <span class="eyebrow">📞 تماس با ما</span>
+        <h1>سوالی داری؟ خوشحال می‌شویم کمک کنیم</h1>
+        <p class="lead">
+            برای پرسش درباره بازدید، بلیت، برنامه‌های آموزشی یا همکاری با ما،
+            از راه‌های زیر با تیم باغ‌وحش در ارتباط باش.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="contact-layout">
+
+            <aside class="info-card">
+                <h3>راه‌های ارتباطی</h3>
+                <div class="info-item">
+                    <div class="icon-badge">📍</div>
+                    <div>
+                        <strong>نشانی باغ‌وحش</strong>
+                        <span>خیابان طبیعت، بلوار سبز، ورودی اصلی باغ‌وحش دنیای حیات‌وحش</span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-badge">☎️</div>
+                    <div>
+                        <strong>تلفن</strong>
+                        <a href="tel:02100000000">۰۲۱-۰۰۰۰۰۰۰۰</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-badge">✉️</div>
+                    <div>
+                        <strong>ایمیل</strong>
+                        <a href="mailto:info@wildworld.example">info@wildworld.example</a>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-badge">🕒</div>
+                    <div>
+                        <strong>ساعت پاسخگویی</strong>
+                        <span>همه روزه از ۱۰:۰۰ تا ۱۶:۰۰ — <a href="opening-hours.html">ساعت‌های بازدید</a></span>
+                    </div>
+                </div>
+                <div class="info-item">
+                    <div class="icon-badge">🗺️</div>
+                    <div>
+                        <strong>مسیر و نقشه</strong>
+                        <span>برای دیدن بخش‌های باغ‌وحش <a href="map.html">نقشه باغ‌وحش</a> را ببین.</span>
+                    </div>
+                </div>
+            </aside>
+
+            <div class="form-card">
+                <h2>برای ما پیام بفرست</h2>
+                <p>فرم زیر را پر کن تا در اولین فرصت پاسخ بدهیم.</p>
+
+                <form id="contactForm" novalidate>
+                    <div class="form-row">
+                        <div class="field">
+                            <label for="name">نام و نام خانوادگی</label>
+                            <input id="name" type="text" placeholder="نام شما" required>
+                        </div>
+                        <div class="field">
+                            <label for="email">ایمیل</label>
+                            <input id="email" type="email" placeholder="name@example.com" required>
+                        </div>
+                    </div>
+                    <div class="field">
+                        <label for="subject">موضوع</label>
+                        <select id="subject">
+                            <option>سوال درباره بازدید</option>
+                            <option>بلیت و رزرو</option>
+                            <option>برنامه‌های آموزشی</option>
+                            <option>همکاری و داوطلبی</option>
+                            <option>پیشنهاد یا انتقاد</option>
+                        </select>
+                    </div>
+                    <div class="field">
+                        <label for="message">پیام تو</label>
+                        <textarea id="message" placeholder="پیام خود را بنویس..." required></textarea>
+                    </div>
+                    <button class="btn" type="submit">ارسال پیام</button>
+                    <div class="notice" style="margin-top:18px">
+                        این فرم نسخه نمایشی است؛ اطلاعات به جایی ارسال نمی‌شود.
+                    </div>
+                    <div id="formResult" class="form-result" aria-live="polite"></div>
+                </form>
+            </div>
+
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">پرسش‌های پرتکرار</span>
+            <h2>شاید جواب سوال تو همین‌جا باشد</h2>
+        </div>
+        <div class="faq">
+            <details open>
+                <summary>بلیت را از کجا بخرم؟</summary>
+                <p>می‌توانی از صفحه <a href="tickets.html" style="color:var(--green);font-weight:700">رزرو و خرید بلیت</a> تاریخ و ساعت بازدید را انتخاب کنی. ساعت‌های بازدید هم در صفحه <a href="opening-hours.html" style="color:var(--green);font-weight:700">ساعت‌های بازدید</a> نمایش داده می‌شود.</p>
+            </details>
+            <details>
+                <summary>آیا بازدید برای کودکان مناسب است؟</summary>
+                <p>بله. بخش زیادی از فضای باغ‌وحش برای کودکان طراحی شده و برنامه‌های آموزشی ویژه‌ای هم برای آن‌ها داریم.</p>
+            </details>
+            <details>
+                <summary>آیا می‌توانیم به حیوانات غذا بدهیم؟</summary>
+                <p>نه. تغذیه حیوانات فقط توسط تیم مراقبت انجام می‌شود. غذای نامناسب می‌تواند برای حیوانات خطرناک باشد.</p>
+            </details>
+            <details>
+                <summary>چطور می‌توانیم از پروژه‌های حفاظتی حمایت کنیم؟</summary>
+                <p>با دیدن صفحه <a href="wildlife-projects.html" style="color:var(--green);font-weight:700">پروژه‌های حفاظتی</a> با فعالیت‌های ما آشنا شو و برای همکاری یا داوطلبی با ما تماس بگیر.</p>
+            </details>
+            <details>
+                <summary>برای بازدید گروهی مدارس چه کنیم؟</summary>
+                <p>در صفحه <a href="education.html" style="color:var(--green);font-weight:700">آموزش و آگاهی‌رسانی</a> برنامه‌های ویژه مدارس را ببین و از طریق همین صفحه با ما هماهنگ کن.</p>
+            </details>
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
+</footer>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function (event) {
+    event.preventDefault();
+
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const result = document.getElementById('formResult');
+
+    if (!name || !email || !message) {
+        result.textContent = 'لطفاً نام، ایمیل و متن پیام را کامل کن.';
+        return;
+    }
+
+    result.textContent = 'پیام نمایشی ثبت شد، ' + name + '! این پیام فقط برای آزمایش فرم است و ارسال نشده است.';
+    this.reset();
+});
+</script>
+
+</body>
+</html>

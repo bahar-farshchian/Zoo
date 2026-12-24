@@ -41,10 +41,24 @@ body {
 ===================================== */
 
 header {
-    height: 85px;
-    background: var(--forest);
-    position: relative;
+    height: 82px;
+    background: linear-gradient(180deg, #4e8172, #49796B);
+    position: sticky;
+    top: 0;
     z-index: 100;
+    box-shadow: 0 4px 18px #203b3026;
+}
+
+[id] {
+    scroll-margin-top: 100px;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--gold);
+    outline-offset: 3px;
 }
 
 .header-container {
@@ -69,6 +83,11 @@ header {
     width: 53px;
     height: 53px;
     object-fit: contain;
+    transition: transform .3s;
+}
+
+.logo:hover img {
+    transform: rotate(-6deg) scale(1.06);
 }
 
 .logo span {
@@ -95,6 +114,19 @@ nav a.current {
     color: var(--gold);
 }
 
+nav a.nav-cta {
+    background: #f1c96b;
+    color: #263f36;
+    padding: 9px 17px;
+    border-radius: 30px;
+    font-weight: 700;
+}
+
+nav a.nav-cta:hover {
+    background: #e5bd5d;
+    color: #263f36;
+}
+
 .menu-btn {
     display: none;
     border: 0;
@@ -117,7 +149,7 @@ nav a.current {
     color: var(--brick);
     font-size: 11px;
     font-weight: 800;
-    letter-spacing: 4px;
+    letter-spacing: 2px;
 }
 
 .intro h1 {
@@ -240,19 +272,29 @@ nav a.current {
 .category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    grid-auto-rows: 340px;
-    gap: 3px;
+    gap: 18px;
+    width: min(1200px, 92%);
+    margin: 10px auto 40px;
 }
 
 .category {
     position: relative;
+    aspect-ratio: 4 / 3;
     overflow: hidden;
     cursor: pointer;
     border: 0;
     padding: 0;
+    border-radius: 22px;
     background: var(--forest);
     font-family: inherit;
     text-align: center;
+    box-shadow: 0 10px 26px rgba(38,63,54,.10);
+    transition: transform .35s ease, box-shadow .35s ease;
+}
+
+.category:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 32px rgba(38,63,54,.16);
 }
 
 .category img {
@@ -467,7 +509,7 @@ nav a.current {
     height: 100px;
     flex-shrink: 0;
     object-fit: cover;
-    border-radius: 6px;
+    border-radius: 12px;
     background: var(--sage);
 
     transition:
@@ -573,9 +615,9 @@ nav a.current {
 
 .details-image {
     width: 100%;
-    height: 330px;
+    aspect-ratio: 4 / 3;
     object-fit: cover;
-    border-radius: 8px;
+    border-radius: 18px;
 
     opacity: 0;
     transform: translateY(15px) scale(.97);
@@ -793,7 +835,7 @@ footer {
     nav {
         display: none;
         position: absolute;
-        top: 85px;
+        top: 82px;
         right: 0;
         width: 100%;
         background: var(--forest);
@@ -813,7 +855,6 @@ footer {
 
     .category-grid {
         grid-template-columns: repeat(2, 1fr);
-        grid-auto-rows: 300px;
     }
 
     .details-layout {
@@ -821,7 +862,7 @@ footer {
     }
 
     .details-image {
-        height: 300px;
+        aspect-ratio: 16 / 10;
     }
 }
 
@@ -861,7 +902,6 @@ footer {
 
     .category-grid {
         grid-template-columns: 1fr;
-        grid-auto-rows: 290px;
     }
 
     .animal-section {
@@ -897,7 +937,7 @@ footer {
     }
 
     .details-image {
-        height: 230px;
+        aspect-ratio: 16 / 10;
     }
 
     .details-info h3 {
@@ -943,6 +983,8 @@ footer {
 }
 
 </style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
 </head>
 
 <body>
@@ -951,29 +993,97 @@ footer {
      HEADER
 ===================================== -->
 
-<header>
-    <div class="header-container">
+<header class="zh-header">
+    <div class="zh-inner">
 
-        <a href="index.html" class="logo">
-            <img src="logo.webp" alt="لوگوی باغ وحش">
-            <span>باغ وحش<br>دنیای حیات وحش</span>
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
         </a>
 
-        <button
-            class="menu-btn"
-            onclick="toggleMenu()"
-            aria-label="باز کردن منو"
-            aria-expanded="false"
-        >☰</button>
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
 
-        <nav id="navigation">
-            <a href="index.html">صفحه اصلی</a>
-            <a href="animals.html" class="current">حیوانات</a>
-            <a href="habitats.html">زیستگاه‌ها</a>
-            <a href="conservation.html">حفاظت از حیات وحش</a>
-            <a href="about.html">درباره ما</a>
-            <a href="tickets.html">بازدید و بلیت</a>
-            <a href="contact.html">تماس با ما</a>
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
         </nav>
 
     </div>
@@ -2167,6 +2277,20 @@ function backToCategories() {
         behavior: 'smooth',
         block: 'start'
     });
+
+}
+
+/* =====================================
+   SEARCH FROM THE SITE HEADER
+===================================== */
+
+const headerQuery = new URLSearchParams(location.search).get('q');
+
+if (headerQuery && headerQuery.trim()) {
+
+    searchInput.value = headerQuery.trim();
+
+    searchAnimals();
 
 }
 

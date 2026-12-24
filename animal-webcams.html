@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>وب‌کم حیوانات | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="inner.css">
+<style>
+.cam-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.cam-card {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px #344c3a0a;
+    transition: .3s;
+}
+
+.cam-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 34px #344c3a18;
+}
+
+.cam-media {
+    position: relative;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: #1f2d27;
+}
+
+.cam-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform .5s;
+}
+
+.cam-card:hover .cam-media img {
+    transform: scale(1.05);
+}
+
+.cam-media::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .35));
+}
+
+.play-btn {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 2;
+    width: 58px;
+    height: 58px;
+    border-radius: 50%;
+    border: 0;
+    background: #ffffffe6;
+    color: var(--deep);
+    font-size: 22px;
+    display: grid;
+    place-items: center;
+    padding-right: 4px;
+    box-shadow: 0 8px 22px #0005;
+    transition: .25s;
+}
+
+.play-btn:hover {
+    background: var(--gold);
+    transform: translate(-50%, -50%) scale(1.08);
+}
+
+.live-badge {
+    position: absolute;
+    top: 14px;
+    right: 14px;
+    z-index: 2;
+    background: #c23b2e;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    border-radius: 30px;
+    padding: 4px 12px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.live-badge::before {
+    content: '';
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #fff;
+    animation: blink 1.2s infinite;
+}
+
+@keyframes blink {
+    50% { opacity: .25; }
+}
+
+.cam-viewers {
+    position: absolute;
+    bottom: 12px;
+    left: 14px;
+    z-index: 2;
+    color: #fff;
+    font-size: 12px;
+    background: #00000059;
+    padding: 4px 10px;
+    border-radius: 30px;
+}
+
+.cam-body {
+    padding: 20px 22px 24px;
+}
+
+.cam-body h3 {
+    margin: 0 0 6px;
+    font-size: 18px;
+}
+
+.cam-body p {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.95;
+}
+
+.cam-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.cam-status {
+    color: var(--green);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.schedule {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    overflow: hidden;
+    box-shadow: 0 10px 28px #344c3a0a;
+}
+
+.schedule-row {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr 1fr;
+    gap: 14px;
+    padding: 15px 22px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    align-items: center;
+}
+
+.schedule-row:last-child {
+    border-bottom: none;
+}
+
+.schedule-row.head {
+    background: var(--soft);
+    color: var(--deep);
+    font-weight: 700;
+    font-size: 13px;
+}
+
+.schedule-row span:last-child {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+@media (max-width: 900px) {
+    .cam-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 580px) {
+    .cam-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .schedule-row {
+        grid-template-columns: 1fr 1fr;
+        font-size: 13px;
+        padding: 13px 16px;
+    }
+
+    .schedule-row span:last-child {
+        grid-column: 1 / -1;
+    }
+}
+</style>
+<link rel="stylesheet" href="header.css">
+<script src="header.js" defer></script>
+</head>
+<body>
+
+<header class="zh-header">
+    <div class="zh-inner">
+
+        <a class="zh-brand" href="index.html">
+            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <span>دنیای حیات‌وحش</span>
+        </a>
+
+        <button type="button" class="zh-toggle" aria-label="باز کردن منو" aria-expanded="false" aria-controls="zhNav">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="zh-nav" id="zhNav" aria-label="منوی اصلی">
+
+            <a class="zh-link" href="index.html">صفحه اصلی</a>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حیوانات
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="animals.html"><span class="zh-ic">🐾</span>دیدن حیوانات</a>
+                <a href="animal-webcams.html"><span class="zh-ic">📹</span>وب‌کم حیوانات</a>
+                <a href="habitats.html"><span class="zh-ic">🌳</span>زیستگاه‌ها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    زیستگاه‌ها
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="habitats.html"><span class="zh-ic">🌍</span>مشاهده همه زیستگاه‌ها</a>
+                <a href="habitats.html#savanna"><span class="zh-ic">🦒</span>ساوانا و علفزارها</a>
+                <a href="habitats.html#forest"><span class="zh-ic">🌲</span>جنگل‌های بارانی</a>
+                <a href="habitats.html#polar"><span class="zh-ic">❄️</span>مناطق قطبی</a>
+                <a href="habitats.html#ocean"><span class="zh-ic">🌊</span>اقیانوس‌ها و دریاها</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    حفاظت از حیات وحش
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="conservation.html"><span class="zh-ic">🌱</span>آشنایی با حفاظت از طبیعت</a>
+                <a href="endangered-species.html"><span class="zh-ic">🐼</span>گونه‌های در معرض خطر</a>
+                <a href="wildlife-projects.html"><span class="zh-ic">🌍</span>پروژه‌های حفاظت</a>
+                <a href="education.html"><span class="zh-ic">📚</span>آموزش و آگاهی‌رسانی</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    درباره ما
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="about.html"><span class="zh-ic">🏡</span>معرفی باغ‌وحش</a>
+                <a href="our-mission.html"><span class="zh-ic">🎯</span>مأموریت و اهداف ما</a>
+                <a href="our-team.html"><span class="zh-ic">👥</span>تیم ما</a>
+                <a href="contact.html"><span class="zh-ic">📞</span>تماس با ما</a>
+                </div>
+            </div>
+
+            <div class="zh-drop">
+                <button type="button" class="zh-link zh-trigger" aria-expanded="false" aria-haspopup="true">
+                    بازدید و بلیت
+                    <span class="zh-caret" aria-hidden="true"><svg viewBox="0 0 12 12" width="11" height="11"><path d="M2.5 4.25 6 7.75l3.5-3.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+                </button>
+                <div class="zh-menu">
+                <a href="visit-planning.html"><span class="zh-ic">📅</span>برنامه‌ریزی بازدید</a>
+                <a href="opening-hours.html"><span class="zh-ic">🕒</span>ساعت‌های بازدید</a>
+                <a href="map.html"><span class="zh-ic">🗺️</span>نقشه و راهنما</a>
+                <a href="facilities.html"><span class="zh-ic">☕</span>امکانات</a>
+                <a href="tickets.html"><span class="zh-ic">🎟️</span>خرید بلیت</a>
+                </div>
+            </div>
+
+            <form class="zh-search" action="animals.html" method="GET" role="search">
+                <input type="search" name="q" placeholder="جستجوی حیوان..." aria-label="جستجوی حیوان">
+                <button type="submit" aria-label="جستجو"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><circle cx="7" cy="7" r="4.4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10.4 10.4 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
+            </form>
+
+            <a class="zh-cta" href="tickets.html">خرید بلیت</a>
+
+        </nav>
+
+    </div>
+</header>
+
+<main>
+
+<section class="page-hero center">
+    <div class="container">
+        <span class="eyebrow">📹 وب‌کم حیوانات</span>
+        <h1>از خانه، مهمان دنیای حیات‌وحش باش</h1>
+        <p class="lead">
+            حتی وقتی نمی‌توانی به باغ‌وحش بیایی، می‌توانی از طریق وب‌کم‌ها
+            لحظه‌هایی از زندگی روزمره حیوانات را تماشا کنی و رفتار آن‌ها را از نزدیک ببینی.
+        </p>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="notice" style="margin-bottom:26px">
+            این صفحه نسخه نمایشی است؛ پخش تصویر وب‌کم‌ها در این نسخه فعال نیست و دکمه‌های پخش فقط برای نمایش طراحی شده‌اند.
+        </div>
+
+        <div class="cam-grid">
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/panda.jpg" alt="پاندای غول‌پیکر" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۱۲۴ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم پاندای غول‌پیکر">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>پاندای غول‌پیکر</h3>
+                    <p>تماشای وعده‌های غذایی، بازی و استراحت پانداها در بخش جنگل‌های کوهستانی.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه جنگل بارانی</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg" alt="پنگوئن‌های امپراتور" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۸۹ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم پنگوئن امپراتور">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>پنگوئن امپراتور</h3>
+                    <p>شنا کردن و راه رفتن پنگوئن‌ها در بخش سرد قطبی ورق‌های یخی.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه مناطق قطبی</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/jeremy-avery-hht33rAqHi8-unsplash.jpg" alt="شیر آفریقایی" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۱۵۶ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم شیر آفریقایی">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>شیر آفریقایی</h3>
+                    <p>استراحت و قدم زدن شیرها در دشت باز ساوانا، در ساعات آرام روز.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه ساوانا</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/sea-turtle.jpg" alt="لاک‌پشت دریایی سبز" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۶۳ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم لاک‌پشت دریایی">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>لاک‌پشت دریایی سبز</h3>
+                    <p>زیر آب‌های زلال آکواریوم، همراه با ماهی‌های رنگارنگ و مرجان‌ها.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه اقیانوس‌ها</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/birds-parrot.jpg" alt="طوطی ماکائو" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۴۷ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم طوطی ماکائو">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>طوطی ماکائو</h3>
+                    <p>بازی و آواز خواندن طوطی‌های رنگارنگ در بخش جنگل بارانی.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه جنگل بارانی</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+            <article class="cam-card">
+                <div class="cam-media">
+                    <img src="images/elephant-african.jpg" alt="فیل آفریقایی" loading="lazy">
+                    <span class="live-badge">پخش زنده</span>
+                    <span class="cam-viewers">۹۸ بیننده</span>
+                    <button class="play-btn" type="button" aria-label="پخش وب‌کم فیل آفریقایی">▶</button>
+                </div>
+                <div class="cam-body">
+                    <h3>فیل آفریقایی</h3>
+                    <p>تماشای فیل‌ها هنگام خوردن علوفه و حرکت آرام در دشت ساوانا.</p>
+                    <div class="cam-meta">
+                        <span>📍 زیستگاه ساوانا</span>
+                        <span class="cam-status">● فعال</span>
+                    </div>
+                </div>
+            </article>
+
+        </div>
+    </div>
+</section>
+
+<section class="section alt">
+    <div class="container">
+        <div class="sec-head">
+            <span class="eyebrow">برنامه پخش</span>
+            <h2>چه زمانی از وب‌کم‌ها استفاده کنیم؟</h2>
+            <p>بهترین زمان تماشای وب‌کم‌ها، ساعات فعالیت و تغذیه حیوانات است.</p>
+        </div>
+        <div class="schedule">
+            <div class="schedule-row head">
+                <span>بخش</span>
+                <span>ساعت پیشنهادی تماشا</span>
+                <span>لحظه‌های جذاب</span>
+            </div>
+            <div class="schedule-row">
+                <span>ساوانا</span>
+                <span>۱۰:۰۰ تا ۱۲:۰۰</span>
+                <span>تغذیه صبحگاهی شیر و فیل</span>
+            </div>
+            <div class="schedule-row">
+                <span>جنگل بارانی</span>
+                <span>۱۱:۰۰ تا ۱۴:۰۰</span>
+                <span>فعالیت طوطی‌ها و پانداها</span>
+            </div>
+            <div class="schedule-row">
+                <span>مناطق قطبی</span>
+                <span>۱۳:۰۰ تا ۱۵:۰۰</span>
+                <span>شنا و بازی پنگوئن‌ها</span>
+            </div>
+            <div class="schedule-row">
+                <span>اقیانوس‌ها</span>
+                <span>۱۰:۰۰ تا ۱۶:۰۰</span>
+                <span>شنا لاک‌پشت و ماهی‌های رنگارنگ</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section>
+    <div class="container">
+        <div class="cta-band">
+            <div>
+                <h2>دوست داری از نزدیک ببینی‌شان؟</h2>
+                <p>برای دیدن واقعی حیوانات و تماشای رفتارشان از نزدیک، بلیت بازدید بگیر و به باغ‌وحش بیا.</p>
+            </div>
+            <div class="actions">
+                <a class="btn gold" href="tickets.html">خرید بلیت</a>
+                <a class="btn light" href="animals.html">دیدن حیوانات</a>
+            </div>
+        </div>
+        <div class="notice" style="margin-top:22px">
+            در این نسخه نمایشی، وب‌کم‌ها به دوربین واقعی متصل نیستند و فقط جنبه نمایشی دارند.
+        </div>
+    </div>
+</section>
+
+</main>
+
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
+</footer>
+
+</body>
+</html>
