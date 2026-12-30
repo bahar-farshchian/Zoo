@@ -8,21 +8,14 @@
 
 <title>باغ وحش | دنیای شگفت‌انگیز حیوانات</title>
 
-<!-- آیکون سایت و لوگو -->
 <link rel="icon" type="image/webp" href="logo.webp">
 
-<!-- Tailwind -->
-<script src="https://cdn.tailwindcss.com"></script>
-
-<!-- فونت فارسی -->
 <link href="https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
 
 <style>
 
-/* =========================
-   GENERAL
-========================= */
+/* تنظیمات عمومی صفحه */
 
 * {
     margin: 0;
@@ -70,315 +63,14 @@ a {
 }
 
 
-/* =========================
-   HEADER
-========================= */
-
-.main-header {
-    background: linear-gradient(180deg, #4e8172, #49796B);
-    color: rgb(226, 118, 118);
-
-    width: 100%;
-    height: 80px;
-
-    position: fixed;
-    top: 0;
-    right: 0;
-
-    z-index: 1000;
-
-    box-shadow: 0 3px 15px rgba(0,0,0,0.12);
-}
-
-.header-container {
-    max-width: 1450px;
-    height: 80px;
-
-    margin: auto;
-    padding: 0 30px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-
-/* LOGO */
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    flex-shrink: 0;
-    text-decoration: none;
-}
-
-.logo-text {
-    color: #fff;
-    font-family: 'Estedad', sans-serif;
-    font-weight: 800;
-    font-size: 19px;
-    white-space: nowrap;
-}
-
-.site-logo {
-    transition: transform .3s;
-}
-
-.logo-container:hover .site-logo {
-    transform: rotate(-6deg) scale(1.06);
-}
-
-.site-logo {
-    width: 75px;
-    height: 65px;
-    object-fit: contain;
-}
-
-
-/* NAVIGATION */
-
-.navigation {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 20px;
-}
-
-.nav-link {
-    color: white;
-    font-size: 13px;
-    font-weight: 500;
-
-    white-space: nowrap;
-
-    background: none;
-    border: none;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.nav-link:hover {
-    color: #DCECE4;
-}
-
-.arrow {
-    display: inline-block;
-    margin-right: 5px;
-    transition: transform 0.3s;
-}
-
-.menu-trigger.active .arrow {
-    transform: rotate(180deg);
-}
-
-
-/* SEARCH */
-
-.search-box {
-    display: flex;
-    align-items: center;
-
-    background: white;
-    border-radius: 25px;
-
-    padding: 4px 10px;
-    width: 185px;
-    height: 40px;
-    flex-shrink: 0;
-    transition: box-shadow .25s;
-}
-
-.search-box:focus-within {
-    box-shadow: 0 0 0 3px rgba(241, 201, 107, .55);
-}
-
-.nav-cta {
-    background: #f1c96b;
-    color: #263f36;
-    font-size: 13px;
-    font-weight: 700;
-    padding: 10px 18px;
-    border-radius: 30px;
-    white-space: nowrap;
-    transition: .3s;
-}
-
-.nav-cta:hover {
-    background: #e5bd5d;
-    color: #263f36;
-}
-
-.search-box input {
-    width: 100%;
-    border: none;
-    outline: none;
-
-    background: transparent;
-
-    color: #333;
-    font-size: 12px;
-}
-
-.search-box input::placeholder {
-    color: #888;
-}
-
-.search-box button {
-    background: transparent;
-    border: none;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-
-/* MOBILE BUTTON */
-
-.menu-button {
-    display: none;
-
-    background: none;
-    border: none;
-
-    color: white;
-    font-size: 27px;
-
-    cursor: pointer;
-}
-
-
-/* =========================
-   DROPDOWN MENUS
-========================= */
-
-.mega-menu {
-    display: none;
-
-    position: absolute;
-    top: 80px;
-    right: 0;
-
-    width: 100%;
-
-    background: white;
-    color: #333;
-
-    box-shadow: 0 12px 25px rgba(0,0,0,0.15);
-
-    border-top: 1px solid #eee;
-}
-
-.mega-menu.open {
-    display: block;
-}
-
-.mega-menu-inner {
-    max-width: 1300px;
-    margin: auto;
-
-    padding: 30px;
-
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-
-    gap: 40px;
-}
-
-.menu-column h3 {
-    font-size: 23px;
-    color: #31584C;
-    margin-bottom: 15px;
-}
-
-.menu-column p {
-    color: #777;
-    font-size: 13px;
-    line-height: 2;
-    margin-bottom: 15px;
-}
-
-.menu-column a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-
-    padding: 12px 10px;
-    margin-bottom: 5px;
-
-    color: #444;
-    font-size: 14px;
-
-    border-radius: 8px;
-    transition: 0.3s;
-}
-
-.menu-column a:hover {
-    background: #EDF4F0;
-    color: #49796B;
-    padding-right: 18px;
-}
-
-.menu-icon {
-    font-size: 21px;
-}
-
-
-/* MENU IMAGE */
-
-.menu-image {
-    height: 250px;
-
-    position: relative;
-    border-radius: 15px;
-    overflow: hidden;
-}
-
-.menu-image img {
-    width: 100%;
-    height: 100%;
-
-    object-fit: cover;
-    transition: 0.5s;
-}
-
-.menu-image:hover img {
-    transform: scale(1.05);
-}
-
-.menu-image-text {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-
-    width: 100%;
-    padding: 35px 20px 18px;
-
-    color: white;
-    font-family: 'Estedad', sans-serif;
-    font-size: 19px;
-    font-weight: 700;
-
-    background: linear-gradient(
-        transparent,
-        rgba(0,0,0,0.8)
-    );
-}
-
-
-/* =========================
-   MAIN CONTENT
-========================= */
+/* محتوای اصلی */
 
 main {
     padding-top: 0;
 }
 
 
-/* =========================
-   EDITORIAL SECTIONS
-========================= */
+/* بخش‌های معرفی */
 
 .editorial-section {
     padding: 84px 0;
@@ -393,8 +85,8 @@ main {
 }
 
 .section-inner {
-    max-width: 1240px;
-    width: 92%;
+    max-width: 1320px;
+    width: 95%;
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1.1fr;
@@ -403,7 +95,7 @@ main {
 }
 
 
-/* TEXT */
+/* متن کنار تصویر */
 
 .editorial-text {
     max-width: 600px;
@@ -432,13 +124,13 @@ main {
 }
 
 
-/* IMAGE */
+/* کادر تصویر */
 
 .editorial-media,
 .membership-media {
     position: relative;
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     margin: 0;
     border-radius: 28px;
     overflow: hidden;
@@ -455,15 +147,8 @@ main {
     transition: transform .6s ease;
 }
 
-.editorial-media:hover img,
-.membership-media:hover img {
-    transform: scale(1.05);
-}
 
-
-/* ALTERNATE SECTIONS */
-
-/* First section image frame */
+/* چیدمان متناوب و کادر ویژه بخش اول */
 
 .editorial-section:first-of-type .editorial-media {
     border-radius: 36px;
@@ -487,7 +172,7 @@ main {
 }
 
 
-/* BUTTON */
+/* دکمه خطی */
 
 .outline-button {
     display: inline-block;
@@ -513,9 +198,7 @@ main {
 }
 
 
-/* =========================
-   MEMBERSHIP SECTION
-========================= */
+/* بخش عضویت در خبرنامه */
 
 .membership-section {
     background: #F2EEDF;
@@ -523,8 +206,8 @@ main {
 }
 
 .membership-inner {
-    max-width: 1240px;
-    width: 92%;
+    max-width: 1320px;
+    width: 95%;
     margin: auto;
     display: grid;
     grid-template-columns: 1fr 1fr;
@@ -584,9 +267,7 @@ main {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* فوتر */
 
 footer {
     background: #31584C;
@@ -635,98 +316,13 @@ footer {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-
-    .navigation {
-        gap: 12px;
-    }
-
-    .nav-link {
-        font-size: 11px;
-    }
-
-    .search-box {
-        width: 145px;
-    }
-
-}
-
+/* واکنش‌گرا */
 
 @media (max-width: 900px) {
 
     .editorial-section:first-of-type .editorial-media {
         transform: none;
         box-shadow: 8px 8px 0 #e8ddc4, 0 22px 45px #6b4e2524;
-    }
-
-    .header-container {
-        padding: 0 20px;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-
-        position: absolute;
-        top: 80px;
-        right: 0;
-
-        width: 100%;
-
-        background: #49796B;
-
-        flex-direction: column;
-        align-items: stretch;
-
-        padding: 20px;
-        gap: 17px;
-
-        max-height: calc(100vh - 80px);
-        overflow-y: auto;
-    }
-
-    .navigation.active {
-        display: flex;
-    }
-
-    .nav-link {
-        font-size: 14px;
-        text-align: right;
-    }
-
-    .search-box {
-        width: 100%;
-    }
-
-    .mega-menu {
-        position: static;
-        width: 100%;
-
-        box-shadow: none;
-        border: none;
-        border-radius: 8px;
-    }
-
-    .mega-menu-inner {
-        grid-template-columns: 1fr;
-        padding: 15px;
-        gap: 15px;
-    }
-
-    .menu-image {
-        height: 160px;
-    }
-
-    .site-logo {
-        width: 65px;
-        height: 58px;
     }
 
     .editorial-section {
@@ -741,7 +337,7 @@ footer {
 
     .editorial-media,
     .membership-media {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9;
     }
 
     .editorial-section.reverse .section-inner {
@@ -773,7 +369,7 @@ footer {
 
     .editorial-media,
     .membership-media {
-        aspect-ratio: 16 / 11;
+        aspect-ratio: 16 / 9;
         border-radius: 22px;
     }
 
@@ -790,6 +386,7 @@ footer {
 </style>
 
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
@@ -797,9 +394,7 @@ footer {
 <body>
 
 
-<!-- =====================================
-     HEADER
-===================================== -->
+<!-- هدر سایت -->
 
 <header class="zh-header">
     <div class="zh-inner">
@@ -898,14 +493,12 @@ footer {
 
 
 
-<!-- =====================================
-     MAIN CONTENT
-===================================== -->
+<!-- محتوای اصلی -->
 
 <main>
 
 
-    <!-- SECTION 1: INTRODUCTION -->
+    <!-- خوش‌آمدگویی -->
 
     <section class="editorial-section">
 
@@ -941,7 +534,7 @@ footer {
 
 
 
-    <!-- SECTION 2: ANIMALS -->
+    <!-- حیوانات -->
 
     <section class="editorial-section reverse">
 
@@ -978,7 +571,7 @@ footer {
 
 
 
-    <!-- SECTION 3: HABITATS -->
+    <!-- زیستگاه‌ها -->
 
     <section class="editorial-section">
 
@@ -1015,7 +608,7 @@ footer {
 
 
 
-    <!-- SECTION 4: CONSERVATION -->
+    <!-- حفاظت از حیات وحش -->
 
     <section class="editorial-section reverse">
 
@@ -1053,7 +646,7 @@ footer {
 
 
 
-    <!-- SECTION 5: VISIT -->
+    <!-- بازدید -->
 
     <section class="editorial-section">
 
@@ -1090,7 +683,7 @@ footer {
 
 
 
-    <!-- SECTION 6: MEMBERSHIP -->
+    <!-- عضویت -->
 
     <section class="membership-section">
 
@@ -1147,160 +740,56 @@ footer {
 
 
 
-<!-- =====================================
-     FOOTER
-===================================== -->
+<!-- فوتر -->
 
-<footer>
-
-    <div class="footer-inner">
-
-        <a href="index.html">
-            <img
-                src="logo.webp"
-                alt="لوگوی باغ وحش"
-                class="footer-logo"
-            >
-        </a>
-
-        <div class="footer-links">
-
-            <a href="index.html">صفحه اصلی</a>
-
-            <a href="animals.html">حیوانات</a>
-
-            <a href="habitats.html">زیستگاه‌ها</a>
-
-            <a href="conservation.html">حفاظت از حیات وحش</a>
-
-            <a href="about.html">درباره ما</a>
-
-            <a href="contact.html">تماس با ما</a>
-
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
         </div>
-
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
     </div>
-
-    <p class="footer-copy">
-        © تمامی حقوق این وب‌سایت متعلق به باغ وحش است.
-    </p>
-
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
 </footer>
 
 
 
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
-
 <script>
+// فرم عضویت در خبرنامه (فقط نمایشی)
+var membershipForm = document.getElementById('membershipForm');
+var membershipMessage = document.getElementById('membershipMessage');
 
-
-/* OPEN AND CLOSE DROPDOWN MENUS */
-
-function toggleDropdown(menuId, button) {
-
-    const selectedMenu = document.getElementById(menuId);
-
-    const allMenus = document.querySelectorAll('.mega-menu');
-
-    const allButtons = document.querySelectorAll('.menu-trigger');
-
-    const wasOpen = selectedMenu.classList.contains('open');
-
-
-    // بستن تمام منوها
-
-    allMenus.forEach(menu => {
-        menu.classList.remove('open');
-    });
-
-    allButtons.forEach(btn => {
-        btn.classList.remove('active');
-        btn.setAttribute('aria-expanded', 'false');
-    });
-
-
-    // باز کردن منوی انتخاب شده
-
-    if (!wasOpen) {
-
-        selectedMenu.classList.add('open');
-
-        button.classList.add('active');
-
-        button.setAttribute('aria-expanded', 'true');
-
-    }
-
-}
-
-
-
-/* MOBILE MENU */
-
-function toggleMobileMenu() {
-
-    const navigation = document.getElementById('navigation');
-
-    navigation.classList.toggle('active');
-
-}
-
-
-
-/* CLOSE MENU WHEN CLICKING OUTSIDE */
-
-document.addEventListener('click', function(event) {
-
-    if (!event.target.closest('.main-header')) {
-
-        document.querySelectorAll('.mega-menu').forEach(menu => {
-            menu.classList.remove('open');
-        });
-
-        document.querySelectorAll('.menu-trigger').forEach(button => {
-            button.classList.remove('active');
-            button.setAttribute('aria-expanded', 'false');
-        });
-
-    }
-
-});
-
-
-
-/* CLOSE MOBILE MENU AFTER NAVIGATION */
-
-document.querySelectorAll('.mega-menu a, .navigation > a').forEach(link => {
-
-    link.addEventListener('click', function() {
-
-        document.getElementById('navigation').classList.remove('active');
-
-    });
-
-});
-
-
-
-/* MEMBERSHIP FORM - DEMO */
-
-document.getElementById('membershipForm').addEventListener('submit', function(event) {
-
+membershipForm.addEventListener('submit', function (event) {
     event.preventDefault();
-
-    const email = document.getElementById('memberEmail').value;
-
-    const message = document.getElementById('membershipMessage');
-
-    message.textContent = 'از علاقه شما به حیات وحش سپاسگزاریم!';
-
-    this.reset();
-
+    membershipMessage.textContent = 'از علاقه شما به حیات وحش سپاسگزاریم!';
+    membershipForm.reset();
 });
-
-
 </script>
 
 

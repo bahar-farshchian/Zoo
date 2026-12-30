@@ -1,0 +1,106 @@
+/* فوتر مشترک همه‌ی صفحات */
+
+.site-footer {
+    background: linear-gradient(180deg, #2c4a3d, #1c3229);
+    color: #eaf1e9;
+    padding: 32px 0 16px;
+    margin-top: 30px;
+    position: relative;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #49796B, #D5B66A, #C77B55);
+}
+
+.site-footer .container {
+    width: min(1240px, 95%);
+    margin: auto;
+}
+
+.site-footer .footer-grid {
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 28px;
+    align-items: start;
+}
+
+.site-footer h3 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
+    font-size: 20px;
+    margin: 0 0 8px;
+}
+
+.site-footer h4 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    margin: 0 0 10px;
+    padding-bottom: 8px;
+    position: relative;
+}
+
+.site-footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D5B66A;
+}
+
+.site-footer p {
+    color: #c2d4c9;
+    font-size: 13px;
+    line-height: 1.9;
+    margin: 0;
+    max-width: 300px;
+}
+
+.site-footer .footer-col a {
+    display: block;
+    color: #cdded3;
+    font-size: 13px;
+    padding: 3px 0;
+    transition: .2s;
+}
+
+.site-footer .footer-col a:hover {
+    color: #f3d994;
+    padding-right: 5px;
+}
+
+.site-footer .footer-bottom {
+    border-top: 1px solid #ffffff1f;
+    margin-top: 20px;
+    padding-top: 12px;
+    text-align: center;
+    color: #a9bdb1;
+    font-size: 12px;
+}
+
+@media (max-width: 950px) {
+
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 600px) {
+
+    .site-footer .footer-grid {
+        gap: 24px;
+    }
+}

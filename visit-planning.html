@@ -18,9 +18,7 @@
 
 <style>
 
-/* =========================
-   COLORS & GENERAL SETTINGS
-========================= */
+/* رنگ‌ها و تنظیمات کلی */
 
 :root {
     --g: #49796B;
@@ -57,141 +55,10 @@ input {
 }
 
 
-/* =========================
-   HEADER
-========================= */
-
-header {
-    background: var(--g);
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 5;
-    box-shadow: 0 4px 18px #203b3020;
-}
-
-.navwrap {
-    width: min(1160px, 92%);
-    margin: auto;
-    min-height: 80px;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-family: 'Estedad', sans-serif;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.brand img {
-    width: 46px;
-    height: 46px;
-    object-fit: contain;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-}
-
-nav > a,
-.dropbtn {
-    color: white;
-    background: none;
-    border: 0;
-    padding: 12px 0;
-    cursor: pointer;
-}
-
-nav > a:hover,
-.dropbtn:hover {
-    color: #f3d994;
-}
-
-
-/* منوی بازدید */
-
-.dropdown {
-    position: relative;
-}
-
-.dropmenu {
-    display: none;
-
-    position: absolute;
-    top: 100%;
-    right: -12px;
-
-    background: var(--paper);
-    color: var(--ink);
-
-    min-width: 205px;
-    padding: 9px;
-
-    border-radius: 13px;
-    box-shadow: 0 12px 30px #0002;
-}
-
-.dropdown:hover .dropmenu,
-.dropdown:focus-within .dropmenu {
-    display: grid;
-}
-
-.dropmenu a {
-    padding: 10px;
-    border-radius: 8px;
-}
-
-.dropmenu a:hover {
-    background: var(--sage);
-}
-
-
-/* دکمه خرید بلیت */
-
-.cta {
-    background: var(--gold);
-    color: #263f36;
-
-    padding: 10px 17px;
-    border-radius: 30px;
-
-    font-weight: 700;
-}
-
-
-/* منوی موبایل */
-
-.hamb {
-    display: none;
-
-    background: transparent;
-    color: white;
-
-    border: 1px solid #ffffff80;
-    border-radius: 9px;
-
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-
-/* =========================
-   HERO SECTION
-========================= */
+/* بخش هیرو */
 
 .container {
-    width: min(1120px, 92%);
+    width: min(1200px, 95%);
     margin: auto;
 }
 
@@ -274,9 +141,7 @@ h1 {
 }
 
 
-/* =========================
-   GENERAL SECTIONS
-========================= */
+/* بخش‌های عمومی */
 
 section {
     padding: 52px 0;
@@ -295,9 +160,7 @@ section {
 }
 
 
-/* =========================
-   VISIT PLANNING CARDS
-========================= */
+/* کارت‌های برنامه‌ریزی بازدید */
 
 .grid {
     display: grid;
@@ -334,9 +197,7 @@ section {
 }
 
 
-/* =========================
-   LUCIDE ICONS
-========================= */
+/* آیکون‌ها */
 
 .ico {
     width: 52px;
@@ -373,9 +234,7 @@ section {
 }
 
 
-/* =========================
-   CHECKLIST
-========================= */
+/* چک‌لیست */
 
 .checklist-section {
     background: #f1f3e9;
@@ -411,9 +270,7 @@ section {
 }
 
 
-/* =========================
-   NOTICE
-========================= */
+/* یادآوری */
 
 .notice {
     background: #f4ead5;
@@ -427,9 +284,7 @@ section {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* فوتر */
 
 [id] {
     scroll-margin-top: 100px;
@@ -452,7 +307,7 @@ textarea:focus-visible {
 }
 
 .site-footer .footer-grid {
-    width: min(1160px, 92%);
+    width: min(1240px, 95%);
     margin: auto;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -496,7 +351,7 @@ textarea:focus-visible {
 }
 
 .site-footer .footer-bottom {
-    width: min(1160px, 92%);
+    width: min(1240px, 95%);
     margin: 34px auto 0;
     padding-top: 20px;
     border-top: 1px solid #ffffff1f;
@@ -522,46 +377,9 @@ textarea:focus-visible {
 }
 
 
-/* =========================
-   RESPONSIVE DESIGN
-========================= */
+/* واکنش‌گرا */
 
 @media (max-width: 850px) {
-
-    .hamb {
-        display: block;
-    }
-
-    nav {
-        display: none;
-
-        position: absolute;
-        top: 80px;
-        right: 0;
-        left: 0;
-
-        background: var(--g);
-
-        padding: 12px 4%;
-
-        align-items: stretch;
-        flex-direction: column;
-        gap: 3px;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    .dropmenu {
-        position: static;
-        box-shadow: none;
-        margin: 5px 0;
-    }
-
-    .dropdown:focus-within .dropmenu {
-        display: grid;
-    }
 
     .grid {
         grid-template-columns: 1fr 1fr;
@@ -595,6 +413,7 @@ textarea:focus-visible {
 
 </style>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
@@ -602,9 +421,7 @@ textarea:focus-visible {
 <body>
 
 
-<!-- =========================
-     HEADER
-========================= -->
+<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
@@ -703,14 +520,12 @@ textarea:focus-visible {
 
 
 
-<!-- =========================
-     MAIN CONTENT
-========================= -->
+<!-- محتوای اصلی -->
 
 <main>
 
 
-    <!-- HERO SECTION -->
+    <!-- هیرو -->
 
     <div class="hero">
 
@@ -751,7 +566,7 @@ textarea:focus-visible {
 
 
 
-    <!-- VISIT PLANNING CARDS -->
+    <!-- کارت‌های برنامه‌ریزی بازدید -->
 
     <section>
 
@@ -773,7 +588,7 @@ textarea:focus-visible {
             <div class="grid">
 
 
-                <!-- CARD 1 -->
+                <!-- کارت ۱ -->
 
                 <div class="card">
 
@@ -794,7 +609,7 @@ textarea:focus-visible {
 
 
 
-                <!-- CARD 2 -->
+                <!-- کارت ۲ -->
 
                 <div class="card">
 
@@ -815,7 +630,7 @@ textarea:focus-visible {
 
 
 
-                <!-- CARD 3 -->
+                <!-- کارت ۳ -->
 
                 <div class="card">
 
@@ -836,7 +651,7 @@ textarea:focus-visible {
 
 
 
-                <!-- CARD 4 -->
+                <!-- کارت ۴ -->
 
                 <div class="card">
 
@@ -857,7 +672,7 @@ textarea:focus-visible {
 
 
 
-                <!-- CARD 5 -->
+                <!-- کارت ۵ -->
 
                 <div class="card">
 
@@ -878,7 +693,7 @@ textarea:focus-visible {
 
 
 
-                <!-- CARD 6 -->
+                <!-- کارت ۶ -->
 
                 <div class="card">
 
@@ -906,7 +721,7 @@ textarea:focus-visible {
 
 
 
-    <!-- CHECKLIST SECTION -->
+    <!-- چک‌لیست پیش از بازدید -->
 
     <section class="checklist-section">
 
@@ -972,7 +787,7 @@ textarea:focus-visible {
 
 
 
-    <!-- NOTICE SECTION -->
+    <!-- یادآوری -->
 
     <section>
 
@@ -996,79 +811,47 @@ textarea:focus-visible {
 
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- فوتر -->
 
 <footer class="site-footer">
-
-    <div class="footer-grid">
-
+    <div class="container footer-grid">
         <div class="footer-brand">
-
-            <h3>
-                دنیای حیات‌وحش
-            </h3>
-
+            <h3>دنیای حیات‌وحش</h3>
             <p>
                 جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
                 و یادگیری اهمیت حفاظت از طبیعت.
             </p>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                دسترسی سریع
-            </h4>
-
+            <h4>دسترسی سریع</h4>
             <a href="index.html">صفحه اصلی</a>
             <a href="animals.html">حیوانات</a>
             <a href="habitats.html">زیستگاه‌ها</a>
             <a href="about.html">درباره ما</a>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                حفاظت از طبیعت
-            </h4>
-
+            <h4>حفاظت از طبیعت</h4>
             <a href="conservation.html">آشنایی با حفاظت</a>
             <a href="endangered-species.html">گونه‌های در معرض خطر</a>
             <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
             <a href="education.html">آموزش</a>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                بازدید
-            </h4>
-
+            <h4>بازدید</h4>
             <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
             <a href="opening-hours.html">ساعت‌های بازدید</a>
             <a href="tickets.html">خرید بلیت</a>
             <a href="contact.html">تماس با ما</a>
-
         </div>
-
     </div>
-
-    <div class="footer-bottom">
+    <div class="container footer-bottom">
         © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
     </div>
-
 </footer>
 
 
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+<!-- جاوااسکریپت -->
 
 <script>
 

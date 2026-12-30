@@ -1,6 +1,4 @@
-/* =========================
-   SHARED HEADER (all pages)
-========================= */
+/* هدر مشترک همه‌ی صفحات */
 
 .zh-header {
     position: sticky;
@@ -90,7 +88,7 @@
     color: #f3d994;
 }
 
-/* Chevron arrow */
+/* فلش منوهای کشویی */
 
 .zh-caret {
     display: inline-grid;
@@ -117,7 +115,7 @@
     color: #263f36;
 }
 
-/* Dropdown */
+/* منوی کشویی */
 
 .zh-drop {
     position: relative;
@@ -184,7 +182,7 @@
     line-height: 1;
 }
 
-/* Search */
+/* جستجو */
 
 .zh-search {
     display: flex;
@@ -242,7 +240,7 @@
     color: #263f36;
 }
 
-/* Ticket button */
+/* دکمه‌ی خرید بلیت */
 
 .zh-cta {
     margin-right: 6px;
@@ -263,7 +261,7 @@
     transform: translateY(-1px);
 }
 
-/* Hamburger */
+/* دکمه‌ی منوی موبایل */
 
 .zh-toggle {
     display: none;
@@ -302,9 +300,7 @@
     transform: translateY(-7px) rotate(-45deg);
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* واکنش‌گرا */
 
 @media (max-width: 1080px) {
 

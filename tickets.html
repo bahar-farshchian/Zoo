@@ -39,108 +39,8 @@ button,input,select{font:inherit}
 button{cursor:pointer}
 
 .container{
-    width:min(1160px,92%);
+    width:min(1240px,95%);
     margin:auto;
-}
-
-/* Header */
-
-header{
-    min-height:82px;
-    background:var(--green);
-    color:white;
-    display:flex;
-    align-items:center;
-    position:sticky;
-    top:0;
-    z-index:20;
-    box-shadow:0 4px 18px #203b3020;
-}
-
-.nav-wrap{
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    gap:22px;
-}
-
-.brand{
-    display:flex;
-    align-items:center;
-    gap:10px;
-    font-family:'Estedad',sans-serif;
-    font-weight:800;
-    font-size:19px;
-    white-space:nowrap;
-}
-
-.brand img{
-    width:48px;
-    height:48px;
-    object-fit:contain;
-}
-
-.nav{
-    display:flex;
-    align-items:center;
-    gap:23px;
-    font-size:14px;
-}
-
-.nav>a,.drop-btn{
-    color:white;
-    background:none;
-    border:0;
-    padding:12px 0;
-}
-
-.nav>a:hover,.drop-btn:hover{color:#f3d994}
-
-.dropdown{position:relative}
-
-.drop-menu{
-    display:none;
-    position:absolute;
-    top:100%;
-    right:-18px;
-    min-width:210px;
-    background:var(--paper);
-    color:var(--ink);
-    padding:10px;
-    border-radius:14px;
-    box-shadow:0 14px 35px #203b3020;
-}
-
-.dropdown:hover .drop-menu,
-.dropdown:focus-within .drop-menu{
-    display:grid;
-}
-
-.drop-menu a{
-    padding:10px 12px;
-    border-radius:9px;
-}
-
-.drop-menu a:hover{
-    background:var(--soft);
-    color:var(--deep);
-}
-
-.nav-cta{
-    background:#f1c96b!important;
-    color:#263f36!important;
-    padding:10px 17px!important;
-    border-radius:30px;
-    font-weight:700;
-}
-
-.menu-toggle{
-    display:none;
-    background:transparent;
-    border:1px solid #ffffff70;
-    color:white;
-    border-radius:10px;
-    padding:8px 12px;
 }
 
 /* Hero */
@@ -406,7 +306,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .site-footer .footer-grid{
-    width:min(1160px,92%);
+    width:min(1240px,95%);
     margin:auto;
     display:grid;
     grid-template-columns:1.6fr 1fr 1fr 1fr;
@@ -450,7 +350,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 .site-footer .footer-bottom{
-    width:min(1160px,92%);
+    width:min(1240px,95%);
     margin:34px auto 0;
     padding-top:20px;
     border-top:1px solid #ffffff1f;
@@ -471,32 +371,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 /* Responsive */
 
 @media(max-width:850px){
-    .menu-toggle{display:block}
-
-    .nav{
-        display:none;
-        position:absolute;
-        top:82px;
-        right:0;
-        left:0;
-        background:var(--green);
-        padding:15px 5%;
-        align-items:stretch;
-        flex-direction:column;
-        gap:4px;
-    }
-
-    .nav.open{display:flex}
-
-    .drop-menu{
-        position:static;
-        box-shadow:none;
-        margin:5px 0;
-    }
-
-    .dropdown:hover .drop-menu{display:none}
-    .dropdown:focus-within .drop-menu{display:grid}
-
     .booking-layout{grid-template-columns:1fr}
     .summary{position:static}
     .steps{gap:2px}
@@ -505,12 +379,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 @media(max-width:560px){
-    .brand{font-size:14px}
-    .brand img{width:40px;height:40px}
     section{padding:42px 0}
 }
 </style>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
@@ -798,46 +671,42 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </main>
 
 <footer class="site-footer">
-<div class="footer-grid">
-<div class="footer-brand">
-<h3>دنیای حیات‌وحش</h3>
-<p>
-جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
-و یادگیری اهمیت حفاظت از طبیعت.
-</p>
-</div>
-<div class="footer-col">
-<h4>دسترسی سریع</h4>
-<a href="index.html">صفحه اصلی</a>
-<a href="animals.html">حیوانات</a>
-<a href="habitats.html">زیستگاه‌ها</a>
-<a href="about.html">درباره ما</a>
-</div>
-<div class="footer-col">
-<h4>حفاظت از طبیعت</h4>
-<a href="conservation.html">آشنایی با حفاظت</a>
-<a href="endangered-species.html">گونه‌های در معرض خطر</a>
-<a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
-<a href="education.html">آموزش</a>
-</div>
-<div class="footer-col">
-<h4>بازدید</h4>
-<a href="visit-planning.html">برنامه‌ریزی بازدید</a>
-<a href="opening-hours.html">ساعت‌های بازدید</a>
-<a href="tickets.html">خرید بلیت</a>
-<a href="contact.html">تماس با ما</a>
-</div>
-</div>
-<div class="footer-bottom">
-© تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
-</div>
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
+    </div>
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
 </footer>
 
 <script>
-function toggleMenu(){
-    document.querySelector('.nav').classList.toggle('open');
-}
-
 const prices = {
     adult:250000,
     child:150000,

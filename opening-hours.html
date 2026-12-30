@@ -15,9 +15,7 @@
 
 <style>
 
-/* =========================
-   GENERAL
-========================= */
+/* تنظیمات کلی */
 
 :root {
     --green: #49796B;
@@ -51,128 +49,10 @@ button {
 }
 
 
-/* =========================
-   HEADER
-========================= */
-
-header {
-    background: var(--green);
-    color: white;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 18px #203b3020;
-}
-
-.navwrap {
-    width: min(1200px, 92%);
-    min-height: 80px;
-    margin: auto;
-
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 20px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-
-    font-family: 'Estedad', sans-serif;
-    font-weight: 800;
-    white-space: nowrap;
-}
-
-.brand img {
-    width: 46px;
-    height: 46px;
-    object-fit: contain;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 20px;
-    font-size: 14px;
-}
-
-nav > a,
-.dropbtn {
-    color: white;
-    background: none;
-    border: none;
-    padding: 12px 0;
-    cursor: pointer;
-}
-
-nav > a:hover,
-.dropbtn:hover {
-    color: #f3d994;
-}
-
-/* Dropdown */
-
-.dropdown {
-    position: relative;
-}
-
-.dropmenu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: -12px;
-
-    min-width: 210px;
-    padding: 9px;
-
-    background: var(--paper);
-    color: var(--ink);
-
-    border-radius: 13px;
-    box-shadow: 0 12px 30px #0002;
-}
-
-.dropdown:hover .dropmenu,
-.dropdown:focus-within .dropmenu {
-    display: grid;
-}
-
-.dropmenu a {
-    padding: 11px;
-    border-radius: 8px;
-}
-
-.dropmenu a:hover {
-    background: #e8f0eb;
-}
-
-.nav-cta {
-    background: var(--gold);
-    color: #263f36;
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-weight: 700;
-}
-
-.hamb {
-    display: none;
-    background: transparent;
-    color: white;
-    border: 1px solid #ffffff80;
-    border-radius: 9px;
-    padding: 8px 12px;
-    cursor: pointer;
-}
-
-
-/* =========================
-   PAGE INTRODUCTION
-========================= */
+/* معرفی صفحه */
 
 .container {
-    width: min(1200px, 92%);
+    width: min(1260px, 95%);
     margin: auto;
 }
 
@@ -201,16 +81,14 @@ nav > a:hover,
 }
 
 
-/* =========================
-   OPENING HOURS SECTION
-========================= */
+/* بخش ساعت‌های بازدید */
 
 .hours-section {
     padding: 35px 0 85px;
 }
 
 .hours-container {
-    width: min(1200px, 94%);
+    width: min(1260px, 96%);
     margin: auto;
     text-align: center;
 }
@@ -332,9 +210,7 @@ nav > a:hover,
 }
 
 
-/* =========================
-   EXTRA INFORMATION
-========================= */
+/* اطلاعات بیشتر */
 
 .info-section {
     background: #f0f2e9;
@@ -386,9 +262,7 @@ nav > a:hover,
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* فوتر */
 
 [id] {
     scroll-margin-top: 100px;
@@ -411,7 +285,7 @@ textarea:focus-visible {
 }
 
 .site-footer .footer-grid {
-    width: min(1160px, 92%);
+    width: min(1240px, 95%);
     margin: auto;
     display: grid;
     grid-template-columns: 1.6fr 1fr 1fr 1fr;
@@ -455,7 +329,7 @@ textarea:focus-visible {
 }
 
 .site-footer .footer-bottom {
-    width: min(1160px, 92%);
+    width: min(1240px, 95%);
     margin: 34px auto 0;
     padding-top: 20px;
     border-top: 1px solid #ffffff1f;
@@ -481,41 +355,9 @@ textarea:focus-visible {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* واکنش‌گرا */
 
 @media (max-width: 900px) {
-
-    .hamb {
-        display: block;
-    }
-
-    nav {
-        display: none;
-
-        position: absolute;
-        top: 80px;
-        right: 0;
-        left: 0;
-
-        background: var(--green);
-        padding: 15px 4%;
-
-        flex-direction: column;
-        align-items: stretch;
-        gap: 5px;
-    }
-
-    nav.open {
-        display: flex;
-    }
-
-    .dropmenu {
-        position: static;
-        box-shadow: none;
-        margin: 5px 0;
-    }
 
     .week-grid {
         grid-template-columns: repeat(3, 1fr);
@@ -574,6 +416,7 @@ textarea:focus-visible {
 
 </style>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
@@ -581,9 +424,7 @@ textarea:focus-visible {
 <body>
 
 
-<!-- =========================
-     HEADER
-========================= -->
+<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
@@ -682,9 +523,7 @@ textarea:focus-visible {
 
 
 
-<!-- =========================
-     MAIN
-========================= -->
+<!-- بخش اصلی -->
 
 <main>
 
@@ -850,79 +689,47 @@ textarea:focus-visible {
 
 
 
-<!-- =========================
-     FOOTER
-========================= -->
+<!-- فوتر -->
 
 <footer class="site-footer">
-
-    <div class="footer-grid">
-
+    <div class="container footer-grid">
         <div class="footer-brand">
-
-            <h3>
-                دنیای حیات‌وحش
-            </h3>
-
+            <h3>دنیای حیات‌وحش</h3>
             <p>
                 جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
                 و یادگیری اهمیت حفاظت از طبیعت.
             </p>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                دسترسی سریع
-            </h4>
-
+            <h4>دسترسی سریع</h4>
             <a href="index.html">صفحه اصلی</a>
             <a href="animals.html">حیوانات</a>
             <a href="habitats.html">زیستگاه‌ها</a>
             <a href="about.html">درباره ما</a>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                حفاظت از طبیعت
-            </h4>
-
+            <h4>حفاظت از طبیعت</h4>
             <a href="conservation.html">آشنایی با حفاظت</a>
             <a href="endangered-species.html">گونه‌های در معرض خطر</a>
             <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
             <a href="education.html">آموزش</a>
-
         </div>
-
         <div class="footer-col">
-
-            <h4>
-                بازدید
-            </h4>
-
+            <h4>بازدید</h4>
             <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
             <a href="opening-hours.html">ساعت‌های بازدید</a>
             <a href="tickets.html">خرید بلیت</a>
             <a href="contact.html">تماس با ما</a>
-
         </div>
-
     </div>
-
-    <div class="footer-bottom">
+    <div class="container footer-bottom">
         © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
     </div>
-
 </footer>
 
 
 
-<!-- =========================
-     JAVASCRIPT
-========================= -->
+<!-- جاوااسکریپت -->
 
 <script>
 
@@ -954,9 +761,7 @@ const openingHours = {
 };
 
 
-/* =========================
-   DATE FORMATTING
-========================= */
+// قالب‌بندی تاریخ
 
 // نام روزها به فارسی
 
@@ -996,9 +801,7 @@ function formatHours(day) {
 }
 
 
-/* =========================
-   DISPLAY TODAY
-========================= */
+// نمایش امروز
 
 function showToday() {
 
@@ -1046,9 +849,7 @@ function showToday() {
 }
 
 
-/* =========================
-   DISPLAY NEXT SIX DAYS
-========================= */
+// نمایش شش روز آینده
 
 function showNextDays() {
 
@@ -1149,9 +950,7 @@ function showNextDays() {
 }
 
 
-/* =========================
-   INITIALIZE PAGE
-========================= */
+// شروع برنامه
 
 function initializeOpeningHours() {
 

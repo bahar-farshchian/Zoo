@@ -36,18 +36,7 @@ body {
     color: var(--dark);
 }
 
-/* =====================================
-   HEADER
-===================================== */
-
-header {
-    height: 82px;
-    background: linear-gradient(180deg, #4e8172, #49796B);
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    box-shadow: 0 4px 18px #203b3026;
-}
+/* هدر */
 
 [id] {
     scroll-margin-top: 100px;
@@ -61,84 +50,7 @@ select:focus-visible {
     outline-offset: 3px;
 }
 
-.header-container {
-    width: 92%;
-    max-width: 1500px;
-    height: 100%;
-    margin: auto;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    color: white;
-    text-decoration: none;
-}
-
-.logo img {
-    width: 53px;
-    height: 53px;
-    object-fit: contain;
-    transition: transform .3s;
-}
-
-.logo:hover img {
-    transform: rotate(-6deg) scale(1.06);
-}
-
-.logo span {
-    font-size: 15px;
-    font-weight: 800;
-    line-height: 1.7;
-}
-
-nav {
-    display: flex;
-    align-items: center;
-    gap: 25px;
-}
-
-nav a {
-    text-decoration: none;
-    color: white;
-    font-size: 13px;
-    transition: color .3s;
-}
-
-nav a:hover,
-nav a.current {
-    color: var(--gold);
-}
-
-nav a.nav-cta {
-    background: #f1c96b;
-    color: #263f36;
-    padding: 9px 17px;
-    border-radius: 30px;
-    font-weight: 700;
-}
-
-nav a.nav-cta:hover {
-    background: #e5bd5d;
-    color: #263f36;
-}
-
-.menu-btn {
-    display: none;
-    border: 0;
-    background: transparent;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
-}
-
-/* =====================================
-   INTRO
-===================================== */
+/* معرفی */
 
 .intro {
     text-align: center;
@@ -164,9 +76,7 @@ nav a.nav-cta:hover {
     line-height: 2;
 }
 
-/* =====================================
-   SEARCH BAR
-===================================== */
+/* نوار جستجو */
 
 .search-panel {
     width: min(650px, 92%);
@@ -265,21 +175,19 @@ nav a.nav-cta:hover {
     margin-top: 4px;
 }
 
-/* =====================================
-   CATEGORY GRID
-===================================== */
+/* شبکه دسته‌بندی‌ها */
 
 .category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     gap: 18px;
-    width: min(1200px, 92%);
+    width: min(1260px, 95%);
     margin: 10px auto 40px;
 }
 
 .category {
     position: relative;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     overflow: hidden;
     cursor: pointer;
     border: 0;
@@ -340,9 +248,7 @@ nav a.nav-cta:hover {
     color: white;
 }
 
-/* =====================================
-   ANIMAL SECTION
-===================================== */
+/* بخش حیوانات */
 
 .animal-section {
     display: none;
@@ -377,9 +283,7 @@ nav a.nav-cta:hover {
     z-index: 2;
 }
 
-/* =====================================
-   FOOTPRINT ANIMATION
-===================================== */
+/* انیمیشن ردپا */
 
 .footprint-trail {
     position: absolute;
@@ -422,9 +326,7 @@ nav a.nav-cta:hover {
     }
 }
 
-/* =====================================
-   SECTION HEADING
-===================================== */
+/* عنوان بخش */
 
 .section-heading {
     text-align: center;
@@ -457,9 +359,7 @@ nav a.nav-cta:hover {
     margin-top: 15px;
 }
 
-/* =====================================
-   ANIMAL ROWS
-===================================== */
+/* ردیف‌های حیوانات */
 
 .animal-list {
     max-width: 1050px;
@@ -575,9 +475,7 @@ nav a.nav-cta:hover {
     transform: rotate(45deg);
 }
 
-/* =====================================
-   ANIMAL DETAILS ANIMATION
-===================================== */
+/* انیمیشن جزئیات حیوان */
 
 .animal-details {
     border-top: 1px solid #eee;
@@ -615,7 +513,7 @@ nav a.nav-cta:hover {
 
 .details-image {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 10;
     object-fit: cover;
     border-radius: 18px;
 
@@ -762,9 +660,7 @@ nav a.nav-cta:hover {
     color: var(--dark);
 }
 
-/* =====================================
-   BACK BUTTON
-===================================== */
+/* دکمه بازگشت */
 
 .back-button {
     display: block;
@@ -784,74 +680,116 @@ nav a.nav-cta:hover {
     transform: translateY(-2px);
 }
 
-/* =====================================
-   FOOTER
-===================================== */
+/* فوتر */
 
-footer {
-    background: var(--forest);
-    color: white;
-    padding: 45px 7% 20px;
+.site-footer {
+    background: linear-gradient(180deg, #2c4a3d, #1c3229);
+    color: #eaf1e9;
+    padding: 58px 0 26px;
+    margin-top: 50px;
+    position: relative;
 }
 
-.footer-container {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-    flex-wrap: wrap;
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #49796B, #D5B66A, #C77B55);
 }
 
-.footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 22px;
+.site-footer .footer-grid {
+    width: min(1240px, 95%);
+    margin: auto;
+    display: grid;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 36px;
+    align-items: start;
 }
 
-.footer-links a {
-    color: #E9E1D0;
-    text-decoration: none;
-    font-size: 12px;
-    transition: color .3s;
+.site-footer h3 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
+    font-size: 22px;
+    margin: 0 0 14px;
 }
 
-.footer-links a:hover {
-    color: var(--gold);
+.site-footer h4 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
+    font-size: 15px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    position: relative;
 }
 
-.copyright {
+.site-footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D5B66A;
+}
+
+.site-footer p {
+    color: #c2d4c9;
+    font-size: 13px;
+    line-height: 2.1;
+    margin: 0;
+    max-width: 300px;
+}
+
+.site-footer .footer-col a {
+    display: block;
+    color: #cdded3;
+    font-size: 13px;
+    padding: 5px 0;
+    transition: .2s;
+}
+
+.site-footer .footer-col a:hover {
+    color: #f3d994;
+    padding-right: 5px;
+}
+
+.site-footer .footer-bottom {
+    width: min(1240px, 95%);
+    margin: 34px auto 0;
+    padding-top: 20px;
+    border-top: 1px solid #ffffff1f;
     text-align: center;
-    color: #C5CEC5;
-    font-size: 11px;
-    margin-top: 35px;
+    color: #a9bdb1;
+    font-size: 12px;
 }
 
-/* =====================================
-   RESPONSIVE
-===================================== */
+@media (max-width: 800px) {
+
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .site-footer .footer-brand {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 560px) {
+
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
+    }
+}
+
+
+/* واکنش‌گرا */
 
 @media(max-width: 950px) {
-
-    nav {
-        display: none;
-        position: absolute;
-        top: 82px;
-        right: 0;
-        width: 100%;
-        background: var(--forest);
-        padding: 25px;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 20px;
-    }
-
-    nav.active {
-        display: flex;
-    }
-
-    .menu-btn {
-        display: block;
-    }
 
     .category-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -862,7 +800,7 @@ footer {
     }
 
     .details-image {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9;
     }
 }
 
@@ -937,7 +875,7 @@ footer {
     }
 
     .details-image {
-        aspect-ratio: 16 / 10;
+        aspect-ratio: 16 / 9;
     }
 
     .details-info h3 {
@@ -952,23 +890,12 @@ footer {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .footer-container {
-        flex-direction: column;
-        text-align: center;
-    }
-
-    .footer-links {
-        justify-content: center;
-    }
-
     .footprint {
         font-size: 21px;
     }
 }
 
-/* =====================================
-   ACCESSIBILITY - REDUCED MOTION
-===================================== */
+/* کاهش حرکت (دسترس‌پذیری) */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -984,14 +911,13 @@ footer {
 
 </style>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
 <body>
 
-<!-- =====================================
-     HEADER
-===================================== -->
+<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
@@ -1088,9 +1014,7 @@ footer {
     </div>
 </header>
 
-<!-- =====================================
-     INTRO
-===================================== -->
+<!-- معرفی -->
 
 <section class="intro">
     <span class="eyebrow">DISCOVER WILDLIFE</span>
@@ -1103,9 +1027,7 @@ footer {
     </p>
 </section>
 
-<!-- =====================================
-     SEARCH
-===================================== -->
+<!-- جستجو -->
 
 <section class="search-panel" aria-label="جست‌وجوی حیوانات">
 
@@ -1147,9 +1069,7 @@ footer {
 
 </section>
 
-<!-- =====================================
-     CATEGORIES
-===================================== -->
+<!-- دسته‌بندی‌ها -->
 
 <section class="category-grid" id="categories">
 
@@ -1218,9 +1138,7 @@ footer {
 
 </section>
 
-<!-- =====================================
-     ANIMALS
-===================================== -->
+<!-- حیوانات -->
 
 <section class="animal-section" id="animalSection">
 
@@ -1254,56 +1172,47 @@ footer {
 
 </section>
 
-<!-- =====================================
-     FOOTER
-===================================== -->
+<!-- فوتر -->
 
-<footer>
-
-    <div class="footer-container">
-
-        <a href="index.html" class="logo">
-            <img src="logo.webp" alt="لوگوی باغ وحش">
-            <span>باغ وحش<br>دنیای حیات وحش</span>
-        </a>
-
-        <div class="footer-links">
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
+        </div>
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
             <a href="index.html">صفحه اصلی</a>
             <a href="animals.html">حیوانات</a>
             <a href="habitats.html">زیستگاه‌ها</a>
             <a href="about.html">درباره ما</a>
+        </div>
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
             <a href="contact.html">تماس با ما</a>
         </div>
-
     </div>
-
-    <div class="copyright">
-        © تمامی حقوق متعلق به باغ وحش دنیای حیات وحش است.
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
     </div>
-
 </footer>
 
 <script>
 
-/* =====================================
-   MOBILE MENU
-===================================== */
-
-function toggleMenu() {
-
-    const navigation = document.getElementById('navigation');
-    const menuButton = document.querySelector('.menu-btn');
-
-    navigation.classList.toggle('active');
-
-    const isOpen = navigation.classList.contains('active');
-
-    menuButton.setAttribute('aria-expanded', isOpen);
-}
-
-/* =====================================
-   ANIMAL DATABASE
-===================================== */
+/* داده‌ی حیوانات */
 
 const animals = {
 
@@ -1820,9 +1729,7 @@ invertebrates:{
 
 };
 
-/* =====================================
-   FOOTPRINT GENERATOR
-===================================== */
+/* ساخت ردپا */
 
 function createFootprints() {
 
@@ -1870,9 +1777,7 @@ function createFootprints() {
 
 }
 
-/* =====================================
-   CREATE ANIMAL LIST
-===================================== */
+/* ساخت لیست حیوانات */
 
 function showCategory(
     category,
@@ -2112,9 +2017,7 @@ function showCategory(
 
 }
 
-/* =====================================
-   GLOBAL ANIMAL SEARCH
-===================================== */
+/* جستجوی سراسری حیوان */
 
 const searchInput = document.getElementById('animalSearch');
 
@@ -2229,9 +2132,7 @@ function searchAnimals() {
 
 }
 
-/* =====================================
-   CLEAR SEARCH
-===================================== */
+/* پاک کردن جستجو */
 
 function clearAnimalSearch() {
 
@@ -2256,9 +2157,7 @@ searchInput.addEventListener('input', searchAnimals);
 
 categoryFilter.addEventListener('change', searchAnimals);
 
-/* =====================================
-   BACK TO CATEGORIES
-===================================== */
+/* بازگشت به دسته‌بندی‌ها */
 
 function backToCategories() {
 
@@ -2279,9 +2178,7 @@ function backToCategories() {
 
 }
 
-/* =====================================
-   SEARCH FROM THE SITE HEADER
-===================================== */
+/* جستجو از هدر سایت */
 
 const headerQuery = new URLSearchParams(location.search).get('q');
 

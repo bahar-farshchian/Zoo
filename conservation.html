@@ -71,7 +71,7 @@ img {
 }
 
 .container {
-    width: min(1180px, 90%);
+    width: min(1240px, 94%);
     margin: auto;
 }
 
@@ -129,227 +129,7 @@ img {
     color: var(--dark-green);
 }
 
-
-/* =========================
-   HEADER
-========================= */
-
-.main-header {
-    background: linear-gradient(180deg, #4e8172, #49796B);
-    color: white;
-    position: relative;
-    z-index: 1000;
-    box-shadow: 0 4px 18px #203b3026;
-}
-
-.logo-container:hover .site-logo {
-    transform: rotate(-6deg) scale(1.06);
-}
-
-.site-logo {
-    transition: transform .3s;
-}
-
-.header-container {
-    width: 94%;
-    max-width: 1450px;
-    margin: auto;
-    min-height: 90px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 25px;
-}
-
-.logo-container {
-    display: flex;
-    align-items: center;
-    flex-shrink: 0;
-}
-
-.site-logo {
-    width: 68px;
-    height: 68px;
-    object-fit: contain;
-}
-
-.navigation {
-    display: flex;
-    align-items: center;
-    gap: 23px;
-}
-
-.nav-link {
-    color: white;
-    font-size: 13px;
-    font-weight: 600;
-    background: none;
-    border: none;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: .25s;
-    padding: 12px 0;
-}
-
-.nav-link:hover {
-    color: #E2D6B9;
-}
-
-.menu-trigger {
-    display: flex;
-    align-items: center;
-    gap: 7px;
-}
-
-.arrow {
-    font-size: 16px;
-    transition: .3s;
-}
-
-.menu-trigger.active .arrow {
-    transform: rotate(180deg);
-}
-
-.search-box {
-    display: flex;
-    align-items: center;
-    background: rgba(255,255,255,.15);
-    border: 1px solid rgba(255,255,255,.25);
-    border-radius: 30px;
-    padding: 5px 12px;
-}
-
-.search-box input {
-    width: 125px;
-    background: transparent;
-    border: none;
-    outline: none;
-    color: white;
-    font-size: 11px;
-}
-
-.search-box input::placeholder {
-    color: rgba(255,255,255,.8);
-}
-
-.search-box button {
-    background: none;
-    border: none;
-    color: white;
-    cursor: pointer;
-    font-size: 17px;
-}
-
-.menu-button {
-    display: none;
-    background: transparent;
-    border: none;
-    color: white;
-    font-size: 27px;
-    cursor: pointer;
-}
-
-
-/* MEGA MENU */
-
-.mega-menu {
-    position: absolute;
-    top: 100%;
-    right: 0;
-    width: 100%;
-    background: white;
-    color: var(--text);
-    display: none;
-    box-shadow: 0 18px 35px rgba(0,0,0,.1);
-    animation: menuAppear .25s ease;
-}
-
-.mega-menu.show {
-    display: block;
-}
-
-@keyframes menuAppear {
-    from {
-        opacity: 0;
-        transform: translateY(-10px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.mega-menu-inner {
-    width: min(1100px, 90%);
-    margin: auto;
-    padding: 35px 0;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 50px;
-    align-items: center;
-}
-
-.menu-column h3 {
-    font-size: 21px;
-    color: var(--dark-green);
-    margin-bottom: 12px;
-}
-
-.menu-column p {
-    color: var(--muted);
-    font-size: 13px;
-    margin-bottom: 20px;
-    line-height: 2;
-}
-
-.menu-column a {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 10px 0;
-    font-size: 13px;
-    font-weight: 600;
-    transition: .2s;
-}
-
-.menu-column a:hover {
-    color: var(--green);
-    transform: translateX(-5px);
-}
-
-.menu-icon {
-    font-size: 19px;
-}
-
-.menu-image {
-    height: 230px;
-    position: relative;
-    overflow: hidden;
-    border-radius: 16px;
-}
-
-.menu-image img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-}
-
-.menu-image-text {
-    position: absolute;
-    bottom: 0;
-    right: 0;
-    width: 100%;
-    padding: 25px;
-    color: white;
-    font-size: 18px;
-    font-weight: 800;
-    background: linear-gradient(transparent, rgba(0,0,0,.65));
-}
-
-
-/* =========================
-   HERO
-========================= */
+/* هرو */
 
 .hero {
     position: relative;
@@ -386,7 +166,7 @@ img {
 }
 
 .hero-content {
-    width: min(1180px, 90%);
+    width: min(1240px, 94%);
     margin: auto;
     padding: 92px 0 88px;
     display: grid;
@@ -553,9 +333,7 @@ img {
 }
 
 
-/* =========================
-   INTRODUCTION
-========================= */
+/* معرفی */
 
 .intro-grid {
     display: grid;
@@ -603,9 +381,7 @@ img {
 }
 
 
-/* =========================
-   WHY CONSERVATION
-========================= */
+/* چرا حفاظت؟ */
 
 .why-section {
     background: #EAF0E9;
@@ -653,9 +429,7 @@ img {
 }
 
 
-/* =========================
-   DARK SECTION
-========================= */
+/* بخش تیره */
 
 .dark-section {
     background: var(--dark-green);
@@ -684,9 +458,7 @@ img {
 }
 
 
-/* =========================
-   THREATS
-========================= */
+/* تهدیدها */
 
 .threats-grid {
     display: grid;
@@ -732,9 +504,7 @@ img {
 }
 
 
-/* =========================
-   STATISTICS
-========================= */
+/* آمار */
 
 .stats-section {
     background: #E7EEE7;
@@ -770,9 +540,7 @@ img {
 }
 
 
-/* =========================
-   PROJECTS
-========================= */
+/* پروژه‌ها */
 
 .projects-grid {
     display: grid;
@@ -833,9 +601,7 @@ img {
 }
 
 
-/* =========================
-   ACTIONS
-========================= */
+/* اقدامات */
 
 .action-section {
     background: #F0EEE5;
@@ -892,9 +658,7 @@ img {
 }
 
 
-/* =========================
-   JOIN CTA
-========================= */
+/* دعوت به همراهی */
 
 .join-section {
     padding: 100px 0;
@@ -919,64 +683,92 @@ img {
 }
 
 
-/* =========================
-   FOOTER
-========================= */
+/* فوتر */
 
-footer {
-    background: #1D352D;
-    color: white;
-    padding: 65px 0 25px;
+.site-footer {
+    background: linear-gradient(180deg, #2c4a3d, #1c3229);
+    color: #eaf1e9;
+    padding: 58px 0 26px;
+    margin-top: 50px;
+    position: relative;
 }
 
-.footer-grid {
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #49796B, #D5B66A, #C77B55);
+}
+
+.site-footer .footer-grid {
     display: grid;
-    grid-template-columns: 1.5fr 1fr 1fr 1fr;
-    gap: 40px;
-    padding-bottom: 45px;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 36px;
+    align-items: start;
 }
 
-.footer-brand h3 {
+.site-footer h3 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
     font-size: 22px;
-    margin-bottom: 15px;
+    margin: 0 0 14px;
 }
 
-.footer-brand p {
-    font-size: 12px;
-    line-height: 2.2;
-    color: rgba(255,255,255,.65);
-    max-width: 280px;
-}
-
-.footer-column h4 {
+.site-footer h4 {
+    color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
     font-size: 15px;
-    margin-bottom: 18px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    position: relative;
 }
 
-.footer-column a {
+.site-footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D5B66A;
+}
+
+.site-footer p {
+    color: #c2d4c9;
+    font-size: 13px;
+    line-height: 2.1;
+    margin: 0;
+    max-width: 300px;
+}
+
+.site-footer .footer-col a {
     display: block;
-    color: rgba(255,255,255,.65);
-    font-size: 12px;
-    margin-bottom: 13px;
+    color: #cdded3;
+    font-size: 13px;
+    padding: 5px 0;
     transition: .2s;
 }
 
-.footer-column a:hover {
-    color: white;
+.site-footer .footer-col a:hover {
+    color: #f3d994;
+    padding-right: 5px;
 }
 
-.footer-bottom {
-    border-top: 1px solid rgba(255,255,255,.12);
-    padding-top: 22px;
+.site-footer .footer-bottom {
+    border-top: 1px solid #ffffff1f;
+    margin-top: 34px;
+    padding-top: 20px;
     text-align: center;
-    font-size: 11px;
-    color: rgba(255,255,255,.5);
+    color: #a9bdb1;
+    font-size: 12px;
 }
 
 
-/* =========================
-   ANIMATIONS
-========================= */
+/* انیمیشن‌ها */
 
 .reveal {
     opacity: 0;
@@ -990,23 +782,7 @@ footer {
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media (max-width: 1100px) {
-    .navigation {
-        gap: 13px;
-    }
-
-    .nav-link {
-        font-size: 11px;
-    }
-
-    .search-box input {
-        width: 95px;
-    }
-}
+/* واکنش‌گرا */
 
 @media (max-width: 900px) {
 
@@ -1023,66 +799,12 @@ footer {
         margin: 0 auto;
     }
 
-    .header-container {
-        min-height: 75px;
-    }
-
-    .menu-button {
-        display: block;
-    }
-
-    .navigation {
-        display: none;
-        position: absolute;
-        top: 100%;
-        right: 0;
-        width: 100%;
-        background: #49796B;
-        padding: 20px 6%;
-        flex-direction: column;
-        align-items: stretch;
-        gap: 5px;
-    }
-
-    .navigation.mobile-open {
-        display: flex;
-    }
-
-    .nav-link {
-        width: 100%;
-        text-align: right;
-        padding: 13px 0;
-        font-size: 14px;
-    }
-
-    .search-box {
-        margin-top: 10px;
-    }
-
-    .search-box input {
-        width: 100%;
-    }
-
-    .mega-menu {
-        position: relative;
-        top: auto;
-    }
-
-    .mega-menu-inner {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .menu-image {
-        height: 170px;
-    }
-
     .projects-grid {
         grid-template-columns: repeat(2, 1fr);
     }
 
-    .footer-grid {
-        grid-template-columns: repeat(2, 1fr);
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr 1fr;
     }
 }
 
@@ -1142,25 +864,20 @@ footer {
         padding: 26px 22px;
     }
 
-    .footer-grid {
-        grid-template-columns: 1fr 1fr;
-        gap: 30px 20px;
-    }
-
-    .footer-brand {
-        grid-column: 1 / -1;
+    .site-footer .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 26px;
     }
 }
 </style>
 <link rel="stylesheet" href="header.css">
+<link rel="stylesheet" href="footer.css">
 <script src="header.js" defer></script>
 </head>
 
 <body>
 
-<!-- =====================================
-     HEADER
-===================================== -->
+<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
@@ -1258,9 +975,7 @@ footer {
 </header>
 
 
-<!-- =====================================
-     HERO
-===================================== -->
+<!-- هرو -->
 
 <section class="hero">
 
@@ -1313,9 +1028,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     INTRODUCTION
-===================================== -->
+<!-- معرفی -->
 
 <section class="section" id="about-conservation">
 
@@ -1364,9 +1077,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     WHY CONSERVATION
-===================================== -->
+<!-- چرا حفاظت؟ -->
 
 <section class="section why-section">
 
@@ -1441,9 +1152,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     DARK SECTION
-===================================== -->
+<!-- بخش تیره -->
 
 <section class="dark-section">
 
@@ -1477,9 +1186,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     THREATS
-===================================== -->
+<!-- تهدیدها -->
 
 <section class="section" id="threats">
 
@@ -1584,9 +1291,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     STATISTICS
-===================================== -->
+<!-- آمار -->
 
 <section class="stats-section">
 
@@ -1657,9 +1362,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     PROJECTS
-===================================== -->
+<!-- پروژه‌ها -->
 
 <section class="section">
 
@@ -1749,9 +1452,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     HOW TO HELP
-===================================== -->
+<!-- چگونه کمک کنیم؟ -->
 
 <section class="section action-section" id="take-action">
 
@@ -1851,9 +1552,7 @@ footer {
 </section>
 
 
-<!-- =====================================
-     JOIN
-===================================== -->
+<!-- پیوستن -->
 
 <section class="join-section">
 
@@ -1878,143 +1577,49 @@ footer {
 </section>
 
 
-<!-- =====================================
-     FOOTER
-===================================== -->
+<!-- فوتر -->
 
-<footer>
-
-    <div class="container">
-
-        <div class="footer-grid">
-
-            <div class="footer-brand">
-
-                <h3>باغ وحش طبیعت</h3>
-
-                <p>
-                    جایی برای شناخت شگفتی‌های حیات وحش،
-                    آشنایی با گونه‌های جانوری و یادگیری
-                    اهمیت حفاظت از طبیعت.
-                </p>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h4>دسترسی سریع</h4>
-
-                <a href="index.html">صفحه اصلی</a>
-                <a href="animals.html">حیوانات</a>
-                <a href="habitats.html">زیستگاه‌ها</a>
-                <a href="about.html">درباره ما</a>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h4>حفاظت از طبیعت</h4>
-
-                <a href="conservation.html">آشنایی با حفاظت</a>
-                <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
-                <a href="education.html">آموزش</a>
-
-            </div>
-
-            <div class="footer-column">
-
-                <h4>بازدید</h4>
-
-                <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
-                <a href="opening-hours.html">ساعت‌های بازدید</a>
-                <a href="tickets.html">خرید بلیت</a>
-                <a href="contact.html">تماس با ما</a>
-
-            </div>
-
+<footer class="site-footer">
+    <div class="container footer-grid">
+        <div class="footer-brand">
+            <h3>دنیای حیات‌وحش</h3>
+            <p>
+                جایی برای شناخت شگفتی‌های حیات وحش، آشنایی با گونه‌های جانوری
+                و یادگیری اهمیت حفاظت از طبیعت.
+            </p>
         </div>
-
-        <div class="footer-bottom">
-            © تمامی حقوق برای باغ وحش طبیعت محفوظ است.
+        <div class="footer-col">
+            <h4>دسترسی سریع</h4>
+            <a href="index.html">صفحه اصلی</a>
+            <a href="animals.html">حیوانات</a>
+            <a href="habitats.html">زیستگاه‌ها</a>
+            <a href="about.html">درباره ما</a>
         </div>
-
+        <div class="footer-col">
+            <h4>حفاظت از طبیعت</h4>
+            <a href="conservation.html">آشنایی با حفاظت</a>
+            <a href="endangered-species.html">گونه‌های در معرض خطر</a>
+            <a href="wildlife-projects.html">پروژه‌های حفاظتی</a>
+            <a href="education.html">آموزش</a>
+        </div>
+        <div class="footer-col">
+            <h4>بازدید</h4>
+            <a href="visit-planning.html">برنامه‌ریزی بازدید</a>
+            <a href="opening-hours.html">ساعت‌های بازدید</a>
+            <a href="tickets.html">خرید بلیت</a>
+            <a href="contact.html">تماس با ما</a>
+        </div>
     </div>
-
+    <div class="container footer-bottom">
+        © تمامی حقوق برای باغ‌وحش دنیای حیات‌وحش محفوظ است.
+    </div>
 </footer>
 
 
-<!-- =====================================
-     JAVASCRIPT
-===================================== -->
 
 <script>
 
-/* MOBILE MENU */
-
-function toggleMobileMenu() {
-
-    const navigation = document.getElementById('navigation');
-
-    navigation.classList.toggle('mobile-open');
-
-}
-
-
-/* DROPDOWN MENUS */
-
-function toggleDropdown(menuId, button) {
-
-    const selectedMenu = document.getElementById(menuId);
-
-    const allMenus = document.querySelectorAll('.mega-menu');
-
-    const allButtons = document.querySelectorAll('.menu-trigger');
-
-    allMenus.forEach(menu => {
-
-        if (menu !== selectedMenu) {
-            menu.classList.remove('show');
-        }
-
-    });
-
-    allButtons.forEach(btn => {
-
-        if (btn !== button) {
-            btn.classList.remove('active');
-        }
-
-    });
-
-    selectedMenu.classList.toggle('show');
-
-    button.classList.toggle('active');
-
-}
-
-
-/* CLOSE DROPDOWNS WHEN CLICKING OUTSIDE */
-
-document.addEventListener('click', function(event) {
-
-    const header = document.querySelector('.main-header');
-
-    if (!header.contains(event.target)) {
-
-        document.querySelectorAll('.mega-menu').forEach(menu => {
-            menu.classList.remove('show');
-        });
-
-        document.querySelectorAll('.menu-trigger').forEach(button => {
-            button.classList.remove('active');
-        });
-
-    }
-
-});
-
-
-/* REVEAL ANIMATION */
+/* انیمیشن ظاهر شدن */
 
 const revealElements = document.querySelectorAll('.reveal');
 
@@ -2041,7 +1646,7 @@ revealElements.forEach(element => {
 });
 
 
-/* STATISTICS COUNTER */
+/* شمارنده آمار */
 
 const counters = document.querySelectorAll('.counter');
 
@@ -2094,19 +1699,6 @@ const statsObserver = new IntersectionObserver((entries) => {
 });
 
 statsObserver.observe(statsSection);
-
-
-/* CLOSE MOBILE MENU AFTER NAVIGATION */
-
-document.querySelectorAll('.navigation a').forEach(link => {
-
-    link.addEventListener('click', () => {
-
-        document.getElementById('navigation').classList.remove('mobile-open');
-
-    });
-
-});
 
 </script>
 

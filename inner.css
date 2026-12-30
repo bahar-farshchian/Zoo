@@ -1,8 +1,6 @@
 @import url('https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
-/* =========================
-   COLORS & GENERAL
-========================= */
+/* رنگ‌ها و تنظیمات کلی */
 
 :root {
     --green: #49796B;
@@ -87,7 +85,7 @@ h4 {
 }
 
 .container {
-    width: min(1160px, 92%);
+    width: min(1240px, 95%);
     margin: auto;
 }
 
@@ -207,128 +205,7 @@ section {
     line-height: 1.9;
 }
 
-/* =========================
-   HEADER
-========================= */
-
-.site-header {
-    position: sticky;
-    top: 0;
-    z-index: 50;
-    background: linear-gradient(180deg, #4e8172, #49796B);
-    color: #fff;
-    box-shadow: 0 4px 18px #203b3026;
-}
-
-.nav-wrap {
-    min-height: 82px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 22px;
-}
-
-.brand {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    font-family: 'Estedad', sans-serif;
-    font-weight: 800;
-    font-size: 19px;
-    white-space: nowrap;
-}
-
-.brand img {
-    width: 48px;
-    height: 48px;
-    object-fit: contain;
-    transition: transform .3s;
-}
-
-.brand:hover img {
-    transform: rotate(-6deg) scale(1.06);
-}
-
-.nav {
-    display: flex;
-    align-items: center;
-    gap: 21px;
-    font-size: 14px;
-}
-
-.nav > a,
-.drop-btn {
-    color: #fff;
-    background: none;
-    border: 0;
-    padding: 12px 0;
-    transition: .2s;
-}
-
-.nav > a:hover,
-.drop-btn:hover,
-.nav > a.current {
-    color: #f3d994;
-}
-
-.dropdown {
-    position: relative;
-}
-
-.drop-menu {
-    display: none;
-    position: absolute;
-    top: 100%;
-    right: -16px;
-    min-width: 210px;
-    padding: 10px;
-    background: var(--paper);
-    color: var(--ink);
-    border-radius: 14px;
-    box-shadow: 0 14px 35px #203b3020;
-}
-
-.dropdown:hover .drop-menu,
-.dropdown:focus-within .drop-menu {
-    display: grid;
-}
-
-.drop-menu a {
-    padding: 10px 12px;
-    border-radius: 9px;
-    font-size: 13px;
-}
-
-.drop-menu a:hover {
-    background: var(--soft);
-    color: var(--deep);
-}
-
-.nav-cta {
-    background: #f1c96b;
-    color: #263f36;
-    padding: 10px 18px;
-    border-radius: 30px;
-    font-weight: 700;
-}
-
-.nav-cta:hover {
-    background: #e5bd5d;
-    color: #263f36 !important;
-}
-
-.menu-toggle {
-    display: none;
-    background: transparent;
-    border: 1px solid #ffffff70;
-    color: #fff;
-    border-radius: 10px;
-    padding: 8px 12px;
-}
-
-/* =========================
-   PAGE HERO
-========================= */
+/* بخش معرفی بالای صفحه */
 
 .page-hero {
     padding: 76px 0 68px;
@@ -364,7 +241,7 @@ section {
     justify-content: center;
 }
 
-/* Hero with photo */
+/* بخش قهرمان همراه تصویر */
 
 .photo-hero {
     position: relative;
@@ -418,9 +295,7 @@ section {
     color: #f1d38e;
 }
 
-/* =========================
-   CARDS & GRIDS
-========================= */
+/* کارت‌ها و شبکه‌ها */
 
 .grid {
     display: grid;
@@ -502,7 +377,7 @@ section {
 
 .img-card-media {
     position: relative;
-    aspect-ratio: 16 / 10;
+    aspect-ratio: 16 / 9;
     overflow: hidden;
     background: var(--soft);
 }
@@ -577,9 +452,7 @@ section {
     color: #3d3216;
 }
 
-/* =========================
-   STATS
-========================= */
+/* آمار */
 
 .stat-grid {
     display: grid;
@@ -615,9 +488,7 @@ section {
     font-size: 13px;
 }
 
-/* =========================
-   CTA BAND
-========================= */
+/* نوار دعوت به اقدام */
 
 .cta-band {
     background:
@@ -654,45 +525,71 @@ section {
     flex-wrap: wrap;
 }
 
-/* =========================
-   FOOTER
-========================= */
+/* فوتر */
 
 .site-footer {
-    background: var(--dark);
+    background: linear-gradient(180deg, #2c4a3d, #1c3229);
     color: #eaf1e9;
-    padding: 52px 0 26px;
-    margin-top: 40px;
+    padding: 58px 0 26px;
+    margin-top: 50px;
+    position: relative;
+}
+
+.site-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: linear-gradient(90deg, #49796B, #D5B66A, #C77B55);
 }
 
 .site-footer .footer-grid {
     display: grid;
-    grid-template-columns: 1.6fr 1fr 1fr 1fr;
-    gap: 34px;
+    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    gap: 36px;
+    align-items: start;
 }
 
 .site-footer h3 {
     color: #fff;
-    font-size: 21px;
-    margin: 0 0 12px;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
+    font-size: 22px;
+    margin: 0 0 14px;
 }
 
 .site-footer h4 {
     color: #fff;
+    font-family: 'Estedad', 'Vazirmatn', sans-serif;
     font-size: 15px;
-    margin: 0 0 14px;
+    margin: 0 0 16px;
+    padding-bottom: 10px;
+    position: relative;
+}
+
+.site-footer h4::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 26px;
+    height: 2px;
+    border-radius: 2px;
+    background: #D5B66A;
 }
 
 .site-footer p {
-    color: #c8d8ce;
+    color: #c2d4c9;
     font-size: 13px;
-    line-height: 2;
+    line-height: 2.1;
     margin: 0;
+    max-width: 300px;
 }
 
 .site-footer .footer-col a {
     display: block;
-    color: #d6e3db;
+    color: #cdded3;
     font-size: 13px;
     padding: 5px 0;
     transition: .2s;
@@ -700,7 +597,7 @@ section {
 
 .site-footer .footer-col a:hover {
     color: #f3d994;
-    padding-right: 4px;
+    padding-right: 5px;
 }
 
 .site-footer .footer-bottom {
@@ -708,50 +605,13 @@ section {
     margin-top: 34px;
     padding-top: 20px;
     text-align: center;
-    color: #b8c9bf;
+    color: #a9bdb1;
     font-size: 12px;
 }
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* واکنش‌گرا */
 
 @media (max-width: 950px) {
-
-    .menu-toggle {
-        display: block;
-    }
-
-    .nav {
-        display: none;
-        position: absolute;
-        top: 82px;
-        right: 0;
-        left: 0;
-        background: var(--green);
-        padding: 15px 5%;
-        align-items: stretch;
-        flex-direction: column;
-        gap: 4px;
-        max-height: calc(100vh - 82px);
-        overflow-y: auto;
-    }
-
-    .nav.open {
-        display: flex;
-    }
-
-    .drop-menu {
-        position: static;
-        box-shadow: none;
-        margin: 5px 0;
-        background: #f8f6ee;
-    }
-
-    .nav-cta {
-        text-align: center;
-        margin-top: 6px;
-    }
 
     .grid-3,
     .grid-4 {
@@ -789,15 +649,6 @@ section {
 
     .cta-band {
         padding: 30px 22px;
-    }
-
-    .brand {
-        font-size: 15px;
-    }
-
-    .brand img {
-        width: 40px;
-        height: 40px;
     }
 
     .site-footer .footer-grid {

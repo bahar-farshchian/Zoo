@@ -1,103 +1,64 @@
-/* SHARED HEADER BEHAVIOR */
+// هدر مشترک همه ی صفحات
 
-(function () {
-
-    var header = document.querySelector('.zh-header');
-    if (!header) return;
-
-    var nav = header.querySelector('.zh-nav');
-    var toggle = header.querySelector('.zh-toggle');
-    var drops = Array.prototype.slice.call(header.querySelectorAll('.zh-drop'));
+var header = document.querySelector('.zh-header');
+var nav = document.querySelector('.zh-nav');
+var menuButton = document.querySelector('.zh-toggle');
+var dropdowns = document.querySelectorAll('.zh-drop');
 
 
-    /* MOBILE MENU */
+// باز و بسته کردن منوی موبایل
 
-    function closeMobile() {
-        if (!nav) return;
-        nav.classList.remove('open');
-        if (toggle) toggle.setAttribute('aria-expanded', 'false');
-    }
-
-    if (toggle && nav) {
-        toggle.addEventListener('click', function () {
-            var open = nav.classList.toggle('open');
-            toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
-        });
-    }
+menuButton.onclick = function () {
+    var isOpen = nav.classList.toggle('open');
+    menuButton.setAttribute('aria-expanded', isOpen);
+};
 
 
-    /* DROPDOWN MENUS */
+// منوهای کشویی
 
-    function closeDrops(except) {
-        drops.forEach(function (drop) {
-            if (drop === except) return;
-            drop.classList.remove('open');
-            var btn = drop.querySelector('.zh-trigger');
-            if (btn) btn.setAttribute('aria-expanded', 'false');
-        });
-    }
+for (var i = 0; i < dropdowns.length; i++) {
+    (function (drop) {
+        var button = drop.querySelector('.zh-trigger');
 
-    drops.forEach(function (drop) {
-        var btn = drop.querySelector('.zh-trigger');
-        if (!btn) return;
-
-        btn.addEventListener('click', function (event) {
+        button.onclick = function (event) {
             event.stopPropagation();
-            var willOpen = !drop.classList.contains('open');
-            closeDrops(drop);
-            drop.classList.toggle('open', willOpen);
-            btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        });
-    });
 
-
-    /* CLOSE ON OUTSIDE CLICK */
-
-    document.addEventListener('click', function (event) {
-        if (!event.target.closest('.zh-drop')) {
-            closeDrops();
-        }
-        if (!event.target.closest('.zh-header')) {
-            closeMobile();
-        }
-    });
-
-
-    /* CLOSE ON ESCAPE */
-
-    document.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape') {
-            closeDrops();
-            closeMobile();
-        }
-    });
-
-
-    /* CLOSE MOBILE MENU AFTER CHOOSING A LINK */
-
-    header.querySelectorAll('.zh-nav a').forEach(function (link) {
-        link.addEventListener('click', function () {
-            closeDrops();
-            closeMobile();
-        });
-    });
-
-
-    /* MARK THE CURRENT PAGE */
-
-    var page = decodeURI(location.pathname).split('/').pop() || 'index.html';
-
-    header.querySelectorAll('.zh-nav a[href]').forEach(function (link) {
-        var href = link.getAttribute('href');
-        if (!href || href.indexOf('#') === 0) return;
-        if (href.split('#')[0] === page) {
-            link.classList.add('current');
-            var drop = link.closest('.zh-drop');
-            if (drop) {
-                var trigger = drop.querySelector('.zh-trigger');
-                if (trigger) trigger.classList.add('has-current');
+            // بقیه منوها بسته بشن
+            for (var j = 0; j < dropdowns.length; j++) {
+                if (dropdowns[j] !== drop) {
+                    dropdowns[j].classList.remove('open');
+                }
             }
-        }
-    });
 
-})();
+            drop.classList.toggle('open');
+        };
+    })(dropdowns[i]);
+}
+
+
+// بستن منوها وقتی روی بیرون هدر کلیک می‌شه
+
+document.onclick = function (event) {
+    if (header.contains(event.target)) {
+        return;
+    }
+
+    for (var i = 0; i < dropdowns.length; i++) {
+        dropdowns[i].classList.remove('open');
+    }
+
+    nav.classList.remove('open');
+    menuButton.setAttribute('aria-expanded', 'false');
+};
+
+
+// مشخص کردن صفحه ی فعلی در منو
+
+var currentPage = location.pathname.split('/').pop();
+var navLinks = document.querySelectorAll('.zh-nav a');
+
+for (var k = 0; k < navLinks.length; k++) {
+    if (navLinks[k].getAttribute('href') === currentPage) {
+        navLinks[k].classList.add('current');
+    }
+}
