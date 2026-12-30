@@ -39,11 +39,12 @@ document.onclick = function (event) {
     menuButton.setAttribute('aria-expanded', 'false');
 };
 
-var currentPage = location.pathname.split('/').pop();
+var currentPage = location.pathname.split('/').pop() || 'index.html';
 var navLinks = document.querySelectorAll('.zh-nav a');
 
 for (var k = 0; k < navLinks.length; k++) {
-    if (navLinks[k].getAttribute('href') === currentPage) {
+    var linkPage = navLinks[k].getAttribute('href').split('/').pop();
+    if (linkPage === currentPage) {
         navLinks[k].classList.add('current');
     }
 }
