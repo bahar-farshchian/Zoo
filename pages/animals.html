@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -8,8 +7,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<style>
-:root {
+<style>:root {
     --forest: #263F36;
     --cream: #F5F1E7;
     --brick: #C77B55;
@@ -36,8 +34,6 @@ body {
     color: var(--dark);
 }
 
-/* هدر */
-
 [id] {
     scroll-margin-top: 100px;
 }
@@ -49,8 +45,6 @@ select:focus-visible {
     outline: 3px solid var(--gold);
     outline-offset: 3px;
 }
-
-/* معرفی */
 
 .intro {
     text-align: center;
@@ -75,8 +69,6 @@ select:focus-visible {
     font-size: 14px;
     line-height: 2;
 }
-
-/* نوار جستجو */
 
 .search-panel {
     width: min(650px, 92%);
@@ -175,8 +167,6 @@ select:focus-visible {
     margin-top: 4px;
 }
 
-/* شبکه دسته‌بندی‌ها */
-
 .category-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -248,8 +238,6 @@ select:focus-visible {
     color: white;
 }
 
-/* بخش حیوانات */
-
 .animal-section {
     display: none;
     position: relative;
@@ -276,14 +264,10 @@ select:focus-visible {
     }
 }
 
-/* محتوا بالاتر از ردپاها قرار می‌گیرد */
-
 .animal-section > *:not(.footprint-trail) {
     position: relative;
     z-index: 2;
 }
-
-/* انیمیشن ردپا */
 
 .footprint-trail {
     position: absolute;
@@ -326,8 +310,6 @@ select:focus-visible {
     }
 }
 
-/* عنوان بخش */
-
 .section-heading {
     text-align: center;
     margin-bottom: 38px;
@@ -359,8 +341,6 @@ select:focus-visible {
     margin-top: 15px;
 }
 
-/* ردیف‌های حیوانات */
-
 .animal-list {
     max-width: 1050px;
     margin: auto;
@@ -381,8 +361,6 @@ select:focus-visible {
         box-shadow .35s ease,
         border-color .35s ease;
 }
-
-/* حرکت ظریف ردیف حیوان هنگام Hover */
 
 .animal-item:hover {
     transform: translateY(-4px);
@@ -416,8 +394,6 @@ select:focus-visible {
         transform .55s cubic-bezier(.2,.7,.2,1),
         filter .4s ease;
 }
-
-/* بزرگ‌شدن تصویر کوچک حیوان */
 
 .animal-item:hover .animal-thumb {
     transform: scale(1.055);
@@ -475,15 +451,11 @@ select:focus-visible {
     transform: rotate(45deg);
 }
 
-/* انیمیشن جزئیات حیوان */
-
 .animal-details {
     border-top: 1px solid #eee;
     padding: 25px;
     background: #FAF9F4;
 }
-
-/* انیمیشن هنگام باز شدن اطلاعات */
 
 .animal-item[open] .animal-details {
     animation: detailsReveal .55s ease both;
@@ -508,8 +480,6 @@ select:focus-visible {
     grid-template-columns: 1fr 1.15fr;
     gap: 28px;
 }
-
-/* تصویر بزرگ */
 
 .details-image {
     width: 100%;
@@ -536,14 +506,10 @@ select:focus-visible {
     }
 }
 
-/* بزرگ‌شدن تصویر بزرگ با Hover */
-
 .details-image:hover {
     transform: scale(1.035);
     filter: saturate(1.12);
 }
-
-/* متن اطلاعات */
 
 .details-info {
     min-width: 0;
@@ -660,8 +626,6 @@ select:focus-visible {
     color: var(--dark);
 }
 
-/* دکمه بازگشت */
-
 .back-button {
     display: block;
     margin: 35px auto 0;
@@ -679,8 +643,6 @@ select:focus-visible {
     background: var(--brick);
     transform: translateY(-2px);
 }
-
-/* فوتر */
 
 .site-footer {
     background: linear-gradient(180deg, #2c4a3d, #1c3229);
@@ -785,9 +747,6 @@ select:focus-visible {
         gap: 26px;
     }
 }
-
-
-/* واکنش‌گرا */
 
 @media(max-width: 950px) {
 
@@ -895,8 +854,6 @@ select:focus-visible {
     }
 }
 
-/* کاهش حرکت (دسترس‌پذیری) */
-
 @media (prefers-reduced-motion: reduce) {
 
     *,
@@ -908,22 +865,19 @@ select:focus-visible {
         transition-duration: .01ms !important;
     }
 }
-
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 
 <body>
-
-<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -1014,8 +968,6 @@ select:focus-visible {
     </div>
 </header>
 
-<!-- معرفی -->
-
 <section class="intro">
     <span class="eyebrow">DISCOVER WILDLIFE</span>
 
@@ -1026,8 +978,6 @@ select:focus-visible {
         دسته مورد علاقه خود را انتخاب کنید.
     </p>
 </section>
-
-<!-- جستجو -->
 
 <section class="search-panel" aria-label="جست‌وجوی حیوانات">
 
@@ -1069,13 +1019,11 @@ select:focus-visible {
 
 </section>
 
-<!-- دسته‌بندی‌ها -->
-
 <section class="category-grid" id="categories">
 
     <button class="category" onclick="showCategory('mammals')">
         <img
-            src="images/jeremy-avery-hht33rAqHi8-unsplash.jpg"
+            src="../images/jeremy-avery-hht33rAqHi8-unsplash.jpg"
             alt="پستانداران"
             loading="lazy"
         >
@@ -1084,7 +1032,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('birds')">
         <img
-            src="images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg"
+            src="../images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg"
             alt="پرندگان"
             loading="lazy"
         >
@@ -1093,7 +1041,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('reptiles')">
         <img
-            src="images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg"
+            src="../images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg"
             alt="خزندگان"
             loading="lazy"
         >
@@ -1102,7 +1050,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('amphibians')">
         <img
-            src="images/tree-frog.jpg"
+            src="../images/tree-frog.jpg"
             alt="دوزیستان"
             loading="lazy"
         >
@@ -1111,7 +1059,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('fish')">
         <img
-            src="images/chase-baker-yvb8NrIhIFI-unsplash.jpg"
+            src="../images/chase-baker-yvb8NrIhIFI-unsplash.jpg"
             alt="ماهی‌ها"
             loading="lazy"
         >
@@ -1120,7 +1068,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('arthropods')">
         <img
-            src="images/mat-sestak-7rU7zsBp9rI-unsplash.jpg"
+            src="../images/mat-sestak-7rU7zsBp9rI-unsplash.jpg"
             alt="بندپایان"
             loading="lazy"
         >
@@ -1129,7 +1077,7 @@ select:focus-visible {
 
     <button class="category" onclick="showCategory('invertebrates')">
         <img
-            src="images/luella-wong-Q3xH4BoiZf4-unsplash.jpg"
+            src="../images/luella-wong-Q3xH4BoiZf4-unsplash.jpg"
             alt="سایر بی مهرگان"
             loading="lazy"
         >
@@ -1138,11 +1086,7 @@ select:focus-visible {
 
 </section>
 
-<!-- حیوانات -->
-
 <section class="animal-section" id="animalSection">
-
-    <!-- لایه ردپاهای متحرک -->
 
     <div
         class="footprint-trail"
@@ -1171,8 +1115,6 @@ select:focus-visible {
     </button>
 
 </section>
-
-<!-- فوتر -->
 
 <footer class="site-footer">
     <div class="container footer-grid">
@@ -1210,11 +1152,7 @@ select:focus-visible {
     </div>
 </footer>
 
-<script>
-
-/* داده‌ی حیوانات */
-
-const animals = {
+<script>const animals = {
 
 mammals: {
     title: "پستانداران",
@@ -1729,8 +1667,6 @@ invertebrates:{
 
 };
 
-/* ساخت ردپا */
-
 function createFootprints() {
 
     const trail = document.getElementById('footprintTrail');
@@ -1777,8 +1713,6 @@ function createFootprints() {
 
 }
 
-/* ساخت لیست حیوانات */
-
 function showCategory(
     category,
     customItems = null,
@@ -1819,8 +1753,6 @@ function showCategory(
 
         const item = document.createElement('details');
         item.className = 'animal-item';
-
-        /* ANIMAL SUMMARY */
 
         const summary = document.createElement('summary');
         summary.className = 'animal-summary';
@@ -1881,8 +1813,6 @@ function showCategory(
             icon
         );
 
-        /* ANIMAL DETAILS */
-
         const details = document.createElement('div');
         details.className = 'animal-details';
 
@@ -1909,8 +1839,6 @@ function showCategory(
 
         const intro = document.createElement('p');
         intro.textContent = animal.intro;
-
-        /* ANIMAL FACTS */
 
         const facts = document.createElement('div');
         facts.className = 'facts';
@@ -1943,8 +1871,6 @@ function showCategory(
             facts.appendChild(box);
 
         });
-
-        /* FUN FACT */
 
         const funFact = document.createElement('div');
         funFact.className = 'fun-fact';
@@ -1980,8 +1906,6 @@ function showCategory(
             details
         );
 
-        /* فقط یک حیوان در هر لحظه باز باشد */
-
         item.addEventListener('toggle', () => {
 
             if (item.open) {
@@ -2002,11 +1926,7 @@ function showCategory(
 
     });
 
-    /* نمایش بخش حیوانات */
-
     section.classList.add('active');
-
-    /* ساخت ردپاها */
 
     createFootprints();
 
@@ -2016,8 +1936,6 @@ function showCategory(
     });
 
 }
-
-/* جستجوی سراسری حیوان */
 
 const searchInput = document.getElementById('animalSearch');
 
@@ -2132,8 +2050,6 @@ function searchAnimals() {
 
 }
 
-/* پاک کردن جستجو */
-
 function clearAnimalSearch() {
 
     searchInput.value = '';
@@ -2157,8 +2073,6 @@ searchInput.addEventListener('input', searchAnimals);
 
 categoryFilter.addEventListener('change', searchAnimals);
 
-/* بازگشت به دسته‌بندی‌ها */
-
 function backToCategories() {
 
     document.getElementById('animalSection').classList.remove('active');
@@ -2178,8 +2092,6 @@ function backToCategories() {
 
 }
 
-/* جستجو از هدر سایت */
-
 const headerQuery = new URLSearchParams(location.search).get('q');
 
 if (headerQuery && headerQuery.trim()) {
@@ -2189,14 +2101,7 @@ if (headerQuery && headerQuery.trim()) {
     searchAnimals();
 
 }
-
 </script>
 
 </body>
 </html>
-
-
-
-
-
-

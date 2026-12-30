@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -7,8 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>رزرو و خرید بلیت | دنیای حیات‌وحش</title>
 
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
+<style>@import url('https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
 :root {
     --green:#49796B;
@@ -43,8 +40,6 @@ button{cursor:pointer}
     margin:auto;
 }
 
-/* Hero */
-
 .hero{
     padding:72px 0 62px;
     background:linear-gradient(115deg,#e7efe4 0%,#fbf8ed 60%,#f3e7d8 100%);
@@ -69,8 +64,6 @@ button{cursor:pointer}
     max-width:680px;
 }
 
-/* Buttons */
-
 .btn{
     display:inline-flex;
     align-items:center;
@@ -94,8 +87,6 @@ button{cursor:pointer}
     color:var(--green);
     border:1px solid var(--green);
 }
-
-/* Booking */
 
 section{padding:58px 0}
 
@@ -289,8 +280,6 @@ input:focus{
     line-height:1.9;
 }
 
-/* Footer */
-
 [id]{scroll-margin-top:100px;}
 
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{
@@ -368,8 +357,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     .site-footer .footer-grid{gap:24px;}
 }
 
-/* Responsive */
-
 @media(max-width:850px){
     .booking-layout{grid-template-columns:1fr}
     .summary{position:static}
@@ -382,9 +369,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     section{padding:42px 0}
 }
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 
 <body>
@@ -393,7 +380,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -509,8 +496,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="step" id="s4"><b>۴</b>تأیید</div>
 </div>
 
-<!-- Step 1 -->
-
 <div class="step-panel active" id="p1">
 <h2 class="panel-title">چه روزی می‌خواهی از ما بازدید کنی؟</h2>
 
@@ -529,8 +514,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="btn full" onclick="goStep(2)">ادامه و انتخاب ساعت</button>
 </div>
 
-<!-- Step 2 -->
-
 <div class="step-panel" id="p2">
 <h2 class="panel-title">چه ساعتی می‌رسی؟</h2>
 <p style="color:var(--muted)">یکی از ساعت‌های نمونه زیر را انتخاب کن.</p>
@@ -547,8 +530,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <button class="btn" onclick="goStep(3)">ادامه</button>
 </div>
 </div>
-
-<!-- Step 3 -->
 
 <div class="step-panel" id="p3">
 <h2 class="panel-title">تعداد بلیت‌ها را مشخص کن</h2>
@@ -599,8 +580,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 </div>
 
-<!-- Step 4 -->
-
 <div class="step-panel" id="p4">
 <h2 class="panel-title">اطلاعات تماس و تأیید رزرو</h2>
 
@@ -634,8 +613,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 </div>
 
 </div>
-
-<!-- Summary -->
 
 <aside class="summary">
 <h3>خلاصه رزرو شما</h3>
@@ -706,8 +683,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
     </div>
 </footer>
 
-<script>
-const prices = {
+<script>const prices = {
     adult:250000,
     child:150000,
     family:700000

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
@@ -9,8 +8,7 @@
 
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
 
-<style>
-:root {
+<style>:root {
     --green: #49796B;
     --dark-green: #203F35;
     --light-green: #EAF1EC;
@@ -128,8 +126,6 @@ img {
     background: var(--light-green);
     color: var(--dark-green);
 }
-
-/* هرو */
 
 .hero {
     position: relative;
@@ -332,9 +328,6 @@ img {
     }
 }
 
-
-/* معرفی */
-
 .intro-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -379,9 +372,6 @@ img {
     color: var(--muted);
     line-height: 2;
 }
-
-
-/* چرا حفاظت؟ */
 
 .why-section {
     background: #EAF0E9;
@@ -428,9 +418,6 @@ img {
     color: var(--muted);
 }
 
-
-/* بخش تیره */
-
 .dark-section {
     background: var(--dark-green);
     color: white;
@@ -456,9 +443,6 @@ img {
     color: rgba(255,255,255,.7);
     margin: 20px 0 25px;
 }
-
-
-/* تهدیدها */
 
 .threats-grid {
     display: grid;
@@ -503,9 +487,6 @@ img {
     line-height: 2.1;
 }
 
-
-/* آمار */
-
 .stats-section {
     background: #E7EEE7;
     padding: 85px 0;
@@ -538,9 +519,6 @@ img {
     font-size: 11px;
     color: #87928B;
 }
-
-
-/* پروژه‌ها */
 
 .projects-grid {
     display: grid;
@@ -600,9 +578,6 @@ img {
     color: rgba(255,255,255,.8);
 }
 
-
-/* اقدامات */
-
 .action-section {
     background: #F0EEE5;
 }
@@ -657,9 +632,6 @@ img {
     line-height: 2;
 }
 
-
-/* دعوت به همراهی */
-
 .join-section {
     padding: 100px 0;
     background:
@@ -681,9 +653,6 @@ img {
     max-width: 650px;
     margin: 0 auto 30px;
 }
-
-
-/* فوتر */
 
 .site-footer {
     background: linear-gradient(180deg, #2c4a3d, #1c3229);
@@ -767,9 +736,6 @@ img {
     font-size: 12px;
 }
 
-
-/* انیمیشن‌ها */
-
 .reveal {
     opacity: 0;
     transform: translateY(35px);
@@ -780,9 +746,6 @@ img {
     opacity: 1;
     transform: translateY(0);
 }
-
-
-/* واکنش‌گرا */
 
 @media (max-width: 900px) {
 
@@ -870,20 +833,18 @@ img {
     }
 }
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 
 <body>
-
-<!-- هدر -->
 
 <header class="zh-header">
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -974,9 +935,6 @@ img {
     </div>
 </header>
 
-
-<!-- هرو -->
-
 <section class="hero">
 
     <div class="hero-content">
@@ -1027,9 +985,6 @@ img {
 
 </section>
 
-
-<!-- معرفی -->
-
 <section class="section" id="about-conservation">
 
     <div class="container intro-grid">
@@ -1075,9 +1030,6 @@ img {
     </div>
 
 </section>
-
-
-<!-- چرا حفاظت؟ -->
 
 <section class="section why-section">
 
@@ -1151,9 +1103,6 @@ img {
 
 </section>
 
-
-<!-- بخش تیره -->
-
 <section class="dark-section">
 
     <div class="container dark-grid">
@@ -1184,9 +1133,6 @@ img {
     </div>
 
 </section>
-
-
-<!-- تهدیدها -->
 
 <section class="section" id="threats">
 
@@ -1290,9 +1236,6 @@ img {
 
 </section>
 
-
-<!-- آمار -->
-
 <section class="stats-section">
 
     <div class="container">
@@ -1360,9 +1303,6 @@ img {
     </div>
 
 </section>
-
-
-<!-- پروژه‌ها -->
 
 <section class="section">
 
@@ -1450,9 +1390,6 @@ img {
     </div>
 
 </section>
-
-
-<!-- چگونه کمک کنیم؟ -->
 
 <section class="section action-section" id="take-action">
 
@@ -1551,9 +1488,6 @@ img {
 
 </section>
 
-
-<!-- پیوستن -->
-
 <section class="join-section">
 
     <div class="container reveal">
@@ -1575,9 +1509,6 @@ img {
     </div>
 
 </section>
-
-
-<!-- فوتر -->
 
 <footer class="site-footer">
     <div class="container footer-grid">
@@ -1615,13 +1546,7 @@ img {
     </div>
 </footer>
 
-
-
-<script>
-
-/* انیمیشن ظاهر شدن */
-
-const revealElements = document.querySelectorAll('.reveal');
+<script>const revealElements = document.querySelectorAll('.reveal');
 
 const revealObserver = new IntersectionObserver((entries) => {
 
@@ -1644,9 +1569,6 @@ const revealObserver = new IntersectionObserver((entries) => {
 revealElements.forEach(element => {
     revealObserver.observe(element);
 });
-
-
-/* شمارنده آمار */
 
 const counters = document.querySelectorAll('.counter');
 
@@ -1699,9 +1621,7 @@ const statsObserver = new IntersectionObserver((entries) => {
 });
 
 statsObserver.observe(statsSection);
-
 </script>
 
 </body>
 </html>
-

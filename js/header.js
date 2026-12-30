@@ -1,20 +1,12 @@
-// هدر مشترک همه ی صفحات
-
 var header = document.querySelector('.zh-header');
 var nav = document.querySelector('.zh-nav');
 var menuButton = document.querySelector('.zh-toggle');
 var dropdowns = document.querySelectorAll('.zh-drop');
 
-
-// باز و بسته کردن منوی موبایل
-
 menuButton.onclick = function () {
     var isOpen = nav.classList.toggle('open');
     menuButton.setAttribute('aria-expanded', isOpen);
 };
-
-
-// منوهای کشویی
 
 for (var i = 0; i < dropdowns.length; i++) {
     (function (drop) {
@@ -23,7 +15,6 @@ for (var i = 0; i < dropdowns.length; i++) {
         button.onclick = function (event) {
             event.stopPropagation();
 
-            // بقیه منوها بسته بشن
             for (var j = 0; j < dropdowns.length; j++) {
                 if (dropdowns[j] !== drop) {
                     dropdowns[j].classList.remove('open');
@@ -34,9 +25,6 @@ for (var i = 0; i < dropdowns.length; i++) {
         };
     })(dropdowns[i]);
 }
-
-
-// بستن منوها وقتی روی بیرون هدر کلیک می‌شه
 
 document.onclick = function (event) {
     if (header.contains(event.target)) {
@@ -50,9 +38,6 @@ document.onclick = function (event) {
     nav.classList.remove('open');
     menuButton.setAttribute('aria-expanded', 'false');
 };
-
-
-// مشخص کردن صفحه ی فعلی در منو
 
 var currentPage = location.pathname.split('/').pop();
 var navLinks = document.querySelectorAll('.zh-nav a');

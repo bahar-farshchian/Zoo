@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>تماس با ما | دنیای حیات‌وحش</title>
-<link rel="stylesheet" href="inner.css">
-<style>
-.contact-layout {
+<link rel="stylesheet" href="../styles/inner.css">
+<style>.contact-layout {
     display: grid;
     grid-template-columns: 1fr 1.25fr;
     gap: 26px;
@@ -196,9 +195,9 @@
     }
 }
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 <body>
 
@@ -206,7 +205,7 @@
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -463,8 +462,7 @@
     </div>
 </footer>
 
-<script>
-document.getElementById('contactForm').addEventListener('submit', function (event) {
+<script>document.getElementById('contactForm').addEventListener('submit', function (event) {
     event.preventDefault();
 
     const name = document.getElementById('name').value.trim();

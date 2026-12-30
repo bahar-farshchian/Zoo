@@ -4,9 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>گونه‌های در معرض خطر | دنیای حیات‌وحش</title>
-<link rel="stylesheet" href="inner.css">
-<style>
-.filter-bar {
+<link rel="stylesheet" href="../styles/inner.css">
+<style>.filter-bar {
     display: flex;
     justify-content: center;
     flex-wrap: wrap;
@@ -189,9 +188,9 @@
     }
 }
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 <body>
 
@@ -199,7 +198,7 @@
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -347,7 +346,7 @@
 
             <article class="species" data-status="en">
                 <div class="species-media">
-                    <img src="images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg" alt="ببر بنگال" loading="lazy">
+                    <img src="../images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg" alt="ببر بنگال" loading="lazy">
                     <span class="badge red">در خطر انقراض</span>
                 </div>
                 <div class="species-body">
@@ -360,7 +359,7 @@
 
             <article class="species" data-status="en">
                 <div class="species-media">
-                    <img src="images/elephant-african.jpg" alt="فیل آفریقایی" loading="lazy">
+                    <img src="../images/elephant-african.jpg" alt="فیل آفریقایی" loading="lazy">
                     <span class="badge red">در خطر انقراض</span>
                 </div>
                 <div class="species-body">
@@ -373,7 +372,7 @@
 
             <article class="species" data-status="en">
                 <div class="species-media">
-                    <img src="images/sea-turtle.jpg" alt="لاک‌پشت دریایی سبز" loading="lazy">
+                    <img src="../images/sea-turtle.jpg" alt="لاک‌پشت دریایی سبز" loading="lazy">
                     <span class="badge red">در خطر انقراض</span>
                 </div>
                 <div class="species-body">
@@ -386,7 +385,7 @@
 
             <article class="species" data-status="vu">
                 <div class="species-media">
-                    <img src="images/panda.jpg" alt="پاندای غول‌پیکر" loading="lazy">
+                    <img src="../images/panda.jpg" alt="پاندای غول‌پیکر" loading="lazy">
                     <span class="badge warn">آسیب‌پذیر</span>
                 </div>
                 <div class="species-body">
@@ -399,7 +398,7 @@
 
             <article class="species" data-status="vu">
                 <div class="species-media">
-                    <img src="images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg" alt="زرافه" loading="lazy">
+                    <img src="../images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg" alt="زرافه" loading="lazy">
                     <span class="badge warn">آسیب‌پذیر</span>
                 </div>
                 <div class="species-body">
@@ -412,7 +411,7 @@
 
             <article class="species" data-status="vu">
                 <div class="species-media">
-                    <img src="images/shark.jpg" alt="کوسه سفید بزرگ" loading="lazy">
+                    <img src="../images/shark.jpg" alt="کوسه سفید بزرگ" loading="lazy">
                     <span class="badge warn">آسیب‌پذیر</span>
                 </div>
                 <div class="species-body">
@@ -425,7 +424,7 @@
 
             <article class="species" data-status="nt">
                 <div class="species-media">
-                    <img src="images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg" alt="پنگوئن امپراتور" loading="lazy">
+                    <img src="../images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg" alt="پنگوئن امپراتور" loading="lazy">
                     <span class="badge gold">نزدیک به تهدید</span>
                 </div>
                 <div class="species-body">
@@ -438,7 +437,7 @@
 
             <article class="species" data-status="en">
                 <div class="species-media">
-                    <img src="images/crocodile.jpg" alt="کروکودیل نیل" loading="lazy">
+                    <img src="../images/crocodile.jpg" alt="کروکودیل نیل" loading="lazy">
                     <span class="badge red">در خطر انقراض</span>
                 </div>
                 <div class="species-body">
@@ -540,8 +539,7 @@
     </div>
 </footer>
 
-<script>
-const filterButtons = document.querySelectorAll('.filter-btn');
+<script>const filterButtons = document.querySelectorAll('.filter-btn');
 const speciesCards = document.querySelectorAll('#speciesGrid .species');
 
 filterButtons.forEach(function (button) {

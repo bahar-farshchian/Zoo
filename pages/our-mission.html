@@ -3,16 +3,130 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>درباره ما | دنیای حیات‌وحش</title>
-<link rel="stylesheet" href="inner.css">
-<style>
-.story-grid {
+<title>مأموریت و اهداف ما | دنیای حیات‌وحش</title>
+<link rel="stylesheet" href="../styles/inner.css">
+<style>.mission-box {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-right: 6px solid var(--green);
+    border-radius: 22px;
+    padding: 34px 34px 32px;
+    box-shadow: 0 12px 30px #344c3a0d;
+    max-width: 900px;
+    margin: auto;
+}
+
+.mission-box p {
+    margin: 0;
+    font-size: 17px;
+    line-height: 2.3;
+    color: #425247;
+}
+
+.mission-box strong {
+    color: var(--deep);
+}
+
+.pillar-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.pillar {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    box-shadow: 0 10px 28px #344c3a0a;
+    transition: .3s;
+}
+
+.pillar:hover {
+    transform: translateY(-4px);
+    border-color: #c4d9ca;
+    box-shadow: 0 16px 34px #344c3a18;
+}
+
+.pillar-icon {
+    width: 52px;
+    height: 52px;
+    border-radius: 16px;
+    background: var(--soft);
+    display: grid;
+    place-items: center;
+    font-size: 24px;
+    margin-bottom: 14px;
+    transition: .3s;
+}
+
+.pillar:hover .pillar-icon {
+    background: var(--green);
+}
+
+.pillar-body {
+    padding: 28px 24px 26px;
+}
+
+.pillar-body h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+}
+
+.pillar-body p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.95;
+}
+
+.goal-list {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px 26px;
+}
+
+.goal {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 18px 20px;
+}
+
+.goal .num {
+    flex: none;
+    width: 38px;
+    height: 38px;
+    border-radius: 12px;
+    background: var(--green);
+    color: #fff;
+    display: grid;
+    place-items: center;
+    font-family: 'Estedad', sans-serif;
+    font-weight: 800;
+}
+
+.goal h3 {
+    margin: 0 0 5px;
+    font-size: 16px;
+}
+
+.goal p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+.split {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0;
 }
 
-.story-text {
+.split-text {
     background: var(--paper);
     border: 1px solid var(--line);
     border-right: 6px solid var(--green);
@@ -23,125 +137,57 @@
     margin: 0 auto;
 }
 
-.story-text h2 {
-    font-size: clamp(24px, 3vw, 34px);
+.split-text h2 {
+    font-size: clamp(24px, 3vw, 33px);
     margin: 6px 0 14px;
 }
 
-.story-text p {
+.split-text p {
     color: #5d6b62;
-    line-height: 2.15;
-    margin: 0 0 14px;
+    line-height: 2.1;
+    margin: 0 0 12px;
 }
 
-.timeline {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 18px;
-    margin-top: 10px;
+.split-text ul {
+    margin: 0 0 20px;
+    padding: 0;
+    list-style: none;
 }
 
-.timeline-item {
-    background: var(--paper);
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    padding: 22px 20px;
+.split-text li {
     position: relative;
-}
-
-.timeline-item strong {
-    display: inline-block;
-    background: var(--green);
-    color: #fff;
-    border-radius: 30px;
-    padding: 3px 13px;
-    font-family: 'Estedad', sans-serif;
+    padding-right: 26px;
+    margin-bottom: 8px;
+    color: #47574d;
     font-size: 14px;
-    margin-bottom: 10px;
 }
 
-.timeline-item h3 {
-    font-size: 16px;
-    margin: 0 0 6px;
-}
-
-.timeline-item p {
-    margin: 0;
-    font-size: 13px;
-    color: var(--muted);
-    line-height: 1.9;
-}
-
-.gallery-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-}
-
-.gallery-strip figure {
-    margin: 0;
-    border-radius: 20px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 26px 16px 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-    box-shadow: 0 10px 26px #344c3a0a;
-    transition: .3s;
-}
-
-.gallery-strip figure:hover {
-    transform: translateY(-4px);
-    border-color: #c4d9ca;
-    box-shadow: 0 14px 30px #344c3a12;
-}
-
-.gallery-strip .gallery-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--soft);
-    display: grid;
-    place-items: center;
-    font-size: 30px;
-}
-
-.gallery-strip figcaption {
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
+.split-text li::before {
+    content: '✓';
+    position: absolute;
+    right: 0;
+    color: var(--green);
+    font-weight: 800;
 }
 
 @media (max-width: 900px) {
-    .story-text {
-        padding: 26px 22px;
-    }
-
-    .timeline {
-        grid-template-columns: repeat(2, 1fr);
-    }
-
-    .gallery-strip {
-        grid-template-columns: repeat(2, 1fr);
-    }
-}
-
-@media (max-width: 520px) {
-    .timeline {
+    .pillar-grid {
         grid-template-columns: 1fr;
     }
 
-    .gallery-strip figure {
-        border-radius: 16px;
+    .goal-list {
+        grid-template-columns: 1fr;
+    }
+
+    .mission-box,
+    .split-text {
+        padding: 24px 22px;
     }
 }
 </style>
-<link rel="stylesheet" href="header.css">
-<link rel="stylesheet" href="footer.css">
-<script src="header.js" defer></script>
+<link rel="stylesheet" href="../styles/header.css">
+<link rel="stylesheet" href="../styles/footer.css">
+<script src="../js/header.js" defer></script>
 </head>
 <body>
 
@@ -149,7 +195,7 @@
     <div class="zh-inner">
 
         <a class="zh-brand" href="index.html">
-            <img src="logo.webp" alt="لوگوی باغ‌وحش">
+            <img src="../images/logo.webp" alt="لوگوی باغ‌وحش">
             <span>دنیای حیات‌وحش</span>
         </a>
 
@@ -242,41 +288,26 @@
 
 <main>
 
-<section class="page-hero">
+<section class="page-hero center">
     <div class="container">
-        <span class="eyebrow">درباره باغ‌وحش</span>
-        <h1>داستان ما، داستان دوستی با طبیعت است</h1>
-        <p>
-            ما مجموعه‌ای هستیم که با عشق به حیوانات و طبیعت ساخته شده است؛
-            جایی که بازدیدکنندگان یاد می‌گیرند دنیای حیات وحش چقدر ارزشمند و شکننده است.
+        <span class="eyebrow">🎯 مأموریت و اهداف ما</span>
+        <h1>چرا اینجا هستیم؟</h1>
+        <p class="lead">
+            ما می‌خواهیم مردم، به‌ویژه کودکان، با دنیای حیات وحش دوست شوند.
+            چون تنها چیزی که به حفظ طبیعت کمک می‌کند، شناختن و دوست داشتن آن است.
         </p>
     </div>
 </section>
 
 <section>
     <div class="container">
-        <div class="story-grid">
-            <div class="story-text">
-                <span class="eyebrow">معرفی باغ‌وحش</span>
-                <h2>خانه‌ای امن برای حیوانات، مقصدی آموزنده برای بازدیدکنندگان</h2>
-                <p>
-                    باغ‌وحش «دنیای حیات‌وحش» با هدف آشنایی مردم با گونه‌های جانوری و اهمیت حفاظت از طبیعت
-                    شروع به کار کرد. در این مجموعه، حیوانات در زیستگاه‌هایی نگهداری می‌شوند که تا حد ممکن
-                    به محیط طبیعی زندگی‌شان شبیه باشد.
-                </p>
-                <p>
-                    تیم ما هر روز از حیوانات مراقبت می‌کند، وضعیت سلامت و تغذیه آن‌ها را بررسی می‌کند
-                    و برنامه‌های آموزشی برای کودکان و خانواده‌ها برگزار می‌کند.
-                    هدف ما این است که هر بازدیدکننده با یک تجربه شیرین و یک پیام مهم از باغ‌وحش خارج شود:
-                    «از طبیعت محافظت کنیم.»
-                </p>
-                <div class="chips">
-                    <span class="chip">نگهداری استاندارد از حیوانات</span>
-                    <span class="chip">آموزش و آگاهی‌رسانی</span>
-                    <span class="chip">حفاظت از گونه‌های در معرض خطر</span>
-                </div>
-                <a class="btn" href="our-mission.html">مأموریت و اهداف ما</a>
-            </div>
+        <div class="mission-box">
+            <span class="eyebrow">بیانیه مأموریت</span>
+            <p>
+                <strong>مأموریت ما</strong> ایجاد فضایی امن و آموزنده برای نگهداری از حیوانات،
+                آشنایی بازدیدکنندگان با گونه‌های جانوری و تشویق آن‌ها به حفاظت از طبیعت است.
+                ما باور داریم که هر بازدید می‌تواند آغازی برای یک رابطه ماندگار با طبیعت باشد.
+            </p>
         </div>
     </div>
 </section>
@@ -284,15 +315,40 @@
 <section class="section alt">
     <div class="container">
         <div class="sec-head">
-            <span class="eyebrow">در یک نگاه</span>
-            <h2>باغ‌وحش در اعداد</h2>
-            <p>نگاهی کوتاه به بخش‌های مختلف مجموعه و فعالیت‌های روزانه آن.</p>
+            <span class="eyebrow">ستون‌های کار ما</span>
+            <h2>سه هدف اصلی که همه کارهای ما را هدایت می‌کند</h2>
         </div>
-        <div class="stat-grid">
-            <div class="stat"><strong>۴۰+</strong><span>گونه جانوری</span></div>
-            <div class="stat"><strong>۴</strong><span>زیستگاه اصلی</span></div>
-            <div class="stat"><strong>۷</strong><span>روز هفته پذیرای بازدیدکنندگان</span></div>
-            <div class="stat"><strong>۶</strong><span>پروژه حفاظتی فعال</span></div>
+        <div class="pillar-grid">
+            <article class="pillar">
+                <div class="pillar-body">
+                    <div class="pillar-icon">🛡️</div>
+                    <h3>حفاظت از گونه‌ها</h3>
+                    <p>
+                        حمایت از گونه‌های در معرض خطر، مشارکت در پروژه‌های حفاظتی
+                        و آگاه کردن مردم درباره تهدیدهای طبیعت.
+                    </p>
+                </div>
+            </article>
+            <article class="pillar">
+                <div class="pillar-body">
+                    <div class="pillar-icon">📚</div>
+                    <h3>آموزش و آگاهی‌رسانی</h3>
+                    <p>
+                        برگزاری تورهای آموزشی، کارگاه‌ها و برنامه‌های ویژه کودکان
+                        برای یادگیری درباره حیوانات و محیط زیست.
+                    </p>
+                </div>
+            </article>
+            <article class="pillar">
+                <div class="pillar-body">
+                    <div class="pillar-icon">🐘</div>
+                    <h3>رفاه حیوانات</h3>
+                    <p>
+                        فراهم کردن زیستگاه‌های مناسب، تغذیه سالم و مراقبت دامپزشکی
+                        برای همه حیوانات مجموعه.
+                    </p>
+                </div>
+            </article>
         </div>
     </div>
 </section>
@@ -300,29 +356,51 @@
 <section>
     <div class="container">
         <div class="sec-head">
-            <span class="eyebrow">مسیر ما</span>
-            <h2>از یک ایده تا یک مجموعه زنده</h2>
+            <span class="eyebrow">اهداف مشخص</span>
+            <h2>برای آینده چه برنامه‌ای داریم؟</h2>
         </div>
-        <div class="timeline">
-            <div class="timeline-item">
-                <strong>آغاز</strong>
-                <h3>تشکیل مجموعه</h3>
-                <p>با تعداد کمی حیوان و یک تیم کوچک از علاقه‌مندان به طبیعت کار خود را شروع کردیم.</p>
+        <div class="goal-list">
+            <div class="goal">
+                <span class="num">۱</span>
+                <div>
+                    <h3>توسعه زیستگاه‌های طبیعی</h3>
+                    <p>بزرگ‌تر کردن فضای زیستگاه‌ها و شبیه‌تر کردن آن‌ها به محیط طبیعی زندگی حیوانات.</p>
+                </div>
             </div>
-            <div class="timeline-item">
-                <strong>گسترش</strong>
-                <h3>ساخت زیستگاه‌ها</h3>
-                <p>بخش‌های ساوانا، جنگل، قطبی و دریاها یکی‌یکی ساخته و کامل شدند.</p>
+            <div class="goal">
+                <span class="num">۲</span>
+                <div>
+                    <h3>گسترش برنامه‌های آموزشی</h3>
+                    <p>افزایش تعداد کارگاه‌ها و تورهای مدرسه‌ای در طول سال تحصیلی.</p>
+                </div>
             </div>
-            <div class="timeline-item">
-                <strong>آموزش</strong>
-                <h3>برنامه‌های مدرسه‌ای</h3>
-                <p>تورهای آموزشی و کارگاه‌های آشنایی با حیوانات برای دانش‌آموزان آغاز شد.</p>
+            <div class="goal">
+                <span class="num">۳</span>
+                <div>
+                    <h3>مشارکت در پروژه‌های حفاظتی</h3>
+                    <p>همکاری با گروه‌های حفاظتی برای حمایت از گونه‌های در معرض خطر.</p>
+                </div>
             </div>
-            <div class="timeline-item">
-                <strong>امروز</strong>
-                <h3>تمرکز بر حفاظت</h3>
-                <p>در کنار نگهداری حیوانات، روی پروژه‌های حفاظتی و آگاهی‌رسانی کار می‌کنیم.</p>
+            <div class="goal">
+                <span class="num">۴</span>
+                <div>
+                    <h3>بهبود امکانات بازدیدکنندگان</h3>
+                    <p>راحت‌تر کردن بازدید برای همه افراد، از جمله سالمندان و افراد دارای معلولیت.</p>
+                </div>
+            </div>
+            <div class="goal">
+                <span class="num">۵</span>
+                <div>
+                    <h3>کاهش زباله و مصرف انرژی</h3>
+                    <p>مدیریت بهتر پسماند و استفاده کمتر از پلاستیک در مجموعه.</p>
+                </div>
+            </div>
+            <div class="goal">
+                <span class="num">۶</span>
+                <div>
+                    <h3>پرورش نسل جدید دوستدار طبیعت</h3>
+                    <p>ایجاد باشگاه‌های کوچک برای کودکان علاقه‌مند به حیات وحش.</p>
+                </div>
             </div>
         </div>
     </div>
@@ -330,30 +408,21 @@
 
 <section class="section tint">
     <div class="container">
-        <div class="sec-head">
-            <span class="eyebrow">ارزش‌های ما</span>
-            <h2>به چه چیزهایی پایبندیم؟</h2>
-        </div>
-        <div class="grid grid-4">
-            <div class="card">
-                <div class="icon-badge">🤍</div>
-                <h3>رفاه حیوانات</h3>
-                <p>سلامت و آرامش حیوانات، اولویت اول همه تصمیم‌های ما است.</p>
-            </div>
-            <div class="card">
-                <div class="icon-badge">📚</div>
-                <h3>آموزش</h3>
-                <p>بازدید از باغ‌وحش باید همراه با یادگیری و کنجکاوی باشد.</p>
-            </div>
-            <div class="card">
-                <div class="icon-badge">🌱</div>
-                <h3>حفاظت از طبیعت</h3>
-                <p>هر فعالیت ما باید به حفظ گونه‌ها و زیستگاه‌ها کمک کند.</p>
-            </div>
-            <div class="card">
-                <div class="icon-badge">🤝</div>
-                <h3>مشارکت مردم</h3>
-                <p>بدون همراهی بازدیدکنندگان و داوطلبان، حفاظت ممکن نیست.</p>
+        <div class="split">
+            <div class="split-text">
+                <span class="eyebrow">تعهد ما</span>
+                <h2>به این اصول پایبند می‌مانیم</h2>
+                <p>
+                    هر تصمیم در باغ‌وحش با در نظر گرفتن سلامت حیوانات، ایمنی بازدیدکنندگان
+                    و منافع طبیعت گرفته می‌شود.
+                </p>
+                <ul>
+                    <li>مراقبت روزانه و معاینه منظم همه حیوانات</li>
+                    <li>آموزش مستمر کارکنان درباره رفتار و نیاز گونه‌ها</li>
+                    <li>شفافیت در فعالیت‌ها و اطلاع‌رسانی به بازدیدکنندگان</li>
+                    <li>همکاری با متخصصان، دامپزشکان و گروه‌های حفاظتی</li>
+                </ul>
+                <a class="btn" href="wildlife-projects.html">دیدن پروژه‌های حفاظتی</a>
             </div>
         </div>
     </div>
@@ -361,43 +430,16 @@
 
 <section>
     <div class="container">
-        <div class="sec-head">
-            <span class="eyebrow">گوشه‌ای از باغ‌وحش</span>
-            <h2>لحظه‌هایی از دنیای حیات‌وحش</h2>
-        </div>
-        <div class="gallery-strip">
-            <figure>
-                <span class="gallery-icon">🦁</span>
-                <figcaption>شیر آفریقایی</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🦒</span>
-                <figcaption>زرافه</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🦩</span>
-                <figcaption>فلامینگو</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🐢</span>
-                <figcaption>لاک‌پشت دریایی</figcaption>
-            </figure>
-        </div>
-    </div>
-</section>
-
-<section class="section alt">
-    <div class="container">
         <div class="cta-band">
             <div>
-                <h2>دوست داری بیشتر با ما آشنا شوی؟</h2>
+                <h2>می‌خواهی بخشی از این مسیر باشی؟</h2>
                 <p>
-                    مأموریت‌مان و راه‌های ارتباط با باغ‌وحش را ببین.
-                    اگر سوالی داری، خوشحال می‌شویم پاسخ بدهیم.
+                    با بازدید از باغ‌وحش، شرکت در برنامه‌های آموزشی یا همراهی در پروژه‌های حفاظتی
+                    می‌توانی به ما کمک کنی.
                 </p>
             </div>
             <div class="actions">
-                <a class="btn gold" href="our-mission.html">مأموریت و اهداف ما</a>
+                <a class="btn gold" href="education.html">برنامه‌های آموزشی</a>
                 <a class="btn light" href="contact.html">تماس با ما</a>
             </div>
         </div>

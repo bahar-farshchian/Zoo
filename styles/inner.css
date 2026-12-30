@@ -1,7 +1,5 @@
 @import url('https://fonts.googleapis.com/css2?family=Estedad:wght@400;500;600;700;800&family=Vazirmatn:wght@300;400;500;600;700;800&display=swap');
 
-/* رنگ‌ها و تنظیمات کلی */
-
 :root {
     --green: #49796B;
     --deep: #31584C;
@@ -205,8 +203,6 @@ section {
     line-height: 1.9;
 }
 
-/* بخش معرفی بالای صفحه */
-
 .page-hero {
     padding: 76px 0 68px;
     background:
@@ -240,8 +236,6 @@ section {
 .page-hero.center .actions {
     justify-content: center;
 }
-
-/* بخش قهرمان همراه تصویر */
 
 .photo-hero {
     position: relative;
@@ -294,8 +288,6 @@ section {
 .photo-hero .eyebrow {
     color: #f1d38e;
 }
-
-/* کارت‌ها و شبکه‌ها */
 
 .grid {
     display: grid;
@@ -452,8 +444,6 @@ section {
     color: #3d3216;
 }
 
-/* آمار */
-
 .stat-grid {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -487,8 +477,6 @@ section {
     color: var(--muted);
     font-size: 13px;
 }
-
-/* نوار دعوت به اقدام */
 
 .cta-band {
     background:
@@ -524,8 +512,6 @@ section {
     gap: 12px;
     flex-wrap: wrap;
 }
-
-/* فوتر */
 
 .site-footer {
     background: linear-gradient(180deg, #2c4a3d, #1c3229);
@@ -608,8 +594,6 @@ section {
     color: #a9bdb1;
     font-size: 12px;
 }
-
-/* واکنش‌گرا */
 
 @media (max-width: 950px) {
 
