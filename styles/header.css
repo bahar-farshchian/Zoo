@@ -88,7 +88,7 @@
 
 .zh-caret {
     display: inline-grid;
-    place-items: center;
+    align-items: center; justify-content: center;
     width: 19px;
     height: 19px;
     border-radius: 50%;
@@ -120,7 +120,7 @@
     top: calc(100% + 8px);
     right: 0;
     min-width: 246px;
-    display: grid;
+    display: flex; flex-direction: column;
     gap: 2px;
     padding: 8px;
     background: #fffdf6;
@@ -165,8 +165,8 @@
 }
 
 .zh-ic {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     width: 28px;
     height: 28px;
     flex-shrink: 0;
@@ -213,8 +213,8 @@
 }
 
 .zh-search button {
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     width: 28px;
     height: 28px;
     flex-shrink: 0;
@@ -342,7 +342,7 @@
     }
 
     .zh-drop.open .zh-menu {
-        display: grid;
+        display: flex;
     }
 
     .zh-search {

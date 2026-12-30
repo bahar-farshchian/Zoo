@@ -6,10 +6,20 @@
 <title>تماس با ما | دنیای حیات‌وحش</title>
 <link rel="stylesheet" href="../styles/inner.css">
 <style>.contact-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.25fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 26px;
     align-items: start;
+}
+
+.contact-layout > *:nth-child(1) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.contact-layout > *:nth-child(2) {
+    flex: 1.25 1 0;
+    min-width: 0;
 }
 
 .info-card {
@@ -82,9 +92,14 @@
 }
 
 .form-row {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 16px;
+}
+
+.form-row > * {
+    flex: 0 1 calc((100% - 16px) / 2);
+    min-width: 0;
 }
 
 .field {
@@ -133,7 +148,7 @@
 .faq {
     max-width: 860px;
     margin: auto;
-    display: grid;
+    display: flex; flex-direction: column;
     gap: 12px;
 }
 
@@ -180,13 +195,19 @@
 }
 
 @media (max-width: 850px) {
-    .contact-layout {
-        grid-template-columns: 1fr;
+
+
+    .contact-layout > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .form-row {
-        grid-template-columns: 1fr;
+
         gap: 0;
+    }
+
+    .form-row > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .form-card,

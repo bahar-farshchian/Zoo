@@ -35,9 +35,14 @@
 }
 
 .species-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 20px;
+}
+
+.species-grid > * {
+    flex: 0 1 calc((100% - 60px) / 4);
+    min-width: 0;
 }
 
 .species {
@@ -110,9 +115,14 @@
 }
 
 .legend-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 18px;
+}
+
+.legend-grid > * {
+    flex: 0 1 calc((100% - 36px) / 3);
+    min-width: 0;
 }
 
 .legend-card {
@@ -141,9 +151,14 @@
 }
 
 .causes {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 18px;
+}
+
+.causes > * {
+    flex: 0 1 calc((100% - 54px) / 4);
+    min-width: 0;
 }
 
 .cause {
@@ -171,20 +186,32 @@
 }
 
 @media (max-width: 1000px) {
-    .species-grid,
-    .causes {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .species-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 20px) / 2);
     }
 
-    .legend-grid {
-        grid-template-columns: 1fr;
+    .causes > *:nth-child(n) {
+        flex-basis: calc((100% - 18px) / 2);
+    }
+
+
+
+    .legend-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 }
 
 @media (max-width: 560px) {
-    .species-grid,
-    .causes {
-        grid-template-columns: 1fr;
+
+
+    .species-grid > *:nth-child(n) {
+        flex-basis: 100%;
+    }
+
+    .causes > *:nth-child(n) {
+        flex-basis: 100%;
     }
 }
 </style>

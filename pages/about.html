@@ -6,8 +6,8 @@
 <title>درباره ما | دنیای حیات‌وحش</title>
 <link rel="stylesheet" href="../styles/inner.css">
 <style>.story-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex; flex-direction: column;
+
     gap: 0;
 }
 
@@ -34,10 +34,15 @@
 }
 
 .timeline {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 18px;
     margin-top: 10px;
+}
+
+.timeline > * {
+    flex: 0 1 calc((100% - 54px) / 4);
+    min-width: 0;
 }
 
 .timeline-item {
@@ -71,71 +76,26 @@
     line-height: 1.9;
 }
 
-.gallery-strip {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 14px;
-}
-
-.gallery-strip figure {
-    margin: 0;
-    border-radius: 20px;
-    background: var(--paper);
-    border: 1px solid var(--line);
-    padding: 26px 16px 22px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 12px;
-    text-align: center;
-    box-shadow: 0 10px 26px #344c3a0a;
-    transition: .3s;
-}
-
-.gallery-strip figure:hover {
-    transform: translateY(-4px);
-    border-color: #c4d9ca;
-    box-shadow: 0 14px 30px #344c3a12;
-}
-
-.gallery-strip .gallery-icon {
-    width: 64px;
-    height: 64px;
-    border-radius: 50%;
-    background: var(--soft);
-    display: grid;
-    place-items: center;
-    font-size: 30px;
-}
-
-.gallery-strip figcaption {
-    color: var(--ink);
-    font-size: 14px;
-    font-weight: 700;
-}
-
 @media (max-width: 900px) {
     .story-text {
         padding: 26px 22px;
     }
 
-    .timeline {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .timeline > *:nth-child(n) {
+        flex-basis: calc((100% - 18px) / 2);
     }
 
-    .gallery-strip {
-        grid-template-columns: repeat(2, 1fr);
-    }
 }
 
 @media (max-width: 520px) {
-    .timeline {
-        grid-template-columns: 1fr;
+
+
+    .timeline > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
-    .gallery-strip figure {
-        border-radius: 16px;
-    }
 }
 </style>
 <link rel="stylesheet" href="../styles/header.css">
@@ -354,33 +314,6 @@
                 <h3>مشارکت مردم</h3>
                 <p>بدون همراهی بازدیدکنندگان و داوطلبان، حفاظت ممکن نیست.</p>
             </div>
-        </div>
-    </div>
-</section>
-
-<section>
-    <div class="container">
-        <div class="sec-head">
-            <span class="eyebrow">گوشه‌ای از باغ‌وحش</span>
-            <h2>لحظه‌هایی از دنیای حیات‌وحش</h2>
-        </div>
-        <div class="gallery-strip">
-            <figure>
-                <span class="gallery-icon">🦁</span>
-                <figcaption>شیر آفریقایی</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🦒</span>
-                <figcaption>زرافه</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🦩</span>
-                <figcaption>فلامینگو</figcaption>
-            </figure>
-            <figure>
-                <span class="gallery-icon">🐢</span>
-                <figcaption>لاک‌پشت دریایی</figcaption>
-            </figure>
         </div>
     </div>
 </section>

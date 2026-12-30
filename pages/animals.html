@@ -168,11 +168,16 @@ select:focus-visible {
 }
 
 .category-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 18px;
     width: min(1260px, 95%);
     margin: 10px auto 40px;
+}
+
+.category-grid > * {
+    flex: 0 1 calc((100% - 36px) / 3);
+    min-width: 0;
 }
 
 .category {
@@ -438,8 +443,8 @@ select:focus-visible {
     border-radius: 50%;
     background: var(--sage);
     color: var(--forest);
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     font-size: 21px;
     transition: .35s;
     flex-shrink: 0;
@@ -476,9 +481,19 @@ select:focus-visible {
 }
 
 .details-layout {
-    display: grid;
-    grid-template-columns: 1fr 1.15fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 28px;
+}
+
+.details-layout > *:nth-child(1) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.details-layout > *:nth-child(2) {
+    flex: 1.15 1 0;
+    min-width: 0;
 }
 
 .details-image {
@@ -574,10 +589,15 @@ select:focus-visible {
 }
 
 .facts {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 10px;
     margin-bottom: 20px;
+}
+
+.facts > * {
+    flex: 0 1 calc((100% - 10px) / 2);
+    min-width: 0;
 }
 
 .fact {
@@ -665,10 +685,30 @@ select:focus-visible {
 .site-footer .footer-grid {
     width: min(1240px, 95%);
     margin: auto;
-    display: grid;
-    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 36px;
     align-items: start;
+}
+
+.site-footer .footer-grid > *:nth-child(1) {
+    flex: 1.7 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(3) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(4) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .site-footer h3 {
@@ -731,31 +771,41 @@ select:focus-visible {
 
 @media (max-width: 800px) {
 
-    .site-footer .footer-grid {
-        grid-template-columns: 1fr 1fr;
+
+
+    .site-footer .footer-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 36px) / 2);
     }
 
-    .site-footer .footer-brand {
-        grid-column: 1 / -1;
+    .site-footer .footer-brand:nth-child(n) {
+        flex: 1 1 100%;
     }
 }
 
 @media (max-width: 560px) {
 
     .site-footer .footer-grid {
-        grid-template-columns: 1fr;
+
         gap: 26px;
+    }
+
+    .site-footer .footer-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 }
 
 @media(max-width: 950px) {
 
-    .category-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .category-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 18px) / 2);
     }
 
-    .details-layout {
-        grid-template-columns: 1fr;
+
+
+    .details-layout > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .details-image {
@@ -797,8 +847,10 @@ select:focus-visible {
         font-size: 13px;
     }
 
-    .category-grid {
-        grid-template-columns: 1fr;
+
+
+    .category-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .animal-section {
@@ -845,8 +897,10 @@ select:focus-visible {
         font-size: 27px;
     }
 
-    .facts {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .facts > *:nth-child(n) {
+        flex-basis: calc((100% - 10px) / 2);
     }
 
     .footprint {
@@ -1163,7 +1217,7 @@ mammals: {
             name:"شیر آفریقایی",
             english:"African Lion",
             scientific:"Panthera leo",
-            image:"images/jeremy-avery-hht33rAqHi8-unsplash.jpg",
+            image:"../images/jeremy-avery-hht33rAqHi8-unsplash.jpg",
             intro:"شیر یکی از بزرگ‌ترین گربه‌سانان جهان است. این حیوان برخلاف بسیاری از گربه‌سانان، زندگی اجتماعی دارد و در گروه‌هایی به نام گله زندگی می‌کند.",
             habitat:"علفزارها و ساواناهای آفریقا",
             food:"گوشت‌خوار",
@@ -1176,7 +1230,7 @@ mammals: {
             name:"فیل آفریقایی",
             english:"African Elephant",
             scientific:"Loxodonta africana",
-            image:"images/elephant-african.jpg",
+            image:"../images/elephant-african.jpg",
             intro:"فیل آفریقایی بزرگ‌ترین جانور خشکی‌زی جهان است. خرطوم قدرتمند آن برای نوشیدن آب، برداشتن غذا و ارتباط با دیگر فیل‌ها استفاده می‌شود.",
             habitat:"ساواناها و جنگل‌های آفریقا",
             food:"گیاه‌خوار",
@@ -1189,7 +1243,7 @@ mammals: {
             name:"زرافه",
             english:"Giraffe",
             scientific:"Giraffa camelopardalis",
-            image:"images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg",
+            image:"../images/nuki-chikhladze-NahRARpbaTI-unsplash.jpg",
             intro:"زرافه بلندقدترین جانور خشکی‌زی است. گردن بلند و زبان قدرتمندش به او کمک می‌کند از برگ درختان بلند، به‌ویژه اقاقیا، تغذیه کند.",
             habitat:"ساواناهای آفریقا",
             food:"گیاه‌خوار",
@@ -1202,7 +1256,7 @@ mammals: {
             name:"پاندای غول‌پیکر",
             english:"Giant Panda",
             scientific:"Ailuropoda melanoleuca",
-            image:"images/panda.jpg",
+            image:"../images/panda.jpg",
             intro:"پاندای غول‌پیکر پستانداری از خانواده خرس‌هاست که به رنگ‌بندی سیاه و سفید و علاقه زیادش به بامبو شهرت دارد.",
             habitat:"جنگل‌های کوهستانی چین",
             food:"عمدتاً بامبو",
@@ -1215,7 +1269,7 @@ mammals: {
             name:"ببر بنگال",
             english:"Bengal Tiger",
             scientific:"Panthera tigris tigris",
-            image:"images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg",
+            image:"../images/mike-marrah-gRB4Euk4BYQ-unsplash.jpg",
             intro:"ببر بنگال یکی از بزرگ‌ترین گربه‌سانان جهان است. خطوط سیاه روی بدن هر ببر الگوی منحصربه‌فردی دارد.",
             habitat:"جنگل‌ها و علفزارهای جنوب آسیا",
             food:"گوشت‌خوار",
@@ -1236,7 +1290,7 @@ birds: {
             name:"عقاب سرسفید",
             english:"Bald Eagle",
             scientific:"Haliaeetus leucocephalus",
-            image:"images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg",
+            image:"../images/mathew-schwartz-OjQgsR1oyEw-unsplash.jpg",
             intro:"عقاب سرسفید پرنده شکاری بزرگی است که به منقار قوی، بال‌های پهن و قدرت بینایی فوق‌العاده‌اش معروف است.",
             habitat:"نزدیک دریاچه‌ها و رودخانه‌های آمریکای شمالی",
             food:"ماهی و جانوران کوچک",
@@ -1249,7 +1303,7 @@ birds: {
             name:"طوطی ماکائو",
             english:"Scarlet Macaw",
             scientific:"Ara macao",
-            image:"images/birds-parrot.jpg",
+            image:"../images/birds-parrot.jpg",
             intro:"ماکائو از طوطی‌های بزرگ و رنگارنگ جنگل‌های گرمسیری است. این پرنده به هوش بالا و توانایی تقلید صداها شهرت دارد.",
             habitat:"جنگل‌های بارانی آمریکای مرکزی و جنوبی",
             food:"میوه، دانه و مغزها",
@@ -1262,7 +1316,7 @@ birds: {
             name:"فلامینگو",
             english:"Greater Flamingo",
             scientific:"Phoenicopterus roseus",
-            image:"images/flamingo.jpg",
+            image:"../images/flamingo.jpg",
             intro:"فلامینگو پرنده‌ای با پاها و گردن بلند است که به رنگ صورتی زیبایش شناخته می‌شود.",
             habitat:"تالاب‌ها و دریاچه‌های کم‌عمق",
             food:"جلبک‌ها و سخت‌پوستان کوچک",
@@ -1275,7 +1329,7 @@ birds: {
             name:"پنگوئن امپراتور",
             english:"Emperor Penguin",
             scientific:"Aptenodytes forsteri",
-            image:"images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg",
+            image:"../images/jay-ruzesky-9zTafGVsv-c-unsplash.jpg",
             intro:"پنگوئن امپراتور بزرگ‌ترین گونه پنگوئن است و در شرایط بسیار سرد قطب جنوب زندگی می‌کند.",
             habitat:"سواحل و یخ‌های قطب جنوب",
             food:"ماهی و کریل",
@@ -1288,7 +1342,7 @@ birds: {
             name:"طاووس هندی",
             english:"Indian Peafowl",
             scientific:"Pavo cristatus",
-            image:"images/leandra-giger-9bkk-ou1JIU-unsplash.jpg",
+            image:"../images/leandra-giger-9bkk-ou1JIU-unsplash.jpg",
             intro:"طاووس نر به پرهای بلند و رنگارنگ دم خود معروف است. این پرها هنگام نمایش جفت‌یابی باز می‌شوند.",
             habitat:"جنگل‌ها و مناطق باز جنوب آسیا",
             food:"دانه، میوه، حشرات و جانوران کوچک",
@@ -1309,7 +1363,7 @@ reptiles:{
             name:"آفتاب‌پرست",
             english:"Chameleon",
             scientific:"Chamaeleonidae",
-            image:"images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg",
+            image:"../images/hasmik-ghazaryan-olson-N_GrR8c2EMk-unsplash.jpg",
             intro:"آفتاب‌پرست به چشم‌های متحرک، زبان بسیار بلند و توانایی تغییر رنگ بدن شهرت دارد.",
             habitat:"جنگل‌ها و مناطق گرمسیری آفریقا و ماداگاسکار",
             food:"حشرات",
@@ -1322,7 +1376,7 @@ reptiles:{
             name:"کروکودیل نیل",
             english:"Nile Crocodile",
             scientific:"Crocodylus niloticus",
-            image:"images/crocodile.jpg",
+            image:"../images/crocodile.jpg",
             intro:"کروکودیل نیل خزنده‌ای بزرگ و شکارچی است که در رودخانه‌ها و تالاب‌های آفریقا زندگی می‌کند.",
             habitat:"رودخانه‌ها و تالاب‌های آفریقا",
             food:"ماهی، پرندگان و پستانداران",
@@ -1335,7 +1389,7 @@ reptiles:{
             name:"ایگوانای سبز",
             english:"Green Iguana",
             scientific:"Iguana iguana",
-            image:"images/jose-g-ortega-castro-xNnD16R2YaM-unsplash.jpg",
+            image:"../images/jose-g-ortega-castro-xNnD16R2YaM-unsplash.jpg",
             intro:"ایگوانای سبز مارمولکی بزرگ و درخت‌زی است که بیشتر وقت خود را روی شاخه‌ها می‌گذراند.",
             habitat:"جنگل‌های گرمسیری آمریکای مرکزی و جنوبی",
             food:"عمدتاً برگ و میوه",
@@ -1348,7 +1402,7 @@ reptiles:{
             name:"مار پیتون",
             english:"Burmese Python",
             scientific:"Python bivittatus",
-            image:"images/istockphoto-1249203484-1024x1024.jpg",
+            image:"../images/istockphoto-1249203484-1024x1024.jpg",
             intro:"پیتون برمه‌ای ماری بزرگ و غیرسمی است که با پیچیدن بدن خود به دور شکار آن را مهار می‌کند.",
             habitat:"جنگل‌ها و تالاب‌های جنوب شرق آسیا",
             food:"پستانداران و پرندگان",
@@ -1361,7 +1415,7 @@ reptiles:{
             name:"لاک‌پشت دریایی سبز",
             english:"Green Sea Turtle",
             scientific:"Chelonia mydas",
-            image:"images/sea-turtle.jpg",
+            image:"../images/sea-turtle.jpg",
             intro:"لاک‌پشت دریایی سبز خزنده‌ای دریازی است که بخش زیادی از زندگی خود را در آب می‌گذراند.",
             habitat:"اقیانوس‌های گرمسیری و نیمه‌گرمسیری",
             food:"عمدتاً علف‌های دریایی و جلبک",
@@ -1382,7 +1436,7 @@ amphibians:{
             name:"قورباغه درختی چشم‌قرمز",
             english:"Red-eyed Tree Frog",
             scientific:"Agalychnis callidryas",
-            image:"images/tree-frog.jpg",
+            image:"../images/tree-frog.jpg",
             intro:"این قورباغه به چشم‌های قرمز درخشان و رنگ‌های سبز و آبی بدنش معروف است.",
             habitat:"جنگل‌های بارانی آمریکای مرکزی",
             food:"حشرات",
@@ -1395,7 +1449,7 @@ amphibians:{
             name:"قورباغه زهرآگین طلایی",
             english:"Golden Poison Frog",
             scientific:"Phyllobates terribilis",
-            image:"images/travis-leery-X6K-Yt3BO1U-unsplash.jpg",
+            image:"../images/travis-leery-X6K-Yt3BO1U-unsplash.jpg",
             intro:"این قورباغه کوچک با رنگ زرد درخشان خود شناخته می‌شود و یکی از سمی‌ترین مهره‌داران شناخته‌شده است.",
             habitat:"جنگل‌های بارانی کلمبیا",
             food:"مورچه‌ها و حشرات کوچک",
@@ -1408,7 +1462,7 @@ amphibians:{
             name:"آکسولوتل",
             english:"Axolotl",
             scientific:"Ambystoma mexicanum",
-            image:"images/istockphoto-1127773536-1024x1024.jpg",
+            image:"../images/istockphoto-1127773536-1024x1024.jpg",
             intro:"آکسولوتل نوعی سمندر آبزی است که ویژگی‌های لاروی خود را حتی پس از رسیدن به بلوغ حفظ می‌کند.",
             habitat:"دریاچه‌ها و کانال‌های مکزیک",
             food:"کرم‌ها و جانوران آبزی کوچک",
@@ -1421,7 +1475,7 @@ amphibians:{
             name:"سمندر آتشین",
             english:"Fire Salamander",
             scientific:"Salamandra salamandra",
-            image:"images/daniel-schiefner-4dZQBsS-n5k-unsplash.jpg",
+            image:"../images/daniel-schiefner-4dZQBsS-n5k-unsplash.jpg",
             intro:"سمندر آتشین دوزیستی سیاه‌رنگ با لکه‌ها یا نوارهای زرد است که در مناطق مرطوب زندگی می‌کند.",
             habitat:"جنگل‌های مرطوب اروپا",
             food:"حشرات، کرم‌ها و بی‌مهرگان کوچک",
@@ -1434,7 +1488,7 @@ amphibians:{
             name:"وزغ معمولی",
             english:"Common Toad",
             scientific:"Bufo bufo",
-            image:"images/gary-ellis-3MNj6RiiBD0-unsplash.jpg",
+            image:"../images/gary-ellis-3MNj6RiiBD0-unsplash.jpg",
             intro:"وزغ معمولی دوزیستی مقاوم است که در بسیاری از مناطق اروپا یافت می‌شود و بیشتر در شب فعالیت می‌کند.",
             habitat:"جنگل‌ها، باغ‌ها و علفزارهای اروپا",
             food:"حشرات و بی‌مهرگان",
@@ -1455,7 +1509,7 @@ fish:{
             name:"کوسه سفید بزرگ",
             english:"Great White Shark",
             scientific:"Carcharodon carcharias",
-            image:"images/shark.jpg",
+            image:"../images/shark.jpg",
             intro:"کوسه سفید بزرگ یکی از شناخته‌شده‌ترین شکارچیان اقیانوس است و نقش مهمی در تعادل اکوسیستم دریایی دارد.",
             habitat:"اقیانوس‌های معتدل و گرم",
             food:"ماهی‌ها و پستانداران دریایی",
@@ -1468,7 +1522,7 @@ fish:{
             name:"ماهی دلقک",
             english:"Clownfish",
             scientific:"Amphiprion ocellaris",
-            image:"images/clownfish.jpg",
+            image:"../images/clownfish.jpg",
             intro:"ماهی دلقک ماهی کوچکی با نوارهای نارنجی و سفید است که معمولاً در میان شاخک‌های شقایق دریایی زندگی می‌کند.",
             habitat:"آب‌های گرم اقیانوس هند و آرام",
             food:"جلبک‌ها و جانوران ریز دریایی",
@@ -1481,7 +1535,7 @@ fish:{
             name:"اسب دریایی",
             english:"Seahorse",
             scientific:"Hippocampus",
-            image:"images/david-clode-1zglnBe3QJw-unsplash.jpg",
+            image:"../images/david-clode-1zglnBe3QJw-unsplash.jpg",
             intro:"اسب دریایی ماهی کوچکی با سر شبیه اسب است که به صورت عمودی شنا می‌کند و دم گیرنده دارد.",
             habitat:"آب‌های کم‌عمق و علفزارهای دریایی",
             food:"پلانکتون و سخت‌پوستان بسیار کوچک",
@@ -1494,7 +1548,7 @@ fish:{
             name:"ماهی فایتر",
             english:"Siamese Fighting Fish",
             scientific:"Betta splendens",
-            image:"images/khoa-pham-AlILu_tcjE8-unsplash.jpg",
+            image:"../images/khoa-pham-AlILu_tcjE8-unsplash.jpg",
             intro:"ماهی فایتر به باله‌های زیبا و رنگ‌های درخشانش معروف است و بومی آب‌های شیرین جنوب شرق آسیاست.",
             habitat:"آبگیرها و شالیزارهای جنوب شرق آسیا",
             food:"حشرات و لاروهای آن‌ها",
@@ -1507,7 +1561,7 @@ fish:{
             name:"ماهی بادکنکی",
             english:"Pufferfish",
             scientific:"Tetraodontidae",
-            image:"images/stelio-puccinelli-HwehA9tWEzw-unsplash.jpg",
+            image:"../images/stelio-puccinelli-HwehA9tWEzw-unsplash.jpg",
             intro:"ماهی بادکنکی هنگام احساس خطر می‌تواند با بلعیدن آب یا هوا بدن خود را متورم کند.",
             habitat:"آب‌های گرمسیری و نیمه‌گرمسیری",
             food:"نرم‌تنان و سخت‌پوستان",
@@ -1528,7 +1582,7 @@ arthropods:{
             name:"پروانه مونارک",
             english:"Monarch Butterfly",
             scientific:"Danaus plexippus",
-            image:"images/joshua-j-cotten-PBlsPZugQpA-unsplash.jpg",
+            image:"../images/joshua-j-cotten-PBlsPZugQpA-unsplash.jpg",
             intro:"پروانه مونارک با بال‌های نارنجی و خطوط سیاه شناخته می‌شود و به مهاجرت‌های طولانی خود شهرت دارد.",
             habitat:"آمریکای شمالی و مناطق گرم‌تر اطراف آن",
             food:"شهد گل‌ها",
@@ -1541,7 +1595,7 @@ arthropods:{
             name:"زنبور عسل",
             english:"Western Honey Bee",
             scientific:"Apis mellifera",
-            image:"images/mat-sestak-7rU7zsBp9rI-unsplash.jpg",
+            image:"../images/mat-sestak-7rU7zsBp9rI-unsplash.jpg",
             intro:"زنبور عسل حشره‌ای اجتماعی است که در کلونی زندگی می‌کند و نقش مهمی در گرده‌افشانی گیاهان دارد.",
             habitat:"باغ‌ها، علفزارها و مناطق گل‌دار",
             food:"شهد و گرده گل‌ها",
@@ -1554,7 +1608,7 @@ arthropods:{
             name:"کفشدوزک",
             english:"Ladybug",
             scientific:"Coccinellidae",
-            image:"images/tom-winkler-bozKVL_NRi4-unsplash.jpg",
+            image:"../images/tom-winkler-bozKVL_NRi4-unsplash.jpg",
             intro:"کفشدوزک حشره‌ای کوچک و رنگارنگ است که بسیاری از گونه‌های آن از شته‌ها تغذیه می‌کنند.",
             habitat:"باغ‌ها، مزارع و علفزارها",
             food:"شته‌ها و حشرات کوچک",
@@ -1567,7 +1621,7 @@ arthropods:{
             name:"رتیل",
             english:"Tarantula",
             scientific:"Theraphosidae",
-            image:"images/nareeta-martin-27tNNoueX7c-unsplash.jpg",
+            image:"../images/nareeta-martin-27tNNoueX7c-unsplash.jpg",
             intro:"رتیل نوعی عنکبوت بزرگ و پرمو است که بیشتر در مناطق گرمسیری و نیمه‌گرمسیری یافت می‌شود.",
             habitat:"جنگل‌ها و مناطق خشک",
             food:"حشرات و جانوران کوچک",
@@ -1580,7 +1634,7 @@ arthropods:{
             name:"عقرب",
             english:"Scorpion",
             scientific:"Scorpiones",
-            image:"images/andrey-tikhonovskiy-wucrF8300GA-unsplash.jpg",
+            image:"../images/andrey-tikhonovskiy-wucrF8300GA-unsplash.jpg",
             intro:"عقرب بندپایی شکارچی است که با چنگال‌ها و دم بندبند خود شناخته می‌شود.",
             habitat:"بیابان‌ها و مناطق گرم و خشک",
             food:"حشرات و بندپایان کوچک",
@@ -1601,7 +1655,7 @@ invertebrates:{
             name:"اختاپوس",
             english:"Common Octopus",
             scientific:"Octopus vulgaris",
-            image:"images/kostas-morfiris-qs1r3BWKLGs-unsplash.jpg",
+            image:"../images/kostas-morfiris-qs1r3BWKLGs-unsplash.jpg",
             intro:"اختاپوس جانوری دریایی با هشت بازو و توانایی تغییر رنگ و بافت پوست است. این جانور از باهوش‌ترین بی‌مهرگان به شمار می‌رود.",
             habitat:"بسترهای سنگی و صخره‌های دریایی",
             food:"خرچنگ‌ها و نرم‌تنان",
@@ -1614,7 +1668,7 @@ invertebrates:{
             name:"عروس دریایی",
             english:"Moon Jellyfish",
             scientific:"Aurelia aurita",
-            image:"images/luella-wong-Q3xH4BoiZf4-unsplash.jpg",
+            image:"../images/luella-wong-Q3xH4BoiZf4-unsplash.jpg",
             intro:"عروس دریایی جانوری ژله‌ای و شناور است که با انقباض بدن خود در آب حرکت می‌کند.",
             habitat:"دریاها و اقیانوس‌ها",
             food:"پلانکتون و جانوران ریز آبزی",
@@ -1627,7 +1681,7 @@ invertebrates:{
             name:"ستاره دریایی",
             english:"Sea Star",
             scientific:"Asteroidea",
-            image:"images/pedro-lastra-br-Xdb9KE0Q-unsplash.jpg",
+            image:"../images/pedro-lastra-br-Xdb9KE0Q-unsplash.jpg",
             intro:"ستاره دریایی جانوری دریازی است که اغلب پنج بازو دارد و روی بستر دریا حرکت می‌کند.",
             habitat:"بستر دریاها و اقیانوس‌ها",
             food:"صدف‌ها و جانوران کوچک دریایی",
@@ -1640,7 +1694,7 @@ invertebrates:{
             name:"حلزون باغی",
             english:"Garden Snail",
             scientific:"Cornu aspersum",
-            image:"images/jonathan-gohner-M8lkSFUipqc-unsplash.jpg",
+            image:"../images/jonathan-gohner-M8lkSFUipqc-unsplash.jpg",
             intro:"حلزون باغی نرم‌تنی با صدف مارپیچی است که با کمک پای عضلانی خود حرکت می‌کند.",
             habitat:"باغ‌ها و محیط‌های مرطوب",
             food:"برگ‌ها و مواد گیاهی",
@@ -1653,7 +1707,7 @@ invertebrates:{
             name:"ماهی مرکب",
             english:"Squid",
             scientific:"Teuthida",
-            image:"images/diane-picchiottino-dW0gfo__uU8-unsplash.jpg",
+            image:"../images/diane-picchiottino-dW0gfo__uU8-unsplash.jpg",
             intro:"ماهی مرکب نرم‌تنی دریایی است که بدنی کشیده، بازوها و توانایی حرکت سریع با بیرون راندن آب دارد.",
             habitat:"اقیانوس‌ها و دریاهای سراسر جهان",
             food:"ماهی‌ها و سخت‌پوستان کوچک",
@@ -2058,7 +2112,7 @@ function clearAnimalSearch() {
 
     document.getElementById('animalSection').classList.remove('active');
 
-    document.getElementById('categories').style.display = 'grid';
+    document.getElementById('categories').style.display = 'flex';
 
     document.getElementById('animalList').innerHTML = '';
 
@@ -2077,7 +2131,7 @@ function backToCategories() {
 
     document.getElementById('animalSection').classList.remove('active');
 
-    document.getElementById('categories').style.display = 'grid';
+    document.getElementById('categories').style.display = 'flex';
 
     document.getElementById('animalSearch').value = '';
 

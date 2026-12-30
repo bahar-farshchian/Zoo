@@ -6,9 +6,14 @@
 <title>پروژه‌های حفاظتی | دنیای حیات‌وحش</title>
 <link rel="stylesheet" href="../styles/inner.css">
 <style>.project-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 22px;
+}
+
+.project-grid > * {
+    flex: 0 1 calc((100% - 44px) / 3);
+    min-width: 0;
 }
 
 .project {
@@ -105,9 +110,14 @@
 }
 
 .help-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 20px;
+}
+
+.help-grid > * {
+    flex: 0 1 calc((100% - 40px) / 3);
+    min-width: 0;
 }
 
 .help {
@@ -135,16 +145,26 @@
 }
 
 @media (max-width: 950px) {
-    .project-grid,
-    .help-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .project-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 22px) / 2);
+    }
+
+    .help-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 20px) / 2);
     }
 }
 
 @media (max-width: 600px) {
-    .project-grid,
-    .help-grid {
-        grid-template-columns: 1fr;
+
+
+    .project-grid > *:nth-child(n) {
+        flex-basis: 100%;
+    }
+
+    .help-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 }
 </style>
@@ -327,7 +347,7 @@
 
             <article class="project">
                 <div class="project-media">
-                    <img src="../images/rainforest.jpg" alt="جنگل بارانی" loading="lazy">
+                    <img src="../images/planting-trees-66090f6cbd4454ff2d89a051.webp" alt="جنگل بارانی" loading="lazy">
                 </div>
                 <div class="project-body">
                     <span class="tag">زیستگاه‌ها</span>

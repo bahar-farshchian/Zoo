@@ -91,10 +91,20 @@ button{cursor:pointer}
 section{padding:58px 0}
 
 .booking-layout{
-    display:grid;
-    grid-template-columns:1.5fr .8fr;
+    display: flex; flex-wrap: wrap;
+
     gap:24px;
     align-items:start;
+}
+
+.booking-layout > *:nth-child(1) {
+    flex: 1.5 1 0;
+    min-width: 0;
+}
+
+.booking-layout > *:nth-child(2) {
+    flex: 0.8 1 0;
+    min-width: 0;
 }
 
 .booking-card,.summary{
@@ -106,10 +116,15 @@ section{padding:58px 0}
 }
 
 .steps{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
+    display: flex; flex-wrap: wrap;
+
     gap:8px;
     margin-bottom:30px;
+}
+
+.steps > * {
+    flex: 0 1 calc((100% - 24px) / 4);
+    min-width: 0;
 }
 
 .step{
@@ -123,8 +138,8 @@ section{padding:58px 0}
     height:42px;
     border:1px solid #cbd4cc;
     border-radius:50%;
-    display:grid;
-    place-items:center;
+    display: flex;
+    align-items: center; justify-content: center;
     margin:0 auto 8px;
     font-size:16px;
 }
@@ -173,9 +188,14 @@ section{padding:58px 0}
 }
 
 .form-grid{
-    display:grid;
-    grid-template-columns:1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap:16px;
+}
+
+.form-grid > * {
+    flex: 0 1 calc((100% - 16px) / 2);
+    min-width: 0;
 }
 
 label{
@@ -297,11 +317,31 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .site-footer .footer-grid{
     width:min(1240px,95%);
     margin:auto;
-    display:grid;
-    grid-template-columns:1.6fr 1fr 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap:34px;
     align-items:start;
     text-align:right;
+}
+
+.site-footer .footer-grid > *:nth-child(1) {
+    flex: 1.6 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(3) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(4) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .site-footer h3{
@@ -349,24 +389,36 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 }
 
 @media(max-width:800px){
-    .site-footer .footer-grid{grid-template-columns:1fr 1fr;}
-    .site-footer .footer-brand{grid-column:1/-1;}
+
+
+    .site-footer .footer-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 34px) / 2);
+    }
+    .site-footer .footer-brand:nth-child(n) {flex: 1 1 100%;}
 }
 
 @media(max-width:480px){
-    .site-footer .footer-grid{gap:24px;}
+    .site-footer .footer-grid {gap:24px;}
 }
 
 @media(max-width:850px){
-    .booking-layout{grid-template-columns:1fr}
-    .summary{position:static}
-    .steps{gap:2px}
-    .step{font-size:11px}
-    .form-grid{grid-template-columns:1fr}
+
+
+    .booking-layout > *:nth-child(n) {
+        flex-basis: 100%;
+    }
+    .summary {position:static}
+    .steps {gap:2px}
+    .step {font-size:11px}
+
+
+    .form-grid > *:nth-child(n) {
+        flex-basis: 100%;
+    }
 }
 
 @media(max-width:560px){
-    section{padding:42px 0}
+    section {padding:42px 0}
 }
 </style>
 <link rel="stylesheet" href="../styles/header.css">
@@ -637,9 +689,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <strong id="sumTotal">۰ تومان</strong>
 </div>
 
-<small style="color:var(--muted);line-height:1.8">
-مبالغ نمونه‌اند و قبل از انتشار باید با تعرفه واقعی جایگزین شوند.
-</small>
 </aside>
 
 </div>
@@ -804,8 +853,8 @@ function confirmBooking(){
     }
 
     document.getElementById('confirmation').textContent =
-        'رزرو آزمایشی شما ثبت شد، '+name+
-        '! این پیام صرفاً نمایشی است و پرداختی انجام نشده است.';
+        'رزرو آزمایشی شما ثبت شد'
+        '';
 }
 
 updateSummary();

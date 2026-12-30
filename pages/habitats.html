@@ -6,11 +6,21 @@
 <title>زیستگاه‌ها | دنیای حیات‌وحش</title>
 <link rel="stylesheet" href="../styles/inner.css">
 <style>.habitat-row {
-    display: grid;
-    grid-template-columns: 1.05fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 46px;
     align-items: center;
     padding: 46px 0;
+}
+
+.habitat-row > *:nth-child(1) {
+    flex: 1.05 1 0;
+    min-width: 0;
+}
+
+.habitat-row > *:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .habitat-row + .habitat-row {
@@ -76,9 +86,13 @@
 
 @media (max-width: 800px) {
     .habitat-row {
-        grid-template-columns: 1fr;
+
         gap: 24px;
         padding: 34px 0;
+    }
+
+    .habitat-row > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .habitat-row.reverse .habitat-text {

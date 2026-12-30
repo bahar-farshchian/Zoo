@@ -165,12 +165,22 @@ img {
     width: min(1240px, 94%);
     margin: auto;
     padding: 92px 0 88px;
-    display: grid;
-    grid-template-columns: 1.05fr .95fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 50px;
     align-items: center;
     position: relative;
     z-index: 2;
+}
+
+.hero-content > *:nth-child(1) {
+    flex: 1.05 1 0;
+    min-width: 0;
+}
+
+.hero-content > *:nth-child(2) {
+    flex: 0.95 1 0;
+    min-width: 0;
 }
 
 .hero-text {
@@ -236,8 +246,8 @@ img {
 .hero-visual {
     position: relative;
     min-height: 380px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
 }
 
 .hero-orb {
@@ -256,8 +266,8 @@ img {
     content: '🌿';
     position: absolute;
     inset: 0;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     font-size: 110px;
 }
 
@@ -329,8 +339,8 @@ img {
 }
 
 .intro-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex; flex-direction: column;
+
     gap: 0;
     max-width: 900px;
 }
@@ -362,8 +372,8 @@ img {
     flex-shrink: 0;
     background: var(--light-green);
     border-radius: 50%;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     font-size: 23px;
 }
 
@@ -387,9 +397,14 @@ img {
 }
 
 .why-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 35px;
+}
+
+.why-grid > * {
+    flex: 0 1 calc((100% - 70px) / 3);
+    min-width: 0;
 }
 
 .why-card {
@@ -425,8 +440,8 @@ img {
 }
 
 .dark-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex; flex-direction: column;
+
     gap: 0;
     max-width: 860px;
 }
@@ -445,10 +460,15 @@ img {
 }
 
 .threats-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 26px;
     margin-top: 55px;
+}
+
+.threats-grid > * {
+    flex: 0 1 calc((100% - 26px) / 2);
+    min-width: 0;
 }
 
 .threat-card {
@@ -469,8 +489,8 @@ img {
     height: 52px;
     border-radius: 16px;
     background: #EAF0E9;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     font-size: 24px;
     margin-bottom: 16px;
 }
@@ -493,11 +513,16 @@ img {
 }
 
 .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 35px;
     text-align: center;
     margin-top: 45px;
+}
+
+.stats-grid > * {
+    flex: 0 1 calc((100% - 70px) / 3);
+    min-width: 0;
 }
 
 .stat-item h3 {
@@ -521,10 +546,25 @@ img {
 }
 
 .projects-grid {
-    display: grid;
-    grid-template-columns: 1.2fr 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 25px;
     margin-top: 50px;
+}
+
+.projects-grid > *:nth-child(1) {
+    flex: 1.2 1 0;
+    min-width: 0;
+}
+
+.projects-grid > *:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.projects-grid > *:nth-child(3) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .project-card {
@@ -555,8 +595,8 @@ img {
     height: 54px;
     border-radius: 16px;
     background: #ffffff24;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     font-size: 26px;
     margin-bottom: auto;
 }
@@ -583,8 +623,8 @@ img {
 }
 
 .action-grid {
-    display: grid;
-    grid-template-columns: 1fr;
+    display: flex; flex-direction: column;
+
     gap: 0;
     max-width: 920px;
 }
@@ -598,9 +638,14 @@ img {
 
 .action-list {
     margin-top: 28px;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 22px 30px;
+}
+
+.action-list > * {
+    flex: 0 1 calc((100% - 30px) / 2);
+    min-width: 0;
 }
 
 .action-item {
@@ -615,8 +660,8 @@ img {
     background: #DDE9DD;
     border-radius: 50%;
     color: var(--green);
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     flex-shrink: 0;
 }
 
@@ -673,10 +718,30 @@ img {
 }
 
 .site-footer .footer-grid {
-    display: grid;
-    grid-template-columns: 1.7fr 1fr 1fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 36px;
     align-items: start;
+}
+
+.site-footer .footer-grid > *:nth-child(1) {
+    flex: 1.7 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(2) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(3) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.site-footer .footer-grid > *:nth-child(4) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .site-footer h3 {
@@ -750,9 +815,13 @@ img {
 @media (max-width: 900px) {
 
     .hero-content {
-        grid-template-columns: 1fr;
+
         gap: 40px;
         padding: 76px 0 70px;
+    }
+
+    .hero-content > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .hero-visual {
@@ -762,12 +831,16 @@ img {
         margin: 0 auto;
     }
 
-    .projects-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .projects-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 25px) / 2);
     }
 
-    .site-footer .footer-grid {
-        grid-template-columns: 1fr 1fr;
+
+
+    .site-footer .footer-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 36px) / 2);
     }
 }
 
@@ -796,30 +869,46 @@ img {
     }
 
     .why-grid {
-        grid-template-columns: 1fr;
+
         gap: 25px;
     }
 
+    .why-grid > *:nth-child(n) {
+        flex-basis: 100%;
+    }
+
     .threats-grid {
-        grid-template-columns: 1fr;
+
         gap: 35px;
+    }
+
+    .threats-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .stats-grid {
-        grid-template-columns: 1fr;
+
         gap: 35px;
     }
 
-    .projects-grid {
-        grid-template-columns: 1fr;
+    .stats-grid > *:nth-child(n) {
+        flex-basis: 100%;
+    }
+
+
+
+    .projects-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .project-card {
         min-height: 230px;
     }
 
-    .action-list {
-        grid-template-columns: 1fr;
+
+
+    .action-list > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .intro-content,
@@ -828,8 +917,12 @@ img {
     }
 
     .site-footer .footer-grid {
-        grid-template-columns: 1fr;
+
         gap: 26px;
+    }
+
+    .site-footer .footer-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 }
 </style>

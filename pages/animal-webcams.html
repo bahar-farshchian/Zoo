@@ -6,9 +6,14 @@
 <title>وب‌کم حیوانات | دنیای حیات‌وحش</title>
 <link rel="stylesheet" href="../styles/inner.css">
 <style>.cam-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    display: flex; flex-wrap: wrap;
+
     gap: 20px;
+}
+
+.cam-grid > * {
+    flex: 0 1 calc((100% - 40px) / 3);
+    min-width: 0;
 }
 
 .cam-card {
@@ -64,8 +69,8 @@
     background: #ffffffe6;
     color: var(--deep);
     font-size: 22px;
-    display: grid;
-    place-items: center;
+    display: flex;
+    align-items: center; justify-content: center;
     padding-right: 4px;
     box-shadow: 0 8px 22px #0005;
     transition: .25s;
@@ -157,13 +162,28 @@
 }
 
 .schedule-row {
-    display: grid;
-    grid-template-columns: 1fr 1.2fr 1fr;
+    display: flex; flex-wrap: wrap;
+
     gap: 14px;
     padding: 15px 22px;
     border-bottom: 1px solid var(--line);
     font-size: 14px;
     align-items: center;
+}
+
+.schedule-row > *:nth-child(1) {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.schedule-row > *:nth-child(2) {
+    flex: 1.2 1 0;
+    min-width: 0;
+}
+
+.schedule-row > *:nth-child(3) {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .schedule-row:last-child {
@@ -183,24 +203,32 @@
 }
 
 @media (max-width: 900px) {
-    .cam-grid {
-        grid-template-columns: repeat(2, 1fr);
+
+
+    .cam-grid > *:nth-child(n) {
+        flex-basis: calc((100% - 20px) / 2);
     }
 }
 
 @media (max-width: 580px) {
-    .cam-grid {
-        grid-template-columns: 1fr;
+
+
+    .cam-grid > *:nth-child(n) {
+        flex-basis: 100%;
     }
 
     .schedule-row {
-        grid-template-columns: 1fr 1fr;
+
         font-size: 13px;
         padding: 13px 16px;
     }
 
-    .schedule-row span:last-child {
-        grid-column: 1 / -1;
+    .schedule-row > *:nth-child(n) {
+        flex-basis: calc((100% - 14px) / 2);
+    }
+
+    .schedule-row span:last-child:nth-child(n) {
+        flex: 1 1 100%;
     }
 }
 </style>
