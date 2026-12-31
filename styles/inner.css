@@ -72,10 +72,7 @@ button {
     cursor: pointer;
 }
 
-h1,
-h2,
-h3,
-h4 {
+h1,h2,h3,h4 {
     font-family: 'Estedad', sans-serif;
     font-weight: 800;
     color: var(--ink);
@@ -695,6 +692,10 @@ section {
         gap: 18px 14px;
     }
 
+    .site-footer .footer-grid > .footer-col:nth-child(n) {
+        flex: 0 1 calc((100% - 28px) / 3);
+    }
+
     .site-footer h3 {
         font-size: 18px;
         margin-bottom: 6px;
@@ -707,13 +708,14 @@ section {
     }
 
     .site-footer h4 {
-        font-size: 14px;
+        font-size: 13px;
         margin-bottom: 8px;
         padding-bottom: 6px;
     }
 
     .site-footer .footer-col a {
-        font-size: 12.5px;
+        font-size: 11.5px;
+        line-height: 1.6;
         padding: 2px 0;
     }
 
